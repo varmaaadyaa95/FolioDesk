@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-border-subtle: #f1f5f9;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-primary-soft: #eff4ff;
+  --color-debt: #475569;
+  --color-positive: #15803d;
+  --color-warning: #b45309;
+  --color-negative: #b91c1c;
+  --color-negative-soft: #fef2f2;
+  --font-sans: "Barlow", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.dark {
+  --color-canvas: #020617;
+  --color-surface: #0f172a;
+  --color-surface-subtle: #1e293b;
+  --color-border: #1e293b;
+  --color-border-subtle: #0f172a;
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-primary-soft: #172554;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  ::selection {
+    background-color: var(--color-primary-soft);
+    color: var(--color-ink);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes undo-toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes logo-jump-roll {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  30% {
+    transform: translateY(-6px) rotate(-10deg) scale(1.08);
+  }
+  60% {
+    transform: translateY(0) rotate(10deg) scale(1.04);
+  }
+  80% {
+    transform: translateY(-2px) rotate(-4deg) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+.group:hover .brand-logo-icon {
+  animation: logo-jump-roll 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .brand-logo-icon {
+    animation: none;
+  }
+}

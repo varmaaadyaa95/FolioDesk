@@ -1,0 +1,193 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AssetCategory {
+  EQUITY
+  DEBT
+}
+
+enum TransactionType {
+  PURCHASE
+  SIP
+  REDEMPTION
+}
+
+enum SIPFrequency {
+  WEEKLY
+  MONTHLY
+  QUARTERLY
+}
+
+enum SIPStatus {
+  ACTIVE
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+enum PlanType {
+  DIRECT
+  REGULAR
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  clients      Client[]
+  sipReminders SIPReminder[]
+
+  @@map("users")
+}
+
+model Client {
+  id          Int      @id @default(autoincrement())
+  advisorId   Int
+  name        String
+  email       String
+  phone       String
+  dateOfBirth DateTime @db.Date
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  advisor            User                @relation(fields: [advisorId], references: [id], onDelete: Cascade)
+  investments        Investment[]
+  sipPlans           SIPPlan[]
+  portfolioSnapshots PortfolioSnapshot[]
+
+  @@unique([advisorId, email])
+  @@index([advisorId])
+  @@map("clients")
+}
+
+model Asset {
+  id        Int           @id @default(autoincrement())
+  name      String        @unique
+  category  AssetCategory
+  assetType String
+  createdAt DateTime      @default(now())
+
+  investments Investment[]
+  prices      AssetPrice[]
+
+  @@index([category])
+  @@index([assetType])
+  @@map("assets")
+}
+
+model Investment {
+  id                  Int      @id @default(autoincrement())
+  clientId            Int
+  assetId             Int
+  investmentName      String
+  folioNumber         String?
+  planType            PlanType @default(DIRECT)
+  trailCommissionRate Float    @default(0)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  client       Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  asset        Asset         @relation(fields: [assetId], references: [id], onDelete: Restrict)
+  transactions Transaction[]
+  sipPlans     SIPPlan[]
+
+  @@index([clientId])
+  @@index([assetId])
+  @@index([clientId, assetId])
+  @@map("investments")
+}
+
+model Transaction {
+  id              Int             @id @default(autoincrement())
+  investmentId    Int
+  transactionType TransactionType
+  amount          Decimal         @db.Decimal(18, 2)
+  units           Decimal         @db.Decimal(18, 6)
+  transactionDate DateTime
+  pricePerUnit    Decimal         @db.Decimal(18, 4)
+  createdAt       DateTime        @default(now())
+
+  investment Investment @relation(fields: [investmentId], references: [id], onDelete: Cascade)
+
+  @@index([investmentId])
+  @@index([investmentId, transactionDate])
+  @@index([transactionType])
+  @@map("transactions")
+}
+
+model SIPPlan {
+  id                Int          @id @default(autoincrement())
+  clientId          Int
+  investmentId      Int
+  installmentAmount Decimal      @db.Decimal(18, 2)
+  frequency         SIPFrequency
+  startDate         DateTime     @db.Date
+  endDate           DateTime?    @db.Date
+  status            SIPStatus    @default(ACTIVE)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  client     Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  investment Investment    @relation(fields: [investmentId], references: [id], onDelete: Cascade)
+  reminders  SIPReminder[]
+
+  @@index([clientId])
+  @@index([investmentId])
+  @@index([clientId, status])
+  @@map("sip_plans")
+}
+
+model AssetPrice {
+  id        Int      @id @default(autoincrement())
+  assetId   Int
+  price     Decimal  @db.Decimal(18, 4)
+  priceDate DateTime @db.Date
+  createdAt DateTime @default(now())
+
+  asset Asset @relation(fields: [assetId], references: [id], onDelete: Cascade)
+
+  @@unique([assetId, priceDate])
+  @@index([assetId, priceDate])
+  @@map("asset_prices")
+}
+
+model PortfolioSnapshot {
+  id             Int      @id @default(autoincrement())
+  clientId       Int
+  portfolioValue Decimal  @db.Decimal(18, 2)
+  snapshotDate   DateTime @db.Date
+  createdAt      DateTime @default(now())
+
+  client Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@unique([clientId, snapshotDate])
+  @@index([clientId, snapshotDate])
+  @@map("portfolio_snapshots")
+}
+
+model SIPReminder {
+  id        Int      @id @default(autoincrement())
+  advisorId Int
+  sipPlanId Int
+  dueDate   DateTime @db.Date
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  advisor User    @relation(fields: [advisorId], references: [id], onDelete: Cascade)
+  sipPlan SIPPlan @relation(fields: [sipPlanId], references: [id], onDelete: Cascade)
+
+  @@unique([sipPlanId, dueDate])
+  @@index([advisorId, isRead])
+  @@index([advisorId, dueDate])
+  @@map("sip_reminders")
+}
