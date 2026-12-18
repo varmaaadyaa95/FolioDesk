@@ -249,12 +249,12 @@ describe('Phase 11: Security & Full End-to-End Platform Verification', () => {
     const pdfRes = await apiRequest(`/clients/${clientId}/report?range=ALL`, { token });
     assert.equal(pdfRes.status, 200);
     assert.equal(pdfRes.headers.get('content-type'), 'application/pdf');
-    const text = execFileSync('/opt/homebrew/bin/pdftotext', ['-', '-'], {
+    const text = execFileSync('pdftotext', ['-', '-'], {
       input: pdfRes.buffer,
       encoding: 'utf8',
     });
     assert.ok(text.includes('Karan Deshmukh'));
     assert.ok(text.includes(eqAsset));
-    assert.ok(text.includes('INR '));
+    assert.ok(text.includes('All amounts in INR'));
   });
 });

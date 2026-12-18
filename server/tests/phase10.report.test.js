@@ -11,7 +11,7 @@ let baseUrl;
 const createdAdvisorEmails = [];
 
 function extractTextFromPdfBuffer(buffer) {
-  return execFileSync('/opt/homebrew/bin/pdftotext', ['-', '-'], {
+  return execFileSync('pdftotext', ['-', '-'], {
     input: buffer,
     encoding: 'utf8',
   });
@@ -129,14 +129,14 @@ describe('Phase 10: PDF Report Generation', () => {
     assert.ok(pdfTail.includes('%%EOF'));
 
     const pdfContent = extractTextFromPdfBuffer(pdfRes.buffer);
-    assert.ok(pdfContent.includes('Multi-Asset Portfolio & SIP Tracker'));
+    assert.ok(pdfContent.includes('Portfolio statement'));
     assert.ok(pdfContent.includes('Rohan Verma'));
     assert.ok(pdfContent.includes('rohan.verma@example.com'));
     assert.ok(pdfContent.includes('Parag Parikh Flexi Cap'));
     assert.ok(pdfContent.includes('HDFC Corporate Bond'));
-    assert.ok(pdfContent.includes('INR '));
-    assert.ok(pdfContent.includes('Equity vs Debt Allocation'));
-    assert.ok(pdfContent.includes('Valuation Methodology & Data Limitations'));
+    assert.ok(pdfContent.includes('All amounts in INR'));
+    assert.ok(pdfContent.includes('Asset allocation'));
+    assert.ok(pdfContent.includes('About this statement'));
     assert.ok(pdfContent.includes('Page 1 of'));
 
     // Verify custom reporting period filters transaction count cleanly
