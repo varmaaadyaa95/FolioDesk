@@ -57,7 +57,7 @@ export default function AdvisorAuthForm({
       <div className="auth-content">
         <div className="flex items-center justify-between gap-3">
           <BrandLogo showSubtitle={false} width={144} />
-          <DisplayControls />
+          {registering && <DisplayControls />}
         </div>
         <h1>{title}</h1>
         {error && <p role="alert" className="mb-5 text-sm">{t(error)}</p>}
