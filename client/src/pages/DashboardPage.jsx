@@ -27,7 +27,7 @@ export default function DashboardPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Dashboard — FolioDesk';
+    document.title = 'Dashboard — Lotbind';
     return () => {
       document.title = previousTitle;
     };
@@ -267,7 +267,7 @@ export default function DashboardPage() {
                 className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900"
               >
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Get started with FolioDesk
+                  Get started with Lotbind
                 </h2>
                 <ol className="mt-4 grid grid-cols-1 divide-y divide-slate-200 md:grid-cols-3 md:divide-x md:divide-y-0 dark:divide-slate-800">
                   <li className="py-4 first:pt-0 last:pb-0 md:px-6 md:py-0 md:first:pl-0 md:last:pr-0">

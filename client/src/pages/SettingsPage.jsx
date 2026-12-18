@@ -23,7 +23,7 @@ export default function SettingsPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Settings — FolioDesk';
+    document.title = 'Settings — Lotbind';
     return () => {
       document.title = previousTitle;
     };

@@ -14,7 +14,7 @@ export default function ClientAllocationPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Client Asset Allocation — FolioDesk';
+    document.title = 'Client Asset Allocation — Lotbind';
     return () => {
       document.title = previousTitle;
     };

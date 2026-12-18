@@ -42,7 +42,7 @@ export default function ReportsPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Reports — FolioDesk';
+    document.title = 'Reports — Lotbind';
     return () => {
       document.title = previousTitle;
     };
