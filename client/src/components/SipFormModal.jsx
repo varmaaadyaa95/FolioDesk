@@ -162,7 +162,7 @@ export default function SipFormModal({
                   name="clientId"
                   value={form.clientId}
                   onChange={handleChange}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   <option value="">Select client...</option>
                   {clients.map((c) => (
@@ -201,7 +201,7 @@ export default function SipFormModal({
                   value={form.investmentId}
                   onChange={handleChange}
                   disabled={!form.clientId}
-                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
+                  className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
                 >
                   <option value="">
                     {form.clientId ? 'Select investment...' : 'Select client first'}
@@ -238,7 +238,7 @@ export default function SipFormModal({
                 value={form.installmentAmount}
                 onChange={handleChange}
                 placeholder="15000.00"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm tabular-nums text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.installmentAmount && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -259,7 +259,7 @@ export default function SipFormModal({
                 name="frequency"
                 value={form.frequency}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="MONTHLY">Monthly</option>
                 <option value="WEEKLY">Weekly</option>
@@ -287,7 +287,7 @@ export default function SipFormModal({
                 type="date"
                 value={form.startDate}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.startDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -310,7 +310,7 @@ export default function SipFormModal({
                 min={form.startDate || undefined}
                 value={form.endDate}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.endDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -331,7 +331,7 @@ export default function SipFormModal({
                 name="status"
                 value={form.status}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="ACTIVE">Active</option>
                 <option value="PAUSED">Paused</option>
@@ -357,7 +357,7 @@ export default function SipFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? 'Saving...' : isEditMode ? 'Save Changes' : 'Create SIP Plan'}
             </button>

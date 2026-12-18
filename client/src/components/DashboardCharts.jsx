@@ -1,3 +1,4 @@
+import { wrapChartLabel } from '../utils/wrapChartLabel';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -5,8 +6,10 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Line,
-  LineChart,
+  Area,
+  AreaChart,
+  Pie,
+  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -15,8 +18,8 @@ import {
 import { usePreferences } from '../context/usePreferences';
 import { formatDate, formatEnumLabel } from '../utils/formatters';
 
-const EQUITY_COLOR = '#1D4ED8';
-const DEBT_COLOR = '#4B5563';
+const EQUITY_COLOR = 'var(--equity)';
+const DEBT_COLOR = 'var(--debt)';
 
 const TREND_RANGES = [
   { id: '1M', label: '1M', months: 1 },
@@ -45,32 +48,9 @@ function formatAxisDate(value, spanMultiYear) {
   return spanMultiYear ? monthYearFormatter.format(date) : shortDateFormatter.format(date);
 }
 
-function wrapAxisLabel(label, maxCharsPerLine = 16) {
-  const words = String(label || '').trim().split(/\s+/);
-  if (words.length <= 1) return [String(label || '')];
-
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxCharsPerLine || !current) {
-      current = candidate;
-    } else {
-      lines.push(current);
-      current = word;
-    }
-  }
-  if (current) lines.push(current);
-
-  if (lines.length > 2) {
-    return [lines[0], lines.slice(1).join(' ')];
-  }
-  return lines;
-}
-
 function WrappedYAxisTick({ x, y, payload, fill = '#0F172A' }) {
   const label = String(payload?.value || '');
-  const lines = wrapAxisLabel(label, 16);
+  const lines = wrapChartLabel(label, 16);
   const startDy = lines.length > 1 ? -4 : 4;
 
   return (
@@ -137,8 +117,7 @@ function sliceByMonths(data, months) {
 }
 
 export function PortfolioTrendChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
   const [range, setRange] = useState('ALL');
   const [showTable, setShowTable] = useState(false);
 
@@ -178,24 +157,24 @@ export function PortfolioTrendChart({ data }) {
     ? `Portfolio value trend from ${formatDate(filteredData[0].date)} to ${formatDate(latestPoint.date)}, latest snapshot ${formatCurrency(latestPoint.portfolioValue)}`
     : 'Portfolio value trend';
 
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
-  const dotStroke = isDark ? '#0F172A' : '#FFFFFF';
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
+  const dotStroke = 'var(--paper)';
 
   return (
     <section
       aria-label="Portfolio Value"
-      className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+      className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-            Portfolio Value
+            Portfolio value
           </h2>
           <Link
             to="/performance"
-            className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+            className="text-xs font-medium text-accent hover:underline"
           >
             Performance
           </Link>
@@ -217,7 +196,7 @@ export function PortfolioTrendChart({ data }) {
                       aria-pressed={selected}
                       className={`min-h-11 rounded px-2 text-xs transition md:min-h-7 ${
                         selected
-                          ? 'bg-[#EFF4FF] font-semibold text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-400'
+                          ? 'bg-accent-soft font-semibold text-accent'
                           : enabled
                             ? 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                             : 'cursor-not-allowed text-slate-300 dark:text-slate-600'
@@ -247,7 +226,7 @@ export function PortfolioTrendChart({ data }) {
           <p>No portfolio snapshots recorded yet.</p>
           <Link
             to="/performance"
-            className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+            className="text-xs font-medium text-accent hover:underline"
           >
             View performance analytics
           </Link>
@@ -255,7 +234,7 @@ export function PortfolioTrendChart({ data }) {
       ) : showTable ? (
         <div className="max-h-64 overflow-auto border-t border-slate-200 dark:border-slate-800">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[#F8FAFC] text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+            <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
                 <th className="px-3 py-2 font-semibold">Snapshot Date</th>
                 <th className="px-3 py-2 text-right font-semibold">Total AUM</th>
@@ -278,8 +257,8 @@ export function PortfolioTrendChart({ data }) {
       ) : (
         <div className="h-64 w-full pt-2" role="img" aria-label={chartAriaLabel}>
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={filteredData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
-              <CartesianGrid stroke={gridStroke} vertical={false} />
+            <AreaChart data={filteredData} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
+              <CartesianGrid stroke={gridStroke} strokeDasharray="3 4" vertical={false} />
               <XAxis
                 dataKey="date"
                 tickFormatter={(val) => formatAxisDate(val, spanMultiYear)}
@@ -294,18 +273,20 @@ export function PortfolioTrendChart({ data }) {
                 tick={{ fontSize: 12, fill: tickFill, style: { fontVariantNumeric: 'tabular-nums' } }}
                 axisLine={false}
                 tickLine={false}
-                width={68}
+                width={57}
               />
               <Tooltip content={<TrendTooltip formatCurrency={formatCurrency} />} />
-              <Line
-                type="monotone"
+              <Area
+                type="linear"
+                fill="var(--equity)"
+                fillOpacity={0.07}
                 dataKey="portfolioValue"
                 stroke={EQUITY_COLOR}
                 strokeWidth={2}
-                dot={{ r: 3, fill: EQUITY_COLOR, strokeWidth: 2, stroke: dotStroke }}
+                dot={{ r: 4, fill: EQUITY_COLOR, strokeWidth: 2, stroke: dotStroke }}
                 activeDot={{ r: 5, fill: EQUITY_COLOR }}
               />
-            </LineChart>
+            </AreaChart>
           </ResponsiveContainer>
         </div>
       )}
@@ -324,16 +305,16 @@ export function AssetAllocationChart({ data }) {
   return (
     <section
       aria-label="Asset Allocation"
-      className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+      className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-4 flex items-baseline justify-between gap-3">
-        <div className="flex items-baseline gap-3">
+        <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-            Asset Allocation
+            Asset allocation
           </h2>
           <Link
             to="/asset-allocation"
-            className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+            className="text-xs font-medium text-accent hover:underline"
           >
             Details
           </Link>
@@ -346,7 +327,7 @@ export function AssetAllocationChart({ data }) {
             aria-pressed={showTable}
             className="min-h-11 text-xs font-medium text-slate-600 hover:text-slate-900 md:min-h-7 dark:text-slate-400 dark:hover:text-slate-100"
           >
-            {showTable ? 'Bar' : 'Table'}
+            {showTable ? 'Chart' : 'Table'}
           </button>
         )}
       </div>
@@ -356,7 +337,7 @@ export function AssetAllocationChart({ data }) {
           <p>No active holdings.</p>
           <Link
             to="/investments"
-            className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+            className="text-xs font-medium text-accent hover:underline"
           >
             Add an investment
           </Link>
@@ -364,7 +345,7 @@ export function AssetAllocationChart({ data }) {
       ) : showTable ? (
         <div className="overflow-auto border-t border-slate-200 dark:border-slate-800">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[#F8FAFC] text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+            <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
                 <th className="px-3 py-2 font-semibold">Category</th>
                 <th className="px-3 py-2 text-right font-semibold">Weight</th>
@@ -389,24 +370,19 @@ export function AssetAllocationChart({ data }) {
           </table>
         </div>
       ) : (
-        <div className="space-y-5">
-          {/* Proportional Equity vs Debt bar */}
-          <div
-            role="img"
-            aria-label={`Asset allocation bar: ${chartSummary}`}
-            className="flex h-3 w-full overflow-hidden rounded-xs bg-slate-100 dark:bg-slate-800"
-          >
-            {data.map((item) => (
-              <div
-                key={item.category}
-                style={{
-                  width: `${Math.max(0, Number(item.percentage) || 0)}%`,
-                  backgroundColor: item.category === 'EQUITY' ? EQUITY_COLOR : DEBT_COLOR,
-                }}
-              />
-            ))}
+        <div className="flex flex-1 flex-col justify-center gap-4">
+          <div role="img" aria-label={chartSummary} className="h-36">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie data={data} dataKey="value" nameKey="name" innerRadius={50} outerRadius={70}
+                  startAngle={90} endAngle={-270} paddingAngle={2} stroke="none" isAnimationActive={false}>
+                  {data.map((item) => (
+                    <Cell key={item.category} fill={item.category === 'EQUITY' ? EQUITY_COLOR : DEBT_COLOR} />
+                  ))}
+                </Pie>
+              </PieChart>
+            </ResponsiveContainer>
           </div>
-
           <ul className="divide-y divide-slate-100 dark:divide-slate-800">
             {data.map((item) => (
               <li
@@ -441,28 +417,27 @@ export function AssetAllocationChart({ data }) {
 }
 
 export function InvestmentDistributionChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
   const [showTable, setShowTable] = useState(false);
-  const chartHeight = Math.max(220, data.length * 52);
+  const chartHeight = Math.max(246, data.length * 48);
   const topAsset = data[0];
   const chartAriaLabel = topAsset
     ? `Distribution by asset type across ${data.length} types; largest is ${topAsset.assetType} at ${formatCurrency(topAsset.value)}`
     : 'Distribution by asset type';
 
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
-  const yLabelFill = isDark ? '#E2E8F0' : '#0F172A';
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
+  const yLabelFill = 'var(--ink)';
 
   return (
     <section
       aria-label="Distribution by Asset Type"
-      className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+      className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-          Distribution by Asset Type
+          Distribution by asset type
         </h2>
 
         <div className="flex flex-wrap items-center gap-4">
@@ -471,11 +446,11 @@ export function InvestmentDistributionChart({ data }) {
             aria-label="Asset category legend"
           >
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#1D4ED8]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-equity" aria-hidden="true" />
               Equity
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-xs bg-[#4B5563]" aria-hidden="true" />
+              <span className="h-2.5 w-2.5 rounded-xs bg-debt" aria-hidden="true" />
               Debt
             </span>
           </div>
@@ -498,7 +473,7 @@ export function InvestmentDistributionChart({ data }) {
           <p>No investment distribution data available yet.</p>
           <Link
             to="/investments"
-            className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+            className="text-xs font-medium text-accent hover:underline"
           >
             Record a holding
           </Link>
@@ -506,7 +481,7 @@ export function InvestmentDistributionChart({ data }) {
       ) : showTable ? (
         <div className="max-h-72 overflow-auto border-t border-slate-200 dark:border-slate-800">
           <table className="w-full border-collapse text-left text-xs">
-            <thead className="bg-[#F8FAFC] text-slate-500 dark:bg-slate-950 dark:text-slate-400">
+            <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
                 <th className="px-3 py-2 font-semibold">Asset Type</th>
                 <th className="px-3 py-2 font-semibold">Category</th>
@@ -558,14 +533,14 @@ export function InvestmentDistributionChart({ data }) {
               <YAxis
                 type="category"
                 dataKey="assetType"
-                width={148}
+                width={124}
                 interval={0}
                 tick={<WrappedYAxisTick fill={yLabelFill} />}
                 axisLine={false}
                 tickLine={false}
               />
               <Tooltip content={<DistributionTooltip formatCurrency={formatCurrency} />} />
-              <Bar dataKey="value" radius={[0, 3, 3, 0]} maxBarSize={22}>
+              <Bar dataKey="value" radius={[0, 3, 3, 0]} maxBarSize={16}>
                 {data.map((entry) => (
                   <Cell
                     key={entry.assetType}

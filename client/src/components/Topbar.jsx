@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Bell, Menu, Search, X } from 'lucide-react';
+import { Bell, ChevronDown, Menu, Search, X } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useAuth } from '../context/useAuth';
 import { usePreferences } from '../context/usePreferences';
@@ -153,7 +153,7 @@ export default function Topbar({ onMenuClick }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="flex h-16 items-center justify-between gap-1 px-2 sm:gap-4 sm:px-6 lg:px-7 2xl:px-10">
         <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
@@ -165,21 +165,25 @@ export default function Topbar({ onMenuClick }) {
           </button>
 
           <Link to="/dashboard" className="inline-flex items-center">
-            <BrandLogo showSubtitle={false} />
+            <BrandLogo showSubtitle={false} width={105} />
           </Link>
         </div>
 
-        <form onSubmit={handleSearchSubmit} className="hidden max-w-sm flex-1 md:block">
+        <form onSubmit={handleSearchSubmit} className="hidden max-w-sm min-w-0 flex-1 md:block">
           <div className="relative">
+            <Search size={16} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-500" aria-hidden="true" />
+            {!searchQuery && (
+              <kbd aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 rounded border border-slate-300 px-1.5 text-xs text-slate-500 dark:border-slate-600 dark:text-slate-400">/</kbd>
+            )}
             <input
               ref={desktopSearchRef}
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search clients..."
+              placeholder="Search clients…"
               aria-label="Global client search"
               aria-keyshortcuts="Meta+K Control+K /"
-              className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] py-1.5 pl-3 pr-8 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#1D4ED8] focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
+              className="w-full rounded-lg border border-slate-200 bg-canvas py-2 pl-9 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-accent focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
             {searchQuery && (
               <button
@@ -239,7 +243,7 @@ export default function Topbar({ onMenuClick }) {
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
               {unreadAlerts.length > 0 && (
-                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded bg-[#1D4ED8] px-1 text-[10px] font-semibold tabular-nums text-white md:right-0 md:top-0">
+                <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded bg-equity px-1 text-[10px] font-semibold tabular-nums text-white md:right-0 md:top-0">
                   {unreadBadgeText}
                 </span>
               )}
@@ -249,7 +253,7 @@ export default function Topbar({ onMenuClick }) {
               <div
                 role="region"
                 aria-label="SIP Reminders"
-                className="fixed inset-x-4 top-14 mt-1 rounded-xl border border-slate-200 bg-white p-3 shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 dark:border-slate-800 dark:bg-slate-900"
+                className="fixed inset-x-4 top-16 mt-1 rounded-xl border border-slate-200 bg-white p-3 shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
@@ -258,7 +262,7 @@ export default function Topbar({ onMenuClick }) {
                   <Link
                     to="/sip-management"
                     onClick={() => setNotificationsOpen(false)}
-                    className="inline-flex min-h-9 items-center text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] dark:text-blue-400"
+                    className="inline-flex min-h-9 items-center text-xs font-semibold text-accent hover:text-action"
                   >
                     Manage SIPs
                   </Link>
@@ -271,7 +275,7 @@ export default function Topbar({ onMenuClick }) {
                 {alertsError && (
                   <div
                     role="alert"
-                    className="mt-2 flex items-center justify-between gap-2 rounded bg-[#FEF2F2] px-2.5 py-2 text-xs text-[#B91C1C] dark:bg-rose-950/50 dark:text-rose-300"
+                    className="mt-2 flex items-center justify-between gap-2 rounded bg-[#FEF2F2] px-2.5 py-2 text-xs text-red-700 dark:bg-rose-950/50 dark:text-rose-300"
                   >
                     <span>{alertsError}</span>
                     <button
@@ -287,7 +291,7 @@ export default function Topbar({ onMenuClick }) {
                 {ackError && (
                   <p
                     role="alert"
-                    className="mt-2 rounded bg-[#FEF2F2] px-2.5 py-1.5 text-xs text-[#B91C1C] dark:bg-rose-950/50 dark:text-rose-300"
+                    className="mt-2 rounded bg-[#FEF2F2] px-2.5 py-1.5 text-xs text-red-700 dark:bg-rose-950/50 dark:text-rose-300"
                   >
                     {ackError}
                   </p>
@@ -315,7 +319,7 @@ export default function Topbar({ onMenuClick }) {
                               {!item.isRead && (
                                 <span
                                   aria-hidden="true"
-                                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#1D4ED8]"
+                                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-equity"
                                 />
                               )}
                               <span className="truncate">{item.clientName}</span>
@@ -341,7 +345,7 @@ export default function Topbar({ onMenuClick }) {
                               type="button"
                               disabled={acknowledgingId === item.id}
                               onClick={() => handleAcknowledge(item.id)}
-                              className="inline-flex min-h-8 items-center font-semibold text-[#1D4ED8] hover:text-[#1E40AF] disabled:opacity-50 dark:text-blue-400"
+                              className="inline-flex min-h-8 items-center font-semibold text-accent hover:text-action disabled:opacity-50"
                             >
                               {acknowledgingId === item.id ? 'Saving...' : 'Mark read'}
                             </button>
@@ -366,9 +370,13 @@ export default function Topbar({ onMenuClick }) {
               aria-label="Advisor account menu"
               aria-expanded={profileOpen}
               aria-haspopup="true"
-              className="inline-flex min-h-11 items-center rounded px-2.5 text-sm font-medium text-slate-900 transition hover:bg-slate-100 md:min-h-9 dark:text-slate-100 dark:hover:bg-slate-800"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 sm:px-2.5 text-sm font-medium text-slate-900 transition hover:bg-slate-100 md:min-h-9 dark:text-slate-100 dark:hover:bg-slate-800"
             >
-              <span className="max-w-36 truncate">{advisor?.name || 'Advisor'}</span>
+              <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-action text-xs font-semibold text-on-action">
+                {(advisor?.name || 'Advisor').trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase()}
+              </span>
+              <span className="hidden max-w-36 truncate sm:block">{advisor?.name || 'Advisor'}</span>
+              <ChevronDown size={15} className="hidden sm:block" aria-hidden="true" />
             </button>
 
             {profileOpen && (
@@ -403,7 +411,7 @@ export default function Topbar({ onMenuClick }) {
                   <button
                     type="button"
                     onClick={handleLogout}
-                    className="flex min-h-11 w-full items-center rounded-lg px-3 py-1.5 text-left text-sm font-medium text-[#B91C1C] hover:bg-[#FEF2F2] md:min-h-9 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                    className="flex min-h-11 w-full items-center rounded-lg px-3 py-1.5 text-left text-sm font-medium text-red-700 hover:bg-[#FEF2F2] md:min-h-9 dark:text-rose-400 dark:hover:bg-rose-950/50"
                   >
                     Log out
                   </button>
@@ -425,9 +433,9 @@ export default function Topbar({ onMenuClick }) {
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search clients..."
+              placeholder="Search clients…"
               aria-label="Global client search"
-              className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] py-2 pl-3 pr-9 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-[#1D4ED8] focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
+              className="w-full rounded-lg border border-slate-200 bg-canvas py-2 pl-3 pr-9 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-accent focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
             {searchQuery && (
               <button

@@ -103,14 +103,14 @@ export default function InvestmentDetailsPage() {
               <button
                 type="button"
                 onClick={() => setEditModalOpen(true)}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Edit Info
               </button>
               <button
                 type="button"
                 onClick={() => setTxModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Record Transaction
@@ -135,7 +135,7 @@ export default function InvestmentDetailsPage() {
                     <span
                       className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
                         inv.planType === 'REGULAR'
-                          ? 'border-emerald-200 bg-emerald-50 text-[#15803D] dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
+                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
                           : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                       }`}
                     >
@@ -145,7 +145,7 @@ export default function InvestmentDetailsPage() {
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     <Link
                       to={`/clients/${inv.clientId}`}
-                      className="font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
+                      className="font-semibold text-accent hover:underline"
                     >
                       {inv.clientName}
                     </Link>{' '}
@@ -159,7 +159,7 @@ export default function InvestmentDetailsPage() {
                 <span
                   className={`text-xs font-semibold ${
                     inv.category === 'EQUITY'
-                      ? 'text-[#1D4ED8] dark:text-blue-400'
+                      ? 'text-accent'
                       : 'text-slate-600 dark:text-slate-400'
                   }`}
                 >
@@ -169,8 +169,8 @@ export default function InvestmentDetailsPage() {
             </section>
 
             <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-              <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x dark:divide-slate-800">
-                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 lg:border-b-0 lg:border-r-0 dark:sm:border-slate-800">
+              <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
+                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Total Invested
                   </p>
@@ -182,7 +182,7 @@ export default function InvestmentDetailsPage() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Total Units
                   </p>
@@ -194,7 +194,7 @@ export default function InvestmentDetailsPage() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:border-r sm:border-slate-200 lg:border-r-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Current Value
                   </p>
@@ -213,9 +213,9 @@ export default function InvestmentDetailsPage() {
                   <p
                     className={`mt-1.5 text-2xl font-bold tabular-nums ${
                       isPositive
-                        ? 'text-[#15803D] dark:text-emerald-400'
+                        ? 'text-emerald-700 dark:text-emerald-400'
                         : isNegative
-                          ? 'text-[#B91C1C] dark:text-rose-400'
+                          ? 'text-red-700 dark:text-rose-400'
                           : 'text-slate-900 dark:text-slate-100'
                     }`}
                   >
@@ -225,9 +225,9 @@ export default function InvestmentDetailsPage() {
                   <p
                     className={`mt-1 text-xs font-medium tabular-nums ${
                       isPositive
-                        ? 'text-[#15803D] dark:text-emerald-400'
+                        ? 'text-emerald-700 dark:text-emerald-400'
                         : isNegative
-                          ? 'text-[#B91C1C] dark:text-rose-400'
+                          ? 'text-red-700 dark:text-rose-400'
                           : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
@@ -254,7 +254,7 @@ export default function InvestmentDetailsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                      <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <th className="px-6 py-3">Date</th>
                         <th className="px-4 py-3">Type</th>
                         <th className="px-4 py-3 text-right">Amount</th>
@@ -268,7 +268,7 @@ export default function InvestmentDetailsPage() {
                         return (
                           <tr
                             key={tx.id}
-                            className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                            className="hover:bg-canvas dark:hover:bg-slate-800/50"
                           >
                             <td className="px-6 py-3.5 text-xs tabular-nums text-slate-600 dark:text-slate-400">
                               {formatDate(tx.transactionDate)}
@@ -277,9 +277,9 @@ export default function InvestmentDetailsPage() {
                               <span
                                 className={`text-xs font-semibold ${
                                   isRedemption
-                                    ? 'text-[#B91C1C] dark:text-rose-400'
+                                    ? 'text-red-700 dark:text-rose-400'
                                     : tx.transactionType === 'SIP'
-                                      ? 'text-[#1D4ED8] dark:text-blue-400'
+                                      ? 'text-accent'
                                       : 'text-slate-600 dark:text-slate-400'
                                 }`}
                               >
@@ -289,7 +289,7 @@ export default function InvestmentDetailsPage() {
                             <td
                               className={`px-4 py-3.5 text-right font-semibold tabular-nums ${
                                 isRedemption
-                                  ? 'text-[#B91C1C] dark:text-rose-400'
+                                  ? 'text-red-700 dark:text-rose-400'
                                   : 'text-slate-900 dark:text-slate-100'
                               }`}
                             >

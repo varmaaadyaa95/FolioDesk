@@ -106,27 +106,27 @@ export default function ClientDetailsPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Link
                 to={`/clients/${client.id}/allocation`}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-[#1D4ED8] transition hover:bg-[#EFF4FF] dark:border-slate-700 dark:bg-slate-900 dark:text-blue-400 dark:hover:bg-blue-950/50"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-accent transition hover:bg-accent-soft dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-accent-soft"
               >
-                Asset Allocation
+                Asset allocation
               </Link>
               <Link
                 to={`/reports?clientId=${client.id}`}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 PDF Report
               </Link>
               <button
                 type="button"
                 onClick={() => setEditModalOpen(true)}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Edit Client
               </button>
               <button
                 type="button"
                 onClick={() => setDeleteModalOpen(true)}
-                className="rounded-lg border border-rose-200 bg-white px-3.5 py-2 text-sm font-medium text-[#B91C1C] transition hover:bg-rose-50 dark:border-rose-900/60 dark:bg-slate-900 dark:text-rose-400 dark:hover:bg-rose-950/50"
+                className="rounded-lg border border-rose-200 bg-white px-3.5 py-2 text-sm font-medium text-red-700 transition hover:bg-rose-50 dark:border-rose-900/60 dark:bg-slate-900 dark:text-rose-400 dark:hover:bg-rose-950/50"
               >
                 Delete Client
               </button>
@@ -175,8 +175,8 @@ export default function ClientDetailsPage() {
 
             {/* Unified Summary Strip */}
             <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-              <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x dark:divide-slate-800">
-                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 lg:border-b-0 lg:border-r-0 dark:sm:border-slate-800">
+              <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
+                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Total Investments
                   </p>
@@ -185,7 +185,7 @@ export default function ClientDetailsPage() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Total Invested
                   </p>
@@ -194,11 +194,11 @@ export default function ClientDetailsPage() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:border-r sm:border-slate-200 lg:border-r-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Current Portfolio Value
                   </p>
-                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                  <p className="mt-1.5 text-2xl font-bold tabular-nums text-accent">
                     {formatCurrency(summary.currentPortfolioValue)}
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function ClientDetailsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                      <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <th className="px-6 py-3">Investment</th>
                         <th className="px-4 py-3">Category</th>
                         <th className="px-4 py-3">Folio</th>
@@ -243,12 +243,12 @@ export default function ClientDetailsPage() {
                       {investments.map((inv) => (
                         <tr
                           key={inv.id}
-                          className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                          className="hover:bg-canvas dark:hover:bg-slate-800/50"
                         >
                           <td className="px-6 py-3.5">
                             <Link
                               to={`/investments/${inv.id}`}
-                              className="font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                              className="font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                             >
                               {inv.investmentName}
                             </Link>
@@ -260,7 +260,7 @@ export default function ClientDetailsPage() {
                             <span
                               className={`text-xs font-semibold ${
                                 inv.asset.category === 'EQUITY'
-                                  ? 'text-[#1D4ED8] dark:text-blue-400'
+                                  ? 'text-accent'
                                   : 'text-slate-600 dark:text-slate-400'
                               }`}
                             >
@@ -303,7 +303,7 @@ export default function ClientDetailsPage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                      <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <th className="px-6 py-3">Date</th>
                         <th className="px-4 py-3">Investment</th>
                         <th className="px-4 py-3">Type</th>
@@ -318,7 +318,7 @@ export default function ClientDetailsPage() {
                         return (
                           <tr
                             key={tx.id}
-                            className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                            className="hover:bg-canvas dark:hover:bg-slate-800/50"
                           >
                             <td className="px-6 py-3.5 whitespace-nowrap text-xs tabular-nums text-slate-600 dark:text-slate-400">
                               {formatDate(tx.transactionDate)}
@@ -335,9 +335,9 @@ export default function ClientDetailsPage() {
                               <span
                                 className={`text-xs font-semibold ${
                                   isRedemption
-                                    ? 'text-[#B91C1C] dark:text-rose-400'
+                                    ? 'text-red-700 dark:text-rose-400'
                                     : tx.transactionType === 'SIP'
-                                      ? 'text-[#1D4ED8] dark:text-blue-400'
+                                      ? 'text-accent'
                                       : 'text-slate-600 dark:text-slate-400'
                                 }`}
                               >
@@ -354,7 +354,7 @@ export default function ClientDetailsPage() {
                             <td
                               className={`px-6 py-3.5 text-right font-semibold tabular-nums ${
                                 isRedemption
-                                  ? 'text-[#B91C1C] dark:text-rose-400'
+                                  ? 'text-red-700 dark:text-rose-400'
                                   : 'text-slate-900 dark:text-slate-100'
                               }`}
                             >

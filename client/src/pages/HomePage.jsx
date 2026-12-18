@@ -63,7 +63,7 @@ export default function HomePage() {
     <AppLayout>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-          System Status
+          System status
         </h1>
 
         <SystemStatusCard

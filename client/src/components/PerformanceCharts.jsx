@@ -1,3 +1,4 @@
+import { wrapChartLabel } from '../utils/wrapChartLabel';
 import {
   Area,
   AreaChart,
@@ -17,37 +18,15 @@ import { formatDate } from '../utils/formatters';
 
 function formatShortFundAlias(name = '') {
   return String(name)
-    .replace(/\s*-\s*(Direct|Regular)\s*(Plan)?\s*(-\s*)?(Growth|IDCW|Dividend)?$/i, '')
+    .replace(/\s*[-–—]\s*(Direct|Regular)\s*(Plan)?\s*([-–—]\s*)?(Growth|IDCW|Dividend)?$/i, '')
     .replace(/\s+(Fund|Plan)$/i, '')
     .trim();
 }
 
-function wrapTwoLines(text, maxLineLen = 14) {
-  const words = String(text || '').trim().split(/\s+/);
-  if (words.length <= 1) return [String(text || '')];
-
-  const lines = [];
-  let current = '';
-  for (const word of words) {
-    const candidate = current ? `${current} ${word}` : word;
-    if (candidate.length <= maxLineLen || !current) {
-      current = candidate;
-    } else {
-      lines.push(current);
-      current = word;
-    }
-  }
-  if (current) lines.push(current);
-  if (lines.length > 2) {
-    return [lines[0], lines.slice(1).join(' ')];
-  }
-  return lines;
-}
-
-function WrappedXAxisTick({ x, y, payload, fill = '#475569' }) {
+function WrappedXAxisTick({ x, y, payload, fill = 'var(--debt)' }) {
   const fullLabel = String(payload?.value || '');
   const alias = formatShortFundAlias(fullLabel);
-  const lines = wrapTwoLines(alias, 15);
+  const lines = wrapChartLabel(alias, 12);
 
   return (
     <g transform={`translate(${x},${y})`}>
@@ -82,7 +61,7 @@ function SnapshotTooltip({ active, payload, label, formatCurrency }) {
       <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
         {formatCurrency(item.portfolioValue)}
       </p>
-      <p className="text-[11px] tabular-nums text-[#1D4ED8] dark:text-blue-400">
+      <p className="text-[11px] tabular-nums text-accent">
         Actual snapshot ({item.snapshotClientsCount}{' '}
         {item.snapshotClientsCount === 1 ? 'client' : 'clients'})
       </p>
@@ -102,12 +81,12 @@ function ContributionsTooltip({ active, payload, label, formatCurrency }) {
         Cumulative Net: {formatCurrency(item.cumulativeNetInvested)}
       </p>
       {item.contributions > 0 && (
-        <p className="text-xs tabular-nums text-[#15803D] dark:text-emerald-400">
+        <p className="text-xs tabular-nums text-emerald-700 dark:text-emerald-400">
           + Inflow: {formatCurrency(item.contributions)}
         </p>
       )}
       {item.redemptions > 0 && (
-        <p className="text-xs tabular-nums text-[#B91C1C] dark:text-rose-400">
+        <p className="text-xs tabular-nums text-red-700 dark:text-rose-400">
           - Redemption: {formatCurrency(item.redemptions)}
         </p>
       )}
@@ -137,12 +116,11 @@ function CurrencyComparisonTooltip({ active, payload, label, formatCurrency }) {
 }
 
 export function PortfolioValueHistoryChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
-  const dotStroke = isDark ? '#0F172A' : '#FFFFFF';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
+  const dotStroke = 'var(--paper)';
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -178,10 +156,10 @@ export function PortfolioValueHistoryChart({ data }) {
                 type="monotone"
                 dataKey="portfolioValue"
                 name="Portfolio Value"
-                stroke="#1D4ED8"
+                stroke="var(--equity)"
                 strokeWidth={2.25}
-                dot={{ r: 3.5, fill: '#1D4ED8', strokeWidth: 2, stroke: dotStroke }}
-                activeDot={{ r: 5.5, fill: '#1D4ED8' }}
+                dot={{ r: 3.5, fill: 'var(--equity)', strokeWidth: 2, stroke: dotStroke }}
+                activeDot={{ r: 5.5, fill: 'var(--equity)' }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -192,12 +170,11 @@ export function PortfolioValueHistoryChart({ data }) {
 }
 
 export function ContributionsOverTimeChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
-  const areaFill = isDark ? '#172554' : '#EFF4FF';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
+  const areaFill = 'var(--accent-soft)';
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -233,7 +210,7 @@ export function ContributionsOverTimeChart({ data }) {
                 type="monotone"
                 dataKey="cumulativeNetInvested"
                 name="Cumulative Net Invested"
-                stroke="#1D4ED8"
+                stroke="var(--equity)"
                 fill={areaFill}
                 strokeWidth={2}
               />
@@ -246,11 +223,10 @@ export function ContributionsOverTimeChart({ data }) {
 }
 
 export function MonthlyInvestmentHistoryChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
 
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -282,9 +258,9 @@ export function MonthlyInvestmentHistoryChart({ data }) {
               />
               <Tooltip content={<CurrencyComparisonTooltip formatCurrency={formatCurrency} />} />
               <Legend wrapperStyle={{ fontSize: '12px', color: tickFill }} />
-              <Bar dataKey="purchases" name="Purchases" fill="#475569" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="sips" name="SIPs" fill="#1D4ED8" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="redemptions" name="Redemptions" fill="#B91C1C" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="purchases" name="Purchases" fill="var(--debt)" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="sips" name="SIPs" fill="var(--equity)" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="redemptions" name="Redemptions" fill="#a63860" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -294,11 +270,10 @@ export function MonthlyInvestmentHistoryChart({ data }) {
 }
 
 export function ValueVsInvestedChart({ data }) {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
 
   return (
     <section className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
@@ -311,8 +286,8 @@ export function ValueVsInvestedChart({ data }) {
           No active holdings to compare.
         </div>
       ) : (
-        <div className="h-72 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="h-72 w-full overflow-x-auto" role="region" aria-label="Holding comparison" tabIndex={0}>
+          <ResponsiveContainer width="100%" minWidth={data.length * 86 + 88} height="100%">
             <BarChart data={data} margin={{ top: 8, right: 16, left: 4, bottom: 12 }}>
               <CartesianGrid stroke={gridStroke} vertical={false} />
               <XAxis
@@ -335,13 +310,13 @@ export function ValueVsInvestedChart({ data }) {
               <Bar
                 dataKey="netInvestedAmount"
                 name="Net Invested"
-                fill="#94A3B8"
+                fill="var(--comparison)"
                 radius={[3, 3, 0, 0]}
               />
               <Bar
                 dataKey="currentValue"
                 name="Current Value"
-                fill="#1D4ED8"
+                fill="var(--equity)"
                 radius={[3, 3, 0, 0]}
               />
             </BarChart>

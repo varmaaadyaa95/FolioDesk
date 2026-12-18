@@ -64,7 +64,7 @@ export default function AssetAllocationPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Asset Allocation
+            Asset allocation
           </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -72,7 +72,7 @@ export default function AssetAllocationPage() {
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
               aria-label="Filter asset allocation by client"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <option value="">All Clients</option>
               {clients.map((client) => (
@@ -85,7 +85,7 @@ export default function AssetAllocationPage() {
             {selectedClientId && (
               <Link
                 to={`/clients/${selectedClientId}/allocation`}
-                className="inline-flex items-center rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+                className="inline-flex items-center rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
                 Client Allocation View →
               </Link>

@@ -1,3 +1,4 @@
+import RowActions from '../components/RowActions';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, Pause, Pencil, Play, Plus, Trash2 } from 'lucide-react';
@@ -22,10 +23,10 @@ import {
 import { formatDate, formatEnumLabel } from '../utils/formatters';
 
 function getStatusTextClass(status) {
-  if (status === 'ACTIVE') return 'text-[#15803D] dark:text-emerald-400';
+  if (status === 'ACTIVE') return 'text-emerald-700 dark:text-emerald-400';
   if (status === 'PAUSED') return 'text-[#B45309] dark:text-amber-400';
   if (status === 'COMPLETED') return 'text-slate-600 dark:text-slate-400';
-  return 'text-[#B91C1C] dark:text-rose-400';
+  return 'text-red-700 dark:text-rose-400';
 }
 
 export default function SipManagementPage() {
@@ -277,7 +278,7 @@ export default function SipManagementPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            SIP Management
+            SIP management
           </h1>
 
           <button
@@ -286,7 +287,7 @@ export default function SipManagementPage() {
               setEditingSip(null);
               setModalOpen(true);
             }}
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF]"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Create SIP Plan
@@ -303,8 +304,8 @@ export default function SipManagementPage() {
 
         {/* Unified Summary Strip */}
         <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-          <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
-            <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 xl:border-r-0 dark:sm:border-slate-800">
+          <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
+            <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Total Active SIPs
               </p>
@@ -322,11 +323,11 @@ export default function SipManagementPage() {
               </p>
             </div>
 
-            <div className="p-5 sm:border-r sm:border-slate-200 xl:border-r-0 dark:sm:border-slate-800">
+            <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                 Total SIP Contributions
               </p>
-              <p className="mt-1.5 text-2xl font-bold tabular-nums text-[#15803D] dark:text-emerald-400">
+              <p className="mt-1.5 text-2xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
                 {formatCurrency(summary.totalSipContributions)}
               </p>
             </div>
@@ -351,7 +352,7 @@ export default function SipManagementPage() {
                   SIP Reminders
                 </h2>
                 {summary.unreadReminderCount > 0 && (
-                  <span className="text-xs font-semibold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                  <span className="text-xs font-semibold tabular-nums text-accent">
                     {summary.unreadReminderCount} unread
                   </span>
                 )}
@@ -362,7 +363,7 @@ export default function SipManagementPage() {
                   <button
                     type="button"
                     onClick={handleMarkAllRead}
-                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#F8FAFC] dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                    className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                   >
                     Mark all read
                   </button>
@@ -371,7 +372,7 @@ export default function SipManagementPage() {
                   type="button"
                   onClick={handleCheckReminders}
                   disabled={checkingReminders}
-                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-[#F8FAFC] disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-canvas disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   {checkingReminders ? 'Checking...' : 'Check Due SIPs'}
                 </button>
@@ -400,7 +401,7 @@ export default function SipManagementPage() {
                         <span>·</span>
                         <Link
                           to={`/sip-management/${reminder.sipPlanId}`}
-                          className="font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+                          className="font-medium text-accent hover:underline"
                         >
                           View SIP Plan
                         </Link>
@@ -411,7 +412,7 @@ export default function SipManagementPage() {
                       <button
                         type="button"
                         onClick={() => handleMarkRead(reminder.id)}
-                        className="shrink-0 text-xs font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
+                        className="shrink-0 text-xs font-semibold text-accent hover:underline"
                       >
                         Acknowledge
                       </button>
@@ -447,7 +448,7 @@ export default function SipManagementPage() {
                     <div className="min-w-0">
                       <Link
                         to={`/sip-management/${sip.id}`}
-                        className="block truncate text-sm font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                        className="block truncate text-sm font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                       >
                         {sip.clientName}
                       </Link>
@@ -496,7 +497,7 @@ export default function SipManagementPage() {
                 }
                 placeholder="Search client or fund..."
                 aria-label="Search SIP plans"
-                className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-[#1D4ED8] focus:bg-white sm:w-56 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
+                className="w-full rounded-lg border border-slate-200 bg-canvas px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-accent focus:bg-white sm:w-56 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
               />
 
               <select
@@ -505,7 +506,7 @@ export default function SipManagementPage() {
                   setFilters((prev) => ({ ...prev, status: e.target.value }))
                 }
                 aria-label="Filter SIPs by status"
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
               >
                 <option value="">All Statuses</option>
                 <option value="ACTIVE">Active</option>
@@ -519,7 +520,7 @@ export default function SipManagementPage() {
                   setFilters((prev) => ({ ...prev, frequency: e.target.value }))
                 }
                 aria-label="Filter SIPs by frequency"
-                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200"
               >
                 <option value="">All Frequencies</option>
                 <option value="MONTHLY">Monthly</option>
@@ -539,9 +540,9 @@ export default function SipManagementPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left text-sm">
+              <table className="sip-plans w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                  <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                     <th className="px-5 py-3">Client &amp; Investment</th>
                     <th className="px-4 py-3">Frequency</th>
                     <th className="px-4 py-3 text-right">SIP Amount</th>
@@ -555,12 +556,12 @@ export default function SipManagementPage() {
                   {sips.map((sip) => (
                     <tr
                       key={sip.id}
-                      className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                      className="hover:bg-canvas dark:hover:bg-slate-800/50"
                     >
                       <td className="px-5 py-3.5">
                         <Link
                           to={`/sip-management/${sip.id}`}
-                          className="font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                          className="font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                         >
                           {sip.investmentName}
                         </Link>
@@ -568,28 +569,27 @@ export default function SipManagementPage() {
                           {sip.clientName} · {formatEnumLabel(sip.assetCategory)}
                         </p>
                       </td>
-                      <td className="px-4 py-3.5 text-slate-700 dark:text-slate-300">
+                      <td data-label="Frequency" className="px-4 py-3.5 text-slate-700 dark:text-slate-300">
                         {formatEnumLabel(sip.frequency)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                      <td data-label="SIP amount" className="px-4 py-3.5 text-right font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                         {formatCurrency(sip.installmentAmount)}
                       </td>
-                      <td className="px-4 py-3.5 text-xs tabular-nums text-slate-600 dark:text-slate-400">
+                      <td data-label="Next instalment" className="px-4 py-3.5 text-xs tabular-nums text-slate-600 dark:text-slate-400">
                         {sip.nextDueDate ? formatDate(sip.nextDueDate) : '—'}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium tabular-nums text-[#15803D] dark:text-emerald-400">
+                      <td data-label="Total contributed" className="px-4 py-3.5 text-right font-medium tabular-nums text-emerald-700 dark:text-emerald-400">
                         {formatCurrency(sip.totalContributions)}
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td data-label="Status" className="px-4 py-3.5">
                         <span className={`text-xs font-semibold ${getStatusTextClass(sip.status)}`}>
                           {formatEnumLabel(sip.status)}
                         </span>
                       </td>
                       <td className="px-5 py-3.5">
-                        <div className="flex items-center justify-end gap-1.5">
+                        <RowActions label={sip.investmentName}>
                           <Link
                             to={`/sip-management/${sip.id}`}
-                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                           >
                             <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             Details
@@ -599,11 +599,6 @@ export default function SipManagementPage() {
                               type="button"
                               disabled={statusUpdatingId === sip.id}
                               onClick={() => handleTogglePauseResume(sip)}
-                              className={
-                                sip.status === 'ACTIVE'
-                                  ? 'inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-amber-200 bg-amber-50/60 px-2.5 py-1 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-100 disabled:opacity-60 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-400 dark:hover:bg-amber-950/60'
-                                  : 'inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-emerald-200 bg-emerald-50/60 px-2.5 py-1 text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-100 disabled:opacity-60 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-400 dark:hover:bg-emerald-950/60'
-                              }
                             >
                               {sip.status === 'ACTIVE' ? (
                                 <>
@@ -624,7 +619,6 @@ export default function SipManagementPage() {
                               setEditingSip(sip);
                               setModalOpen(true);
                             }}
-                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                           >
                             <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             Edit
@@ -632,12 +626,11 @@ export default function SipManagementPage() {
                           <button
                             type="button"
                             onClick={() => handleRequestDeleteSip(sip)}
-                            className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-red-200 bg-red-50/60 px-2.5 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-950/60"
                           >
                             <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             Delete
                           </button>
-                        </div>
+                        </RowActions>
                       </td>
                     </tr>
                   ))}
@@ -663,7 +656,7 @@ export default function SipManagementPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                  <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                     <th className="px-5 py-3">Date</th>
                     <th className="px-4 py-3">Client</th>
                     <th className="px-4 py-3">Investment</th>
@@ -676,7 +669,7 @@ export default function SipManagementPage() {
                   {recentSipTransactions.map((tx) => (
                     <tr
                       key={tx.id}
-                      className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                      className="hover:bg-canvas dark:hover:bg-slate-800/50"
                     >
                       <td className="px-5 py-3 whitespace-nowrap text-xs tabular-nums text-slate-600 dark:text-slate-400">
                         {formatDate(tx.transactionDate)}
@@ -684,7 +677,7 @@ export default function SipManagementPage() {
                       <td className="px-4 py-3 font-medium text-slate-900 dark:text-slate-100">
                         <Link
                           to={`/clients/${tx.clientId}`}
-                          className="hover:text-[#1D4ED8] dark:hover:text-blue-400"
+                          className="hover:text-accent"
                         >
                           {tx.clientName}
                         </Link>
@@ -692,7 +685,7 @@ export default function SipManagementPage() {
                       <td className="px-4 py-3 text-slate-700 dark:text-slate-300">
                         <Link
                           to={`/investments/${tx.investmentId}`}
-                          className="hover:text-[#1D4ED8] dark:hover:text-blue-400"
+                          className="hover:text-accent"
                         >
                           {tx.investmentName}
                         </Link>
@@ -703,7 +696,7 @@ export default function SipManagementPage() {
                       <td className="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-300">
                         {formatCurrency(tx.pricePerUnit)}
                       </td>
-                      <td className="px-5 py-3 text-right font-semibold tabular-nums text-[#15803D] dark:text-emerald-400">
+                      <td className="px-5 py-3 text-right font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                         {formatCurrency(tx.amount)}
                       </td>
                     </tr>

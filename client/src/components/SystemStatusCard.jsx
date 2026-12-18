@@ -25,7 +25,7 @@ export default function SystemStatusCard({
           type="button"
           onClick={onRefresh}
           disabled={loading}
-          className="inline-flex min-h-9 w-fit items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-[#F8FAFC] disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          className="inline-flex min-h-9 w-fit items-center justify-center rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-canvas disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
         >
           {loading ? 'Checking...' : 'Re-check Status'}
         </button>
@@ -52,11 +52,11 @@ export default function SystemStatusCard({
                 Checking...
               </span>
             ) : isHealthy ? (
-              <span className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 Connected
               </span>
             ) : (
-              <span className="text-xs font-semibold text-[#B91C1C] dark:text-rose-400">
+              <span className="text-xs font-semibold text-red-700 dark:text-rose-400">
                 Unavailable
               </span>
             )}
@@ -85,11 +85,11 @@ export default function SystemStatusCard({
                 Checking...
               </span>
             ) : dbConnected ? (
-              <span className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
+              <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                 Connected
               </span>
             ) : (
-              <span className="text-xs font-semibold text-[#B91C1C] dark:text-rose-400">
+              <span className="text-xs font-semibold text-red-700 dark:text-rose-400">
                 Disconnected
               </span>
             )}

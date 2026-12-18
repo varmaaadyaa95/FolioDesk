@@ -39,7 +39,7 @@ export default function UndoToast({
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-0.5 bg-slate-800">
           <div
             key={toastKey}
-            className="h-full origin-left bg-blue-500"
+            className="h-full origin-left bg-equity"
             style={{
               animation: `undo-toast-countdown ${durationMs}ms linear forwards`,
             }}

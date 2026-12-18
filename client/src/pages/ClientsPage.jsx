@@ -1,3 +1,4 @@
+import RowActions from '../components/RowActions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Check, Copy, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
@@ -184,7 +185,7 @@ export default function ClientsPage() {
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF]"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             Add Client
@@ -202,7 +203,7 @@ export default function ClientsPage() {
               }}
               placeholder="Search by name, email, or phone..."
               aria-label="Search clients"
-              className="w-full rounded-lg border border-slate-200 bg-[#F8FAFC] px-3.5 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-[#1D4ED8] focus:bg-white sm:max-w-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
+              className="w-full rounded-lg border border-slate-200 bg-canvas px-3.5 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-accent focus:bg-white sm:max-w-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
 
             <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
@@ -243,7 +244,7 @@ export default function ClientsPage() {
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                    <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                       <th className="px-6 py-3">Client Name</th>
                       <th className="px-4 py-3">Contact</th>
                       <th className="px-4 py-3">Date of Birth</th>
@@ -257,12 +258,12 @@ export default function ClientsPage() {
                     {clients.map((client) => (
                       <tr
                         key={client.id}
-                        className="transition hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                        className="transition hover:bg-canvas dark:hover:bg-slate-800/50"
                       >
                         <td className="px-6 py-3.5">
                           <Link
                             to={`/clients/${client.id}`}
-                            className="font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                            className="font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                           >
                             {client.name}
                           </Link>
@@ -290,17 +291,16 @@ export default function ClientsPage() {
                         <td className="px-4 py-3.5 text-right tabular-nums text-slate-900 dark:text-slate-100">
                           {client.investmentCount}
                         </td>
-                        <td className="px-4 py-3.5 text-right font-medium tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                        <td className="px-4 py-3.5 text-right font-medium tabular-nums text-accent">
                           {client.activeSipCount}
                         </td>
                         <td className="px-4 py-3.5 text-xs tabular-nums text-slate-500 dark:text-slate-400">
                           {formatDate(client.createdAt)}
                         </td>
                         <td className="px-6 py-3.5">
-                          <div className="flex items-center justify-end gap-1.5">
+                          <RowActions label={client.name}>
                             <Link
                               to={`/clients/${client.id}`}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                             >
                               <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               View
@@ -308,7 +308,6 @@ export default function ClientsPage() {
                             <button
                               type="button"
                               onClick={() => openEditModal(client)}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                             >
                               <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               Edit
@@ -316,12 +315,11 @@ export default function ClientsPage() {
                             <button
                               type="button"
                               onClick={() => handleRequestDelete(client)}
-                              className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-red-200 bg-red-50/60 px-2.5 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-950/60"
                             >
                               <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                               Delete
                             </button>
-                          </div>
+                          </RowActions>
                         </td>
                       </tr>
                     ))}
@@ -337,7 +335,7 @@ export default function ClientsPage() {
                       <div>
                         <Link
                           to={`/clients/${client.id}`}
-                          className="text-base font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                          className="text-base font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                         >
                           {client.name}
                         </Link>
@@ -349,7 +347,7 @@ export default function ClientsPage() {
                         <p className="font-medium text-slate-900 dark:text-slate-100">
                           {pluralize(client.investmentCount, 'holding')}
                         </p>
-                        <p className="font-medium text-[#1D4ED8] dark:text-blue-400">
+                        <p className="font-medium text-accent">
                           {pluralize(client.activeSipCount, 'active SIP')}
                         </p>
                       </div>
