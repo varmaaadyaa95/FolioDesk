@@ -62,31 +62,3 @@
     transform: scaleX(0);
   }
 }
-
-@keyframes logo-jump-roll {
-  0% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-  30% {
-    transform: translateY(-6px) rotate(-10deg) scale(1.08);
-  }
-  60% {
-    transform: translateY(0) rotate(10deg) scale(1.04);
-  }
-  80% {
-    transform: translateY(-2px) rotate(-4deg) scale(1.02);
-  }
-  100% {
-    transform: translateY(0) rotate(0deg) scale(1);
-  }
-}
-
-.group:hover .brand-logo-icon {
-  animation: logo-jump-roll 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .group:hover .brand-logo-icon {
-    animation: none;
-  }
-}

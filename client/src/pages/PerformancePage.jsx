@@ -61,7 +61,7 @@ export default function PerformancePage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Performance Analytics — FolioDesk';
+    document.title = 'Performance Analytics — Lotbind';
     return () => {
       document.title = previousTitle;
     };

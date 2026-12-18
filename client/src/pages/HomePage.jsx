@@ -10,7 +10,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'System Status — FolioDesk';
+    document.title = 'System Status — Lotbind';
     return () => {
       document.title = previousTitle;
     };

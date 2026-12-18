@@ -108,7 +108,7 @@ export default function ClientsPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Clients — FolioDesk';
+    document.title = 'Clients — Lotbind';
     return () => {
       document.title = previousTitle;
     };

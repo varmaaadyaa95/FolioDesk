@@ -110,7 +110,7 @@ export default function InvestmentsPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Investments & Transactions — FolioDesk';
+    document.title = 'Investments & Transactions — Lotbind';
     return () => {
       document.title = previousTitle;
     };

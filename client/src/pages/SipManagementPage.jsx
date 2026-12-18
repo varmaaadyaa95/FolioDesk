@@ -153,7 +153,7 @@ export default function SipManagementPage() {
 
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'SIP Management — FolioDesk';
+    document.title = 'SIP Management — Lotbind';
     return () => {
       document.title = previousTitle;
     };
