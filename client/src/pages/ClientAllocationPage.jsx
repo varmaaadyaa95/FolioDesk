@@ -55,7 +55,7 @@ export default function ClientAllocationPage() {
 
           <Link
             to="/asset-allocation"
-            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+            className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             All Clients Allocation
           </Link>
@@ -69,7 +69,7 @@ export default function ClientAllocationPage() {
           <>
             <div>
               <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-                {allocation?.client?.name} — Asset Allocation
+                {allocation?.client?.name} — Asset allocation
               </h1>
               {allocation?.client?.email && (
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

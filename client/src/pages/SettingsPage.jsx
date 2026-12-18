@@ -112,7 +112,7 @@ export default function SettingsPage() {
               <div
                 role="radiogroup"
                 aria-label="Appearance theme"
-                className="inline-flex w-fit rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 dark:border-slate-800 dark:bg-slate-950"
+                className="inline-flex w-fit rounded-lg border border-slate-200 bg-canvas p-1 dark:border-slate-800 dark:bg-slate-950"
               >
                 {THEME_OPTIONS.map((option) => {
                   const selected = theme === option.value;
@@ -125,7 +125,7 @@ export default function SettingsPage() {
                       onClick={() => setTheme(option.value)}
                       className={`min-h-8 rounded-md px-3.5 py-1 text-xs transition ${
                         selected
-                          ? 'bg-white font-semibold text-[#1D4ED8] shadow-xs dark:bg-slate-800 dark:text-blue-400'
+                          ? 'bg-white font-semibold text-accent shadow-xs dark:bg-slate-800'
                           : 'font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                       }`}
                     >
@@ -151,7 +151,7 @@ export default function SettingsPage() {
                   <div
                     role="radiogroup"
                     aria-label="Reporting currency"
-                    className="inline-flex rounded-lg border border-slate-200 bg-[#F8FAFC] p-1 dark:border-slate-800 dark:bg-slate-950"
+                    className="inline-flex rounded-lg border border-slate-200 bg-canvas p-1 dark:border-slate-800 dark:bg-slate-950"
                   >
                     {CURRENCY_OPTIONS.map((option) => {
                       const selected = currency === option.value;
@@ -164,7 +164,7 @@ export default function SettingsPage() {
                           onClick={() => setCurrency(option.value)}
                           className={`min-h-8 rounded-md px-3.5 py-1 text-xs transition ${
                             selected
-                              ? 'bg-white font-semibold text-[#1D4ED8] shadow-xs dark:bg-slate-800 dark:text-blue-400'
+                              ? 'bg-white font-semibold text-accent shadow-xs dark:bg-slate-800'
                               : 'font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                           }`}
                         >
@@ -188,7 +188,7 @@ export default function SettingsPage() {
                         onChange={handleRateChange}
                         onBlur={handleRateBlur}
                         aria-label="USD to INR exchange rate"
-                        className="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-right text-sm font-medium tabular-nums text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                        className="w-24 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-right text-sm font-medium tabular-nums text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                       />
                       <span className="font-medium">INR</span>
                     </div>
@@ -196,7 +196,7 @@ export default function SettingsPage() {
                 </div>
 
                 {currency === 'USD' && rateError && (
-                  <p role="alert" className="text-xs text-[#B91C1C] dark:text-rose-400">
+                  <p role="alert" className="text-xs text-red-700 dark:text-rose-400">
                     {rateError}
                   </p>
                 )}

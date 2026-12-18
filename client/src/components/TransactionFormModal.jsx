@@ -189,7 +189,7 @@ export default function TransactionFormModal({
                 name="clientId"
                 value={form.clientId}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="">Select client...</option>
                 {clients.map((client) => (
@@ -218,7 +218,7 @@ export default function TransactionFormModal({
                 value={form.investmentId}
                 onChange={handleChange}
                 disabled={!form.clientId}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
               >
                 <option value="">
                   {form.clientId ? 'Select investment...' : 'Select client first'}
@@ -267,7 +267,7 @@ export default function TransactionFormModal({
                 name="transactionType"
                 value={form.transactionType}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="PURCHASE">Purchase</option>
                 <option value="SIP">SIP Installment</option>
@@ -294,7 +294,7 @@ export default function TransactionFormModal({
                 max={TODAY_DATE}
                 value={form.transactionDate}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.transactionDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -321,7 +321,7 @@ export default function TransactionFormModal({
                 value={form.amount}
                 onChange={handleChange}
                 placeholder="15000.00"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm tabular-nums text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm tabular-nums text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.amount && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -346,7 +346,7 @@ export default function TransactionFormModal({
                 value={form.pricePerUnit}
                 onChange={handleChange}
                 placeholder="83.6400"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm tabular-nums text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm tabular-nums text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.pricePerUnit && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -371,7 +371,7 @@ export default function TransactionFormModal({
                 value={form.units}
                 onChange={handleChange}
                 placeholder="179.340029"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 font-mono text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2.5 font-mono text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.units && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -393,7 +393,7 @@ export default function TransactionFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? 'Recording...' : 'Record Transaction'}
             </button>

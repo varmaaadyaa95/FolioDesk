@@ -114,7 +114,7 @@ export default function SipDetailsPage() {
                   className={`rounded-lg border px-3.5 py-2 text-sm font-medium ${
                     sip.status === 'ACTIVE'
                       ? 'border-amber-200 bg-amber-50 text-[#B45309] hover:bg-amber-100 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300 dark:hover:bg-amber-950/70'
-                      : 'border-emerald-200 bg-emerald-50 text-[#15803D] hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70'
+                      : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70'
                   }`}
                 >
                   {sip.status === 'ACTIVE' ? 'Pause SIP' : 'Resume SIP'}
@@ -123,14 +123,14 @@ export default function SipDetailsPage() {
               <button
                 type="button"
                 onClick={() => setEditModalOpen(true)}
-                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Edit Plan
               </button>
               <button
                 type="button"
                 onClick={() => setTxModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#1E40AF]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Record SIP Transaction
@@ -154,7 +154,7 @@ export default function SipDetailsPage() {
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     <Link
                       to={`/clients/${sip.clientId}`}
-                      className="font-semibold text-[#1D4ED8] hover:underline dark:text-blue-400"
+                      className="font-semibold text-accent hover:underline"
                     >
                       {sip.clientName}
                     </Link>{' '}
@@ -165,7 +165,7 @@ export default function SipDetailsPage() {
                 <span
                   className={`text-xs font-semibold ${
                     sip.status === 'ACTIVE'
-                      ? 'text-[#15803D] dark:text-emerald-400'
+                      ? 'text-emerald-700 dark:text-emerald-400'
                       : sip.status === 'PAUSED'
                         ? 'text-[#B45309] dark:text-amber-400'
                         : 'text-slate-600 dark:text-slate-400'
@@ -198,7 +198,7 @@ export default function SipDetailsPage() {
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     Total SIP Contributions
                   </p>
-                  <p className="mt-0.5 text-sm font-semibold tabular-nums text-[#15803D] dark:text-emerald-400">
+                  <p className="mt-0.5 text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                     {formatCurrency(sip.totalContributions)}
                   </p>
                 </div>
@@ -254,7 +254,7 @@ export default function SipDetailsPage() {
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                        <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                           <th className="px-6 py-3">Date</th>
                           <th className="px-4 py-3 text-right">Amount</th>
                           <th className="px-4 py-3 text-right">Units</th>
@@ -265,12 +265,12 @@ export default function SipDetailsPage() {
                         {transactions.map((tx) => (
                           <tr
                             key={tx.id}
-                            className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                            className="hover:bg-canvas dark:hover:bg-slate-800/50"
                           >
                             <td className="px-6 py-3.5 text-xs tabular-nums text-slate-600 dark:text-slate-400">
                               {formatDate(tx.transactionDate)}
                             </td>
-                            <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-[#15803D] dark:text-emerald-400">
+                            <td className="px-4 py-3.5 text-right font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                               {formatCurrency(tx.amount)}
                             </td>
                             <td className="px-4 py-3.5 text-right text-xs tabular-nums text-slate-700 dark:text-slate-300">

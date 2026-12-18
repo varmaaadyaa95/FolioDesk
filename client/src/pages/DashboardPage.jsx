@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Info } from 'lucide-react';
+import { ArrowUpRight, RefreshCw } from 'lucide-react';
 import AppLayout from '../components/AppLayout';
 import {
   AssetAllocationChart,
@@ -98,15 +98,15 @@ export default function DashboardPage() {
 
   return (
     <AppLayout>
-      <div className="space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <div className="flex flex-wrap items-baseline gap-3">
+      <div className="space-y-5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-col gap-1">
             <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-              Overview
+              Portfolio overview
             </h1>
             {latestTrendDate && (
               <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                Snapshots through {formatDate(latestTrendDate)}
+                Latest snapshot · {formatDate(latestTrendDate)}
               </span>
             )}
           </div>
@@ -115,9 +115,10 @@ export default function DashboardPage() {
             type="button"
             onClick={() => loadDashboard({ isRefresh: true })}
             disabled={loading || refreshing}
-            className="min-h-11 text-xs font-semibold text-[#1D4ED8] hover:text-[#1E40AF] disabled:opacity-50 md:min-h-8 dark:text-blue-400 dark:hover:text-blue-300"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-[13px] font-medium hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800"
           >
-            {refreshing ? 'Refreshing...' : 'Refresh'}
+            <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} aria-hidden="true" />
+            {refreshing ? 'Refreshing…' : 'Refresh'}
           </button>
         </div>
 
@@ -131,133 +132,29 @@ export default function DashboardPage() {
           />
         ) : (
           <>
-            {/* Unified KPI Strip Card */}
-            <section
-              aria-label="Firm summary metrics"
-              className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
-            >
-              <h2 className="sr-only">Firm summary metrics</h2>
-              <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
-                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 xl:border-r-0 dark:sm:border-slate-800">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Clients</p>
-                  <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-                    {summary.totalClients}
-                  </p>
-                  <Link
-                    to="/clients"
-                    className="mt-1 inline-block text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
-                  >
-                    Directory
-                  </Link>
-                </div>
-
-                <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Net Invested
-                  </p>
-                  <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-                    {formatCurrency(summary.totalInvestedAmount)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Average cost basis
-                  </p>
-                </div>
-
-                <div className="p-5 sm:border-r sm:border-slate-200 xl:border-r-0 dark:sm:border-slate-800">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Current Value
-                  </p>
-                  <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-                    {formatCurrency(summary.currentPortfolioValue)}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Marked to latest NAV
-                  </p>
-                </div>
-
-                <div className="p-5">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Unrealized Gain / Loss
-                  </p>
-                  <p
-                    className={`mt-1.5 text-2xl font-bold tabular-nums tracking-[-0.02em] ${
-                      gainState === 'positive'
-                        ? 'text-[#15803D] dark:text-emerald-400'
-                        : gainState === 'negative'
-                          ? 'text-[#B91C1C] dark:text-rose-400'
-                          : 'text-slate-900 dark:text-slate-100'
-                    }`}
-                  >
-                    {gainState === 'positive' ? '+' : ''}
-                    {formatCurrency(gainValue)}
-                  </p>
-                  <p
-                    className={`mt-1 text-xs font-medium tabular-nums ${
-                      gainState === 'positive'
-                        ? 'text-[#15803D] dark:text-emerald-400'
-                        : gainState === 'negative'
-                          ? 'text-[#B91C1C] dark:text-rose-400'
-                          : 'text-slate-500 dark:text-slate-400'
-                    }`}
-                  >
-                    {gainState === 'positive' ? '+' : ''}
-                    {gainPercent.toFixed(2)}% overall
-                  </p>
-                </div>
+            <section aria-label="Firm summary metrics" className="practice-summary">
+              <div>
+                <h2>Current value</h2>
+                <p>{formatCurrency(summary.currentPortfolioValue)}</p>
+                <span>Latest NAV</span>
               </div>
-            </section>
-
-            {/* Advisor Practice Revenue (Regular Plans — Separate from Client Returns) */}
-            <section
-              aria-label="Advisor Revenue"
-              className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-5 py-3 dark:border-slate-800">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    Trail Commission
-                  </h2>
-                  <span
-                    title="Estimated from Regular plan holdings only; excluded from client returns and XIRR."
-                    aria-label="Estimated from Regular plan holdings only; excluded from client returns and XIRR."
-                    className="inline-flex items-center text-slate-400 transition-colors hover:text-slate-600 dark:text-slate-500 dark:hover:text-slate-300"
-                  >
-                    <Info size={14} aria-hidden="true" />
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">
-                    Regular plans
-                  </span>
-                </div>
-                <Link
-                  to="/investments"
-                  className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
-                >
-                  Review plan types
+              <div>
+                <h2>Net invested</h2>
+                <p>{formatCurrency(summary.totalInvestedAmount)}</p>
+                <span>Average cost basis</span>
+              </div>
+              <div className={gainState === 'positive' ? 'text-emerald-700 dark:text-emerald-400'
+                : gainState === 'negative' ? 'text-red-700 dark:text-rose-400' : ''}>
+                <h2>Unrealized gain / loss</h2>
+                <p>{gainState === 'positive' ? '+' : ''}{formatCurrency(gainValue)}</p>
+                <span>{gainState === 'positive' ? '+' : ''}{gainPercent.toFixed(2)}% overall</span>
+              </div>
+              <div>
+                <h2>Clients</h2>
+                <p>{summary.totalClients}</p>
+                <Link to="/clients" className="inline-flex items-center gap-1 text-accent hover:underline">
+                  Directory <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
-              </div>
-              <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-slate-800">
-                <div className="px-5 py-4">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Estimated Annual Trail
-                  </p>
-                  <p className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
-                    {formatCurrency(summary.estimatedAnnualTrailRevenue ?? 0)}
-                    <span className="ml-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                      / yr
-                    </span>
-                  </p>
-                </div>
-                <div className="px-5 py-4">
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Estimated Monthly Trail
-                  </p>
-                  <p className="mt-1 text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
-                    {formatCurrency(summary.estimatedMonthlyTrailRevenue ?? 0)}
-                    <span className="ml-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                      / mo
-                    </span>
-                  </p>
-                </div>
               </div>
             </section>
 
@@ -279,7 +176,7 @@ export default function DashboardPage() {
                     </p>
                     <Link
                       to="/clients"
-                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
+                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-accent hover:underline md:min-h-7"
                     >
                       Clients
                     </Link>
@@ -293,7 +190,7 @@ export default function DashboardPage() {
                     </p>
                     <Link
                       to="/investments"
-                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
+                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-accent hover:underline md:min-h-7"
                     >
                       Investments
                     </Link>
@@ -307,128 +204,127 @@ export default function DashboardPage() {
                     </p>
                     <Link
                       to="/sip-management"
-                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
+                      className="mt-3 inline-flex min-h-11 items-center text-xs font-semibold text-accent hover:underline md:min-h-7"
                     >
-                      SIP Management
+                      SIP management
                     </Link>
                   </li>
                 </ol>
               </section>
             ) : (
               <>
-                {/* Band 1: Portfolio Trend & Upcoming SIP Schedule */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="order-2 lg:order-1 lg:col-span-7">
-                    <PortfolioTrendChart data={overview?.portfolioTrend || []} />
-                  </div>
-
-                  <section
-                    aria-label="Upcoming SIP Schedule"
-                    className="order-1 flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 lg:order-2 lg:col-span-5 dark:border-slate-800 dark:bg-slate-900"
-                  >
-                    <div className="mb-3 flex items-baseline justify-between gap-3">
-                      <div className="flex flex-wrap items-baseline gap-2.5">
-                        <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-                          Upcoming SIPs
-                        </h2>
-                        {dueTodayCount > 0 && (
-                          <span className="text-xs font-semibold tabular-nums text-[#B45309] dark:text-amber-400">
-                            {dueTodayCount} due today
-                          </span>
-                        )}
-                      </div>
-                      <Link
-                        to="/sip-management"
-                        className="inline-flex min-h-11 items-center text-xs font-medium text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
-                      >
-                        Manage SIPs
-                      </Link>
-                    </div>
-
-                    {upcomingSips.length === 0 ? (
-                      <div className="flex flex-1 flex-col items-center justify-center gap-2 border-t border-slate-100 py-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-                        <p>No active SIP plans scheduled.</p>
+                <div className="dashboard-grid">
+                  <PortfolioTrendChart data={overview?.portfolioTrend || []} />
+                  <AssetAllocationChart data={overview?.assetAllocation || []} />
+                  <InvestmentDistributionChart data={overview?.investmentDistribution || []} />
+                  <div className="flex min-w-0 flex-col gap-5">
+                    <section
+                      aria-label="Upcoming SIP Schedule"
+                      className="flex flex-1 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
+                    >
+                      <div className="mb-3 flex items-baseline justify-between gap-3">
+                        <div className="flex flex-wrap items-baseline gap-2.5">
+                          <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
+                            Upcoming SIPs
+                          </h2>
+                          {dueTodayCount > 0 && (
+                            <span className="text-xs font-semibold tabular-nums text-[#B45309] dark:text-amber-400">
+                              {dueTodayCount} due today
+                            </span>
+                          )}
+                        </div>
                         <Link
                           to="/sip-management"
-                          className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+                          className="inline-flex min-h-11 items-center text-xs font-medium text-accent hover:underline md:min-h-7"
                         >
-                          Create a SIP plan
+                          Manage SIPs
                         </Link>
                       </div>
-                    ) : (
-                      <ul className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
-                        {upcomingSips.map((sip) => {
-                          const due = getDueText(sip.daysUntilDue);
-                          return (
-                            <li
-                              key={sip.id}
-                              className="flex items-center justify-between gap-3 py-3 last:pb-0"
-                            >
-                              <div className="min-w-0">
-                                <Link
-                                  to={`/sip-management/${sip.id}`}
-                                  className="block truncate text-sm font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
-                                >
-                                  {sip.investmentName}
-                                </Link>
-                                <p className="mt-0.5 truncate text-xs tabular-nums text-slate-500 dark:text-slate-400">
+
+                      {upcomingSips.length === 0 ? (
+                        <div className="flex flex-1 flex-col items-center justify-center gap-2 border-t border-slate-100 py-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                          <p>No active SIP plans scheduled.</p>
+                          <Link
+                            to="/sip-management"
+                            className="text-xs font-medium text-accent hover:underline"
+                          >
+                            Create a SIP plan
+                          </Link>
+                        </div>
+                      ) : (
+                        <ul className="divide-y divide-slate-100 border-t border-slate-100 dark:divide-slate-800 dark:border-slate-800">
+                          {upcomingSips.map((sip) => {
+                            const due = getDueText(sip.daysUntilDue);
+                            return (
+                              <li
+                                key={sip.id}
+                                className="flex items-center justify-between gap-3 py-3 last:pb-0"
+                              >
+                                <div className="min-w-0">
                                   <Link
-                                    to={`/clients/${sip.clientId}`}
-                                    className="hover:text-slate-900 hover:underline dark:hover:text-slate-200"
+                                    to={`/sip-management/${sip.id}`}
+                                    className="block truncate text-sm font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                                   >
-                                    {sip.clientName}
-                                  </Link>{' '}
-                                  · {formatDate(sip.nextDueDate)} · {formatEnumLabel(sip.frequency)}
-                                </p>
-                              </div>
+                                    {sip.investmentName}
+                                  </Link>
+                                  <p className="mt-0.5 truncate text-xs tabular-nums text-slate-500 dark:text-slate-400">
+                                    <Link
+                                      to={`/clients/${sip.clientId}`}
+                                      className="hover:text-slate-900 hover:underline dark:hover:text-slate-200"
+                                    >
+                                      {sip.clientName}
+                                    </Link>{' '}
+                                    · {formatDate(sip.nextDueDate)} · {formatEnumLabel(sip.frequency)}
+                                  </p>
+                                </div>
 
-                              <div className="shrink-0 text-right">
-                                <p className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                                  {formatCurrency(sip.installmentAmount)}
-                                </p>
-                                <p
-                                  className={`mt-0.5 text-xs tabular-nums ${
-                                    due.urgent
-                                      ? 'font-semibold text-[#B45309] dark:text-amber-400'
-                                      : 'font-medium text-slate-500 dark:text-slate-400'
-                                  }`}
-                                >
-                                  {due.label}
-                                </p>
-                              </div>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </section>
-                </div>
-
-                {/* Band 2: Asset Mix & Asset Type Distribution */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <AssetAllocationChart data={overview?.assetAllocation || []} />
-                  </div>
-                  <div className="lg:col-span-7">
-                    <InvestmentDistributionChart
-                      data={overview?.investmentDistribution || []}
-                    />
+                                <div className="shrink-0 text-right">
+                                  <p className="text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
+                                    {formatCurrency(sip.installmentAmount)}
+                                  </p>
+                                  <p
+                                    className={`mt-0.5 text-xs tabular-nums ${
+                                      due.urgent
+                                        ? 'font-semibold text-[#B45309] dark:text-amber-400'
+                                        : 'font-medium text-slate-500 dark:text-slate-400'
+                                    }`}
+                                  >
+                                    {due.label}
+                                  </p>
+                                </div>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      )}
+                    </section>
+                    <section aria-label="Advisor revenue" className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h2 className="text-[15px] font-semibold">Estimated trail commission</h2>
+                        <Link to="/investments" className="text-xs font-medium text-accent hover:underline">Review plans</Link>
+                      </div>
+                      <div className="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-lg font-semibold tracking-tight">
+                        <p>{formatCurrency(summary.estimatedAnnualTrailRevenue ?? 0)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/ year</span></p>
+                        <p>{formatCurrency(summary.estimatedMonthlyTrailRevenue ?? 0)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/ month</span></p>
+                      </div>
+                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">Regular plans only. Excluded from client returns and XIRR.</p>
+                    </section>
                   </div>
                 </div>
 
                 {/* Band 3: Recent Transactions & Recent Clients */}
-                <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
+                <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-12">
                   <section
                     aria-label="Recent Transactions"
-                    className="flex h-full flex-col rounded-xl border border-slate-200 bg-white xl:col-span-8 dark:border-slate-800 dark:bg-slate-900"
+                    className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white xl:col-span-8 dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div className="flex items-baseline justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
                       <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-                        Recent Transactions
+                        Recent transactions
                       </h2>
                       <Link
                         to="/investments"
-                        className="inline-flex min-h-11 items-center text-xs font-medium text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
+                        className="inline-flex min-h-11 items-center text-xs font-medium text-accent hover:underline md:min-h-7"
                       >
                         View all
                       </Link>
@@ -439,7 +335,7 @@ export default function DashboardPage() {
                         <p>No transactions recorded yet.</p>
                         <Link
                           to="/investments"
-                          className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+                          className="text-xs font-medium text-accent hover:underline"
                         >
                           Record a transaction
                         </Link>
@@ -456,7 +352,7 @@ export default function DashboardPage() {
                                   <div className="min-w-0">
                                     <Link
                                       to={`/investments/${tx.investmentId}`}
-                                      className="block truncate text-sm font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                                      className="block truncate text-sm font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                                     >
                                       {tx.investmentName}
                                     </Link>
@@ -470,7 +366,7 @@ export default function DashboardPage() {
                                   <p
                                     className={`shrink-0 text-sm font-semibold tabular-nums ${
                                       isRedemption
-                                        ? 'text-[#B91C1C] dark:text-rose-400'
+                                        ? 'text-red-700 dark:text-rose-400'
                                         : 'text-slate-900 dark:text-slate-100'
                                     }`}
                                   >
@@ -482,9 +378,9 @@ export default function DashboardPage() {
                                   <span
                                     className={`font-medium ${
                                       isRedemption
-                                        ? 'text-[#B91C1C] dark:text-rose-400'
+                                        ? 'text-red-700 dark:text-rose-400'
                                         : tx.transactionType === 'SIP'
-                                          ? 'text-[#1D4ED8] dark:text-blue-400'
+                                          ? 'text-accent'
                                           : 'text-slate-600 dark:text-slate-400'
                                     }`}
                                   >
@@ -506,7 +402,7 @@ export default function DashboardPage() {
                         <div className="hidden overflow-x-auto md:block">
                           <table className="w-full border-collapse text-left text-sm">
                             <thead>
-                              <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                              <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                                 <th className="px-5 py-2.5">Client</th>
                                 <th className="px-3 py-2.5">Investment</th>
                                 <th className="px-3 py-2.5">Type</th>
@@ -520,12 +416,12 @@ export default function DashboardPage() {
                                 return (
                                   <tr
                                     key={tx.id}
-                                    className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                                    className="hover:bg-canvas dark:hover:bg-slate-800/50"
                                   >
                                     <td className="max-w-40 px-5 py-3">
                                       <Link
                                         to={`/clients/${tx.clientId}`}
-                                        className="block truncate font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                                        className="block truncate font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                                       >
                                         {tx.clientName}
                                       </Link>
@@ -533,7 +429,7 @@ export default function DashboardPage() {
                                     <td className="px-3 py-3">
                                       <Link
                                         to={`/investments/${tx.investmentId}`}
-                                        className="font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                                        className="font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                                       >
                                         {tx.investmentName}
                                       </Link>
@@ -547,9 +443,9 @@ export default function DashboardPage() {
                                       <span
                                         className={`text-xs font-semibold ${
                                           isRedemption
-                                            ? 'text-[#B91C1C] dark:text-rose-400'
+                                            ? 'text-red-700 dark:text-rose-400'
                                             : tx.transactionType === 'SIP'
-                                              ? 'text-[#1D4ED8] dark:text-blue-400'
+                                              ? 'text-accent'
                                               : 'text-slate-600 dark:text-slate-400'
                                         }`}
                                       >
@@ -562,7 +458,7 @@ export default function DashboardPage() {
                                     <td
                                       className={`px-5 py-3 whitespace-nowrap text-right font-semibold tabular-nums ${
                                         isRedemption
-                                          ? 'text-[#B91C1C] dark:text-rose-400'
+                                          ? 'text-red-700 dark:text-rose-400'
                                           : 'text-slate-900 dark:text-slate-100'
                                       }`}
                                     >
@@ -581,15 +477,15 @@ export default function DashboardPage() {
 
                   <section
                     aria-label="Recently Added Clients"
-                    className="flex h-full flex-col rounded-xl border border-slate-200 bg-white xl:col-span-4 dark:border-slate-800 dark:bg-slate-900"
+                    className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white xl:col-span-4 dark:border-slate-800 dark:bg-slate-900"
                   >
                     <div className="flex items-baseline justify-between gap-3 border-b border-slate-200 px-5 py-4 dark:border-slate-800">
                       <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-                        Recent Clients
+                        Recent clients
                       </h2>
                       <Link
                         to="/clients"
-                        className="inline-flex min-h-11 items-center text-xs font-medium text-[#1D4ED8] hover:underline md:min-h-7 dark:text-blue-400"
+                        className="inline-flex min-h-11 items-center text-xs font-medium text-accent hover:underline md:min-h-7"
                       >
                         View all
                       </Link>
@@ -600,7 +496,7 @@ export default function DashboardPage() {
                         <p>No clients onboarded yet.</p>
                         <Link
                           to="/clients"
-                          className="text-xs font-medium text-[#1D4ED8] hover:underline dark:text-blue-400"
+                          className="text-xs font-medium text-accent hover:underline"
                         >
                           Add a client
                         </Link>
@@ -615,7 +511,7 @@ export default function DashboardPage() {
                             <div className="min-w-0">
                               <Link
                                 to={`/clients/${client.id}`}
-                                className="block truncate text-sm font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                                className="block truncate text-sm font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                               >
                                 {client.name}
                               </Link>
@@ -628,7 +524,7 @@ export default function DashboardPage() {
                               <p className="font-medium text-slate-900 dark:text-slate-100">
                                 {pluralize(client.investmentCount, 'holding')}
                               </p>
-                              <p className="mt-0.5 font-medium text-[#1D4ED8] dark:text-blue-400">
+                              <p className="mt-0.5 font-medium text-accent">
                                 {pluralize(client.activeSipCount, 'active SIP')}
                               </p>
                             </div>

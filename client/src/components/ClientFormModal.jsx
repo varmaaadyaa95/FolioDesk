@@ -123,7 +123,7 @@ export default function ClientFormModal({
               value={form.name}
               onChange={handleChange}
               placeholder="Rohan Verma"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.name && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.name}</p>
@@ -144,7 +144,7 @@ export default function ClientFormModal({
               value={form.email}
               onChange={handleChange}
               placeholder="client@example.com"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.email && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.email}</p>
@@ -166,7 +166,7 @@ export default function ClientFormModal({
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="+91-9820112233"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.phone && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -189,7 +189,7 @@ export default function ClientFormModal({
                 max={TODAY_DATE}
                 value={form.dateOfBirth}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               {fieldErrors.dateOfBirth && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -211,7 +211,7 @@ export default function ClientFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting
                 ? isEditMode

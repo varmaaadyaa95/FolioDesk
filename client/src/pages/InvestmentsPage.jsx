@@ -1,3 +1,4 @@
+import RowActions from '../components/RowActions';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownUp, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
@@ -216,30 +217,30 @@ export default function InvestmentsPage() {
   }
 
   const inputClass =
-    'rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-[#1D4ED8] focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900';
+    'rounded-lg border border-slate-200 bg-canvas px-3 py-2 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-accent focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900';
   const selectClass =
-    'rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
+    'rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-200';
 
   return (
     <AppLayout>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Investments &amp; Transactions
+            Investments &amp; transactions
           </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => openTransactionModal()}
-              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               Record Transaction
             </button>
             <button
               type="button"
               onClick={openNewInvestmentModal}
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF]"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add Investment
@@ -333,7 +334,7 @@ export default function InvestmentsPage() {
                   }
                   title={`Sort order: ${invFilters.sortOrder.toUpperCase()}`}
                   aria-label="Toggle investment sort order"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-canvas dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   <ArrowDownUp className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -354,7 +355,7 @@ export default function InvestmentsPage() {
               <div className="hidden overflow-x-auto md:block">
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
-                    <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                    <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                       <th className="px-5 py-3">Investment</th>
                       <th className="px-4 py-3">Client</th>
                       <th className="px-4 py-3">Category</th>
@@ -373,20 +374,20 @@ export default function InvestmentsPage() {
                       return (
                         <tr
                           key={inv.id}
-                          className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                          className="hover:bg-canvas dark:hover:bg-slate-800/50"
                         >
                           <td className="px-5 py-3.5">
                             <div className="flex flex-wrap items-center gap-2">
                               <Link
                                 to={`/investments/${inv.id}`}
-                                className="font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                                className="font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                               >
                                 {inv.investmentName}
                               </Link>
                               <span
                                 className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                                   inv.planType === 'REGULAR'
-                                    ? 'border-emerald-200 bg-emerald-50 text-[#15803D] dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
+                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
                                     : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                                 }`}
                               >
@@ -401,7 +402,7 @@ export default function InvestmentsPage() {
                           <td className="px-4 py-3.5">
                             <Link
                               to={`/clients/${inv.clientId}`}
-                              className="text-sm font-medium text-slate-700 hover:text-[#1D4ED8] dark:text-slate-300 dark:hover:text-blue-400"
+                              className="text-sm font-medium text-slate-700 hover:text-accent dark:text-slate-300"
                             >
                               {inv.clientName}
                             </Link>
@@ -410,7 +411,7 @@ export default function InvestmentsPage() {
                             <span
                               className={`text-xs font-semibold ${
                                 inv.category === 'EQUITY'
-                                  ? 'text-[#1D4ED8] dark:text-blue-400'
+                                  ? 'text-accent'
                                   : 'text-slate-600 dark:text-slate-400'
                               }`}
                             >
@@ -430,9 +431,9 @@ export default function InvestmentsPage() {
                             <p
                               className={`font-semibold ${
                                 isPositive
-                                  ? 'text-[#15803D] dark:text-emerald-400'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
                                   : isNegative
-                                    ? 'text-[#B91C1C] dark:text-rose-400'
+                                    ? 'text-red-700 dark:text-rose-400'
                                     : 'text-slate-900 dark:text-slate-100'
                               }`}
                             >
@@ -442,9 +443,9 @@ export default function InvestmentsPage() {
                             <p
                               className={`text-xs ${
                                 isPositive
-                                  ? 'text-[#15803D] dark:text-emerald-400'
+                                  ? 'text-emerald-700 dark:text-emerald-400'
                                   : isNegative
-                                    ? 'text-[#B91C1C] dark:text-rose-400'
+                                    ? 'text-red-700 dark:text-rose-400'
                                     : 'text-slate-500 dark:text-slate-400'
                               }`}
                             >
@@ -455,7 +456,7 @@ export default function InvestmentsPage() {
                           <td className="px-4 py-3.5 text-right tabular-nums">
                             {inv.planType === 'REGULAR' ? (
                               <>
-                                <p className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
+                                <p className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                                   {formatCurrency(inv.estimatedAnnualTrailCommission)}/yr
                                 </p>
                                 <p className="text-[11px] text-slate-500 dark:text-slate-400">
@@ -467,10 +468,9 @@ export default function InvestmentsPage() {
                             )}
                           </td>
                           <td className="px-5 py-3.5">
-                            <div className="flex items-center justify-end gap-1.5">
+                            <RowActions label={inv.investmentName}>
                               <Link
                                 to={`/investments/${inv.id}`}
-                                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                               >
                                 <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 View
@@ -478,7 +478,6 @@ export default function InvestmentsPage() {
                               <button
                                 type="button"
                                 onClick={() => openEditInvestmentModal(inv)}
-                                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                               >
                                 <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 Edit
@@ -486,20 +485,18 @@ export default function InvestmentsPage() {
                               <button
                                 type="button"
                                 onClick={() => openTransactionModal(inv.clientId, inv.id)}
-                                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                               >
                                 <Plus className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                                Tx
+                                Record transaction
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleRequestDeleteInvestment(inv)}
-                                className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-red-200 bg-red-50/60 px-2.5 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-950/60"
                               >
                                 <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                                 Delete
                               </button>
-                            </div>
+                            </RowActions>
                           </td>
                         </tr>
                       );
@@ -520,14 +517,14 @@ export default function InvestmentsPage() {
                           <div className="flex flex-wrap items-center gap-1.5">
                             <Link
                               to={`/investments/${inv.id}`}
-                              className="text-sm font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                              className="text-sm font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                             >
                               {inv.investmentName}
                             </Link>
                             <span
                               className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
                                 inv.planType === 'REGULAR'
-                                  ? 'border-emerald-200 bg-emerald-50 text-[#15803D] dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
+                                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
                                   : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                               }`}
                             >
@@ -541,7 +538,7 @@ export default function InvestmentsPage() {
                         <span
                           className={`text-xs font-semibold ${
                             inv.category === 'EQUITY'
-                              ? 'text-[#1D4ED8] dark:text-blue-400'
+                              ? 'text-accent'
                               : 'text-slate-600 dark:text-slate-400'
                           }`}
                         >
@@ -549,7 +546,7 @@ export default function InvestmentsPage() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F8FAFC] p-3 text-xs tabular-nums dark:bg-slate-950">
+                      <div className="grid grid-cols-2 gap-2 rounded-lg bg-canvas p-3 text-xs tabular-nums dark:bg-slate-950">
                         <div>
                           <p className="text-slate-500 dark:text-slate-400">Invested</p>
                           <p className="font-semibold text-slate-900 dark:text-slate-100">
@@ -573,9 +570,9 @@ export default function InvestmentsPage() {
                           <p
                             className={`font-semibold ${
                               isPositive
-                                ? 'text-[#15803D] dark:text-emerald-400'
+                                ? 'text-emerald-700 dark:text-emerald-400'
                                 : isNegative
-                                  ? 'text-[#B91C1C] dark:text-rose-400'
+                                  ? 'text-red-700 dark:text-rose-400'
                                   : 'text-slate-900 dark:text-slate-100'
                             }`}
                           >
@@ -588,7 +585,7 @@ export default function InvestmentsPage() {
                             <p className="text-slate-500 dark:text-slate-400">
                               Est. Trail Revenue ({Number(inv.trailCommissionRate || 0).toFixed(2)}% p.a.)
                             </p>
-                            <p className="font-semibold text-[#15803D] dark:text-emerald-400">
+                            <p className="font-semibold text-emerald-700 dark:text-emerald-400">
                               {formatCurrency(inv.estimatedAnnualTrailCommission)}/yr
                             </p>
                           </div>
@@ -709,7 +706,7 @@ export default function InvestmentsPage() {
                   }
                   title={`Sort order: ${txFilters.sortOrder.toUpperCase()}`}
                   aria-label="Toggle transaction sort order"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-[#F8FAFC] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-canvas dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   <ArrowDownUp className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -729,7 +726,7 @@ export default function InvestmentsPage() {
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                  <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                     <th className="px-5 py-3">Date</th>
                     <th className="px-4 py-3">Investment</th>
                     <th className="px-4 py-3">Type</th>
@@ -744,7 +741,7 @@ export default function InvestmentsPage() {
                     return (
                       <tr
                         key={tx.id}
-                        className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                        className="hover:bg-canvas dark:hover:bg-slate-800/50"
                       >
                         <td className="px-5 py-3 whitespace-nowrap text-xs tabular-nums text-slate-600 dark:text-slate-400">
                           {formatDate(tx.transactionDate)}
@@ -752,7 +749,7 @@ export default function InvestmentsPage() {
                         <td className="px-4 py-3">
                           <Link
                             to={`/investments/${tx.investmentId}`}
-                            className="font-medium text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                            className="font-medium text-slate-900 hover:text-accent dark:text-slate-100"
                           >
                             {tx.investmentName}
                           </Link>
@@ -764,9 +761,9 @@ export default function InvestmentsPage() {
                           <span
                             className={`text-xs font-semibold ${
                               isRedemption
-                                ? 'text-[#B91C1C] dark:text-rose-400'
+                                ? 'text-red-700 dark:text-rose-400'
                                 : tx.transactionType === 'SIP'
-                                  ? 'text-[#1D4ED8] dark:text-blue-400'
+                                  ? 'text-accent'
                                   : 'text-slate-600 dark:text-slate-400'
                             }`}
                           >
@@ -776,7 +773,7 @@ export default function InvestmentsPage() {
                         <td
                           className={`px-4 py-3 whitespace-nowrap text-right font-semibold tabular-nums ${
                             isRedemption
-                              ? 'text-[#B91C1C] dark:text-rose-400'
+                              ? 'text-red-700 dark:text-rose-400'
                               : 'text-slate-900 dark:text-slate-100'
                           }`}
                         >

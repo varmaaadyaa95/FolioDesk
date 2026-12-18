@@ -7,7 +7,7 @@ export function LoadingState({ message = 'Loading...' }) {
     >
       <div
         aria-hidden="true"
-        className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-[#1D4ED8] dark:border-slate-700 dark:border-t-blue-400"
+        className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-accent dark:border-slate-700"
       />
       {message}
     </div>

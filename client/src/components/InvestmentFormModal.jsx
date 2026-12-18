@@ -182,7 +182,7 @@ export default function InvestmentFormModal({
                 name="clientId"
                 value={form.clientId}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="">Select a client...</option>
                 {clients.map((client) => (
@@ -213,7 +213,7 @@ export default function InvestmentFormModal({
               value={form.investmentName}
               onChange={handleChange}
               placeholder="e.g. Axis Bluechip Fund - Direct Growth"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.investmentName && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -235,7 +235,7 @@ export default function InvestmentFormModal({
                 name="category"
                 value={form.category}
                 onChange={handleChange}
-                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
                 <option value="EQUITY">Equity</option>
                 <option value="DEBT">Debt</option>
@@ -262,7 +262,7 @@ export default function InvestmentFormModal({
                 value={form.assetType}
                 onChange={handleChange}
                 placeholder="e.g. Large Cap Mutual Fund"
-                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               <datalist id="asset-type-suggestions">
                 {SUGGESTED_ASSET_TYPES.map((type) => (
@@ -291,7 +291,7 @@ export default function InvestmentFormModal({
               value={form.folioNumber}
               onChange={handleChange}
               placeholder="e.g. AXIS-409281"
-              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.folioNumber && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
@@ -300,7 +300,7 @@ export default function InvestmentFormModal({
             )}
           </div>
 
-          <div className="space-y-3 rounded-xl border border-slate-200 bg-[#F8FAFC] p-4 dark:border-slate-800 dark:bg-slate-950">
+          <div className="space-y-3 rounded-xl border border-slate-200 bg-canvas p-4 dark:border-slate-800 dark:bg-slate-950">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Plan Type</p>
@@ -328,7 +328,7 @@ export default function InvestmentFormModal({
                       onClick={() => handlePlanTypeChange(opt.value)}
                       className={`rounded-md px-3 py-1 text-xs transition ${
                         selected
-                          ? 'bg-[#EFF4FF] font-semibold text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-400'
+                          ? 'bg-accent-soft font-semibold text-accent'
                           : 'font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                       }`}
                     >
@@ -358,14 +358,14 @@ export default function InvestmentFormModal({
                     value={form.trailCommissionRate}
                     onChange={handleChange}
                     placeholder="0.75"
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 outline-none focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 sm:w-32 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 sm:w-32 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                   <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
                     {validRate > 0 ? (
                       baseValue > 0 ? (
                         <>
                           Est. on current value ({formatCurrency(baseValue)}):{' '}
-                          <strong className="font-semibold text-[#15803D] dark:text-emerald-400">
+                          <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
                             {formatCurrency(previewAnnual)}/yr
                           </strong>{' '}
                           ({formatCurrency(previewMonthly)}/mo)
@@ -373,7 +373,7 @@ export default function InvestmentFormModal({
                       ) : (
                         <>
                           Est. at {formatCurrency(100000)} AUM:{' '}
-                          <strong className="font-semibold text-[#15803D] dark:text-emerald-400">
+                          <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
                             {formatCurrency(previewAnnual)}/yr
                           </strong>{' '}
                           ({formatCurrency(previewMonthly)}/mo)
@@ -405,7 +405,7 @@ export default function InvestmentFormModal({
             <button
               type="submit"
               disabled={submitting}
-              className="rounded-xl bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting
                 ? 'Saving...'

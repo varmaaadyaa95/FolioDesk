@@ -49,8 +49,7 @@ function CategoryTooltip({ active, payload, label, formatCurrency }) {
 }
 
 export default function PerformancePage() {
-  const { formatCurrency, formatCompactCurrency, resolvedTheme } = usePreferences();
-  const isDark = resolvedTheme === 'dark';
+  const { formatCurrency, formatCompactCurrency } = usePreferences();
 
   const [clients, setClients] = useState([]);
   const [selectedClientId, setSelectedClientId] = useState('');
@@ -121,9 +120,9 @@ export default function PerformancePage() {
       Number.isFinite(summary.cagr.percentage)
   );
 
-  const gridStroke = isDark ? '#1E293B' : '#F1F5F9';
-  const axisStroke = isDark ? '#334155' : '#E2E8F0';
-  const tickFill = isDark ? '#94A3B8' : '#475569';
+  const gridStroke = 'var(--grid)';
+  const axisStroke = 'var(--grid)';
+  const tickFill = 'var(--axis)';
 
   return (
     <AppLayout>
@@ -131,7 +130,7 @@ export default function PerformancePage() {
         {/* Header & Filters */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Performance Analytics
+            Performance analytics
           </h1>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -139,7 +138,7 @@ export default function PerformancePage() {
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
               aria-label="Filter performance by client"
-              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
               <option value="">All Clients</option>
               {clients.map((c) => (
@@ -161,8 +160,8 @@ export default function PerformancePage() {
                   onClick={() => setRange(item.value)}
                   className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                     range === item.value
-                      ? 'bg-[#EFF4FF] text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-400'
-                      : 'text-slate-600 hover:bg-[#F8FAFC] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                      ? 'bg-accent-soft text-accent'
+                      : 'text-slate-600 hover:bg-canvas hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`}
                 >
                   {item.label}
@@ -180,10 +179,14 @@ export default function PerformancePage() {
           <>
             {/* Data Coverage Notes */}
             {notes.length > 0 && (
-              <div className="rounded-xl border border-slate-200 bg-white px-5 py-3.5 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+              <div className="border-l-2 border-accent pl-3 text-sm text-slate-600 dark:text-slate-400">
                 <div className="space-y-1">
                   {notes.map((note) => (
-                    <p key={note}>{note}</p>
+                    <p key={note}>
+                      {note.startsWith('Portfolio value trend plots ') && note.includes('without interpolating missing dates') && analytics?.portfolioValueOverTime?.length > 1
+                        ? `Based on ${analytics.portfolioValueOverTime.length} recorded valuations. Missing dates are omitted.`
+                        : note}
+                    </p>
                   ))}
                 </div>
               </div>
@@ -192,11 +195,11 @@ export default function PerformancePage() {
             {/* Unified KPI Strip */}
             <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
               <div
-                className={`grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:divide-x dark:divide-slate-800 ${
-                  showCagr ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+                className={`metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:divide-x dark:divide-slate-800 ${
+                  showCagr ? 'xl:grid-cols-5' : 'xl:grid-cols-4'
                 }`}
               >
-                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 lg:border-b-0 lg:border-r-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Net Invested
                   </p>
@@ -208,7 +211,7 @@ export default function PerformancePage() {
                   </p>
                 </div>
 
-                <div className="p-5 sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800">
+                <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     Current Value
                   </p>
@@ -222,9 +225,9 @@ export default function PerformancePage() {
                       gainLoss === null
                         ? 'text-slate-500 dark:text-slate-400'
                         : isGainPositive
-                          ? 'text-[#15803D] dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : isGainNegative
-                            ? 'text-[#B91C1C] dark:text-rose-400'
+                            ? 'text-red-700 dark:text-rose-400'
                             : 'text-slate-600 dark:text-slate-400'
                     }`}
                   >
@@ -235,8 +238,8 @@ export default function PerformancePage() {
                 </div>
 
                 <div
-                  className={`p-5 sm:border-r sm:border-slate-200 lg:border-r-0 dark:sm:border-slate-800 ${
-                    showCagr ? 'sm:border-b lg:border-b-0' : ''
+                  className={`p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800 ${
+                    showCagr ? 'sm:border-b xl:border-b-0' : ''
                   }`}
                 >
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
@@ -247,9 +250,9 @@ export default function PerformancePage() {
                       !summary?.absoluteReturn?.calculable
                         ? 'text-slate-500 dark:text-slate-400'
                         : summary.absoluteReturn.percentage > 0
-                          ? 'text-[#15803D] dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : summary.absoluteReturn.percentage < 0
-                            ? 'text-[#B91C1C] dark:text-rose-400'
+                            ? 'text-red-700 dark:text-rose-400'
                             : 'text-slate-900 dark:text-slate-100'
                     }`}
                   >
@@ -265,7 +268,7 @@ export default function PerformancePage() {
                 <div
                   className={`p-5 ${
                     showCagr
-                      ? 'sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800'
+                      ? 'sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800'
                       : ''
                   }`}
                 >
@@ -275,9 +278,9 @@ export default function PerformancePage() {
                       !summary?.xirr?.calculable
                         ? 'text-slate-500 dark:text-slate-400'
                         : summary.xirr.percentage > 0
-                          ? 'text-[#15803D] dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : summary.xirr.percentage < 0
-                            ? 'text-[#B91C1C] dark:text-rose-400'
+                            ? 'text-red-700 dark:text-rose-400'
                             : 'text-slate-900 dark:text-slate-100'
                     }`}
                   >
@@ -298,9 +301,9 @@ export default function PerformancePage() {
                     <p
                       className={`mt-1.5 text-xl font-bold tabular-nums ${
                         summary.cagr.percentage > 0
-                          ? 'text-[#15803D] dark:text-emerald-400'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : summary.cagr.percentage < 0
-                            ? 'text-[#B91C1C] dark:text-rose-400'
+                            ? 'text-red-700 dark:text-rose-400'
                             : 'text-slate-900 dark:text-slate-100'
                       }`}
                     >
@@ -353,13 +356,13 @@ export default function PerformancePage() {
                       <Bar
                         dataKey="netInvestedAmount"
                         name="Net Invested"
-                        fill="#94A3B8"
+                        fill="var(--comparison)"
                         radius={[3, 3, 0, 0]}
                       />
                       <Bar
                         dataKey="currentValue"
                         name="Current Value"
-                        fill="#1D4ED8"
+                        fill="var(--equity)"
                         radius={[3, 3, 0, 0]}
                       />
                     </BarChart>
@@ -367,7 +370,7 @@ export default function PerformancePage() {
                 </div>
 
                 {/* Borderless tinted strip with hairline divider */}
-                <div className="mt-4 grid grid-cols-1 divide-y divide-slate-200 rounded-lg bg-[#F8FAFC] sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:bg-slate-950">
+                <div className="mt-4 grid grid-cols-1 divide-y divide-slate-200 rounded-lg bg-canvas sm:grid-cols-2 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:bg-slate-950">
                   {equityVsDebt.map((cat) => (
                     <div key={cat.category} className="p-3.5 text-xs">
                       <div className="flex items-center justify-between">
@@ -384,8 +387,8 @@ export default function PerformancePage() {
                           <span
                             className={`font-semibold ${
                               (cat.gainLoss ?? 0) >= 0
-                                ? 'text-[#15803D] dark:text-emerald-400'
-                                : 'text-[#B91C1C] dark:text-rose-400'
+                                ? 'text-emerald-700 dark:text-emerald-400'
+                                : 'text-red-700 dark:text-rose-400'
                             }`}
                           >
                             {cat.gainLoss !== null ? formatCurrency(cat.gainLoss) : 'N/A'}
@@ -401,7 +404,7 @@ export default function PerformancePage() {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-slate-500 dark:text-slate-400">XIRR</span>
-                          <span className="font-semibold text-[#1D4ED8] dark:text-blue-400">
+                          <span className="font-semibold text-accent">
                             {cat.xirr?.calculable ? `${cat.xirr.percentage.toFixed(2)}%` : 'N/A'}
                           </span>
                         </div>
@@ -429,7 +432,7 @@ export default function PerformancePage() {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                      <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                         <th className="px-6 py-3">Month</th>
                         <th className="px-4 py-3 text-right">Purchases</th>
                         <th className="px-4 py-3 text-right">SIPs</th>
@@ -441,7 +444,7 @@ export default function PerformancePage() {
                       {monthlyHistory.map((m) => (
                         <tr
                           key={m.month}
-                          className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                          className="hover:bg-canvas dark:hover:bg-slate-800/50"
                         >
                           <td className="px-6 py-3 font-medium tabular-nums text-slate-900 dark:text-slate-100">
                             {m.label}
@@ -449,17 +452,17 @@ export default function PerformancePage() {
                           <td className="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-300">
                             {formatCurrency(m.purchases)}
                           </td>
-                          <td className="px-4 py-3 text-right tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                          <td className="px-4 py-3 text-right tabular-nums text-accent">
                             {formatCurrency(m.sips)}
                           </td>
-                          <td className="px-4 py-3 text-right tabular-nums text-[#B91C1C] dark:text-rose-400">
+                          <td className="px-4 py-3 text-right tabular-nums text-red-700 dark:text-rose-400">
                             {formatCurrency(m.redemptions)}
                           </td>
                           <td
                             className={`px-6 py-3 text-right font-semibold tabular-nums ${
                               m.netInflow >= 0
                                 ? 'text-slate-900 dark:text-slate-100'
-                                : 'text-[#B91C1C] dark:text-rose-400'
+                                : 'text-red-700 dark:text-rose-400'
                             }`}
                           >
                             {formatCurrency(m.netInflow)}

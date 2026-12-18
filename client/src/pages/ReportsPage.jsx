@@ -153,7 +153,7 @@ export default function ReportsPage() {
     <AppLayout>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-          Client Portfolio Reports
+          Client portfolio reports
         </h1>
 
         {/* Report Generator Controls */}
@@ -174,7 +174,7 @@ export default function ReportsPage() {
           )}
 
           {downloadSuccess && (
-            <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-[#15803D] dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
+            <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
               {downloadSuccess}
             </div>
           )}
@@ -198,7 +198,7 @@ export default function ReportsPage() {
                     setDownloadSuccess('');
                   }}
                   disabled={loadingClients}
-                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   <option value="">
                     {loadingClients ? 'Loading clients...' : 'Select a client...'}
@@ -225,7 +225,7 @@ export default function ReportsPage() {
                     setRange(e.target.value);
                     setDownloadSuccess('');
                   }}
-                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   {PERIOD_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -237,7 +237,7 @@ export default function ReportsPage() {
             </div>
 
             {range === 'CUSTOM' && (
-              <div className="grid grid-cols-1 gap-4 rounded-lg bg-[#F8FAFC] p-4 sm:grid-cols-2 dark:bg-slate-950">
+              <div className="grid grid-cols-1 gap-4 rounded-lg bg-canvas p-4 sm:grid-cols-2 dark:bg-slate-950">
                 <div>
                   <label
                     htmlFor="report-start"
@@ -251,7 +251,7 @@ export default function ReportsPage() {
                     max={TODAY_DATE}
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </div>
                 <div>
@@ -267,7 +267,7 @@ export default function ReportsPage() {
                     max={TODAY_DATE}
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-[#1D4ED8] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+                    className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
                   />
                 </div>
               </div>
@@ -282,7 +282,7 @@ export default function ReportsPage() {
               <button
                 type="submit"
                 disabled={downloading || !selectedClientId}
-                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {downloading ? 'Generating PDF...' : 'Generate & Download PDF'}
@@ -321,17 +321,17 @@ export default function ReportsPage() {
 
               {/* Borderless tinted metric strip */}
               <div
-                className={`mt-5 grid grid-cols-1 divide-y divide-slate-200 rounded-lg bg-[#F8FAFC] sm:grid-cols-2 sm:divide-y-0 lg:divide-x dark:divide-slate-800 dark:bg-slate-950 ${
-                  showCagr ? 'lg:grid-cols-5' : 'lg:grid-cols-4'
+                className={`mt-5 metric-grid grid grid-cols-1 divide-y divide-slate-200 rounded-lg bg-canvas sm:grid-cols-2 sm:divide-y-0 xl:divide-x dark:divide-slate-800 dark:bg-slate-950 ${
+                  showCagr ? 'xl:grid-cols-5' : 'xl:grid-cols-4'
                 }`}
               >
-                <div className="p-4 sm:border-b sm:border-r sm:border-slate-200 lg:border-b-0 lg:border-r-0 dark:sm:border-slate-800">
+                <div className="p-4 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs text-slate-500 dark:text-slate-400">Net Invested</p>
                   <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(displayedPreview.netInvestedAmount)}
                   </p>
                 </div>
-                <div className="p-4 sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800">
+                <div className="p-4 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs text-slate-500 dark:text-slate-400">Current Value</p>
                   <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {displayedPreview.currentPortfolioValue !== null
@@ -340,12 +340,18 @@ export default function ReportsPage() {
                   </p>
                 </div>
                 <div
-                  className={`p-4 sm:border-r sm:border-slate-200 lg:border-r-0 dark:sm:border-slate-800 ${
-                    showCagr ? 'sm:border-b lg:border-b-0' : ''
+                  className={`p-4 sm:border-r sm:border-slate-200 dark:sm:border-slate-800 ${
+                    showCagr ? 'sm:border-b xl:border-b-0' : ''
                   }`}
                 >
                   <p className="text-xs text-slate-500 dark:text-slate-400">Absolute Return</p>
-                  <p className="mt-1 text-base font-bold tabular-nums text-[#15803D] dark:text-emerald-400">
+                  <p className={`mt-1 text-base font-bold tabular-nums ${
+                    !displayedPreview.absoluteReturn.calculable || displayedPreview.absoluteReturn.percentage === 0
+                      ? 'text-slate-900 dark:text-slate-100'
+                      : displayedPreview.absoluteReturn.percentage > 0
+                        ? 'text-emerald-700 dark:text-emerald-400'
+                        : 'text-red-700 dark:text-rose-400'
+                  }`}>
                     {displayedPreview.absoluteReturn.calculable
                       ? `${displayedPreview.absoluteReturn.percentage.toFixed(2)}%`
                       : 'N/A'}
@@ -354,12 +360,12 @@ export default function ReportsPage() {
                 <div
                   className={`p-4 ${
                     showCagr
-                      ? 'sm:border-b sm:border-slate-200 lg:border-b-0 dark:sm:border-slate-800'
+                      ? 'sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800'
                       : ''
                   }`}
                 >
                   <p className="text-xs text-slate-500 dark:text-slate-400">XIRR</p>
-                  <p className="mt-1 text-base font-bold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+                  <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {displayedPreview.xirr.calculable ? `${displayedPreview.xirr.percentage.toFixed(2)}%` : 'N/A'}
                   </p>
                 </div>

@@ -4,8 +4,8 @@ import { usePreferences } from '../context/usePreferences';
 import { formatEnumLabel, pluralize } from '../utils/formatters';
 
 const CATEGORY_COLORS = {
-  EQUITY: '#1D4ED8',
-  DEBT: '#475569',
+  EQUITY: 'var(--equity)',
+  DEBT: 'var(--debt)',
 };
 
 function DonutTooltip({ active, payload, formatCurrency }) {
@@ -60,8 +60,8 @@ export default function AllocationView({ data, showClientColumn = true }) {
 
       {/* Unified Summary Strip */}
       <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
-        <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
-          <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 xl:border-r-0 dark:sm:border-slate-800">
+        <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
+          <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
               Total Portfolio Value
             </p>
@@ -76,16 +76,16 @@ export default function AllocationView({ data, showClientColumn = true }) {
           <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Total Equity</span>
-              <span className="font-semibold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+              <span className="font-semibold tabular-nums text-accent">
                 {valuationComplete ? `${equityPercentage.toFixed(2)}%` : '—'}
               </span>
             </div>
-            <p className="mt-1.5 text-2xl font-bold tabular-nums text-[#1D4ED8] dark:text-blue-400">
+            <p className="mt-1.5 text-2xl font-bold tabular-nums text-accent">
               {valuationComplete ? formatCurrency(totalEquityValue) : '—'}
             </p>
           </div>
 
-          <div className="p-5 sm:border-r sm:border-slate-200 xl:border-r-0 dark:sm:border-slate-800">
+          <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
               <span>Total Debt</span>
               <span className="font-semibold tabular-nums text-slate-600 dark:text-slate-400">
@@ -110,12 +110,12 @@ export default function AllocationView({ data, showClientColumn = true }) {
               {hasNonZeroPortfolio && (
                 <>
                   <div
-                    className="bg-[#1D4ED8]"
+                    className="bg-equity"
                     style={{ width: `${equityPercentage}%` }}
                     title={`Equity: ${equityPercentage.toFixed(2)}%`}
                   />
                   <div
-                    className="bg-slate-600"
+                    className="bg-debt"
                     style={{ width: `${debtPercentage}%` }}
                     title={`Debt: ${debtPercentage.toFixed(2)}%`}
                   />
@@ -218,7 +218,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                       <span
                         aria-hidden="true"
                         className={`h-2.5 w-2.5 rounded-xs ${
-                          item.category === 'EQUITY' ? 'bg-[#1D4ED8]' : 'bg-slate-600'
+                          item.category === 'EQUITY' ? 'bg-equity' : 'bg-debt'
                         }`}
                       />
                       <span className="font-medium text-slate-900 dark:text-slate-100">
@@ -240,7 +240,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                   <div className="h-2 w-full overflow-hidden rounded-xs bg-slate-100 dark:bg-slate-800">
                     <div
                       className={`h-full ${
-                        item.category === 'EQUITY' ? 'bg-[#1D4ED8]' : 'bg-slate-600'
+                        item.category === 'EQUITY' ? 'bg-equity' : 'bg-debt'
                       }`}
                       style={{ width: `${Math.min(100, item.percentage)}%` }}
                     />
@@ -270,7 +270,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-200 bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
+                <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
                   <th className="px-6 py-3">Investment</th>
                   {showClientColumn && <th className="px-4 py-3">Client</th>}
                   <th className="px-4 py-3">Category</th>
@@ -284,12 +284,12 @@ export default function AllocationView({ data, showClientColumn = true }) {
                 {holdings.map((holding) => (
                   <tr
                     key={holding.id}
-                    className="hover:bg-[#F8FAFC] dark:hover:bg-slate-800/50"
+                    className="hover:bg-canvas dark:hover:bg-slate-800/50"
                   >
                     <td className="px-6 py-3.5">
                       <Link
                         to={`/investments/${holding.id}`}
-                        className="font-semibold text-slate-900 hover:text-[#1D4ED8] dark:text-slate-100 dark:hover:text-blue-400"
+                        className="font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                       >
                         {holding.investmentName}
                       </Link>
@@ -302,7 +302,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                         {holding.clientId ? (
                           <Link
                             to={`/clients/${holding.clientId}/allocation`}
-                            className="font-medium text-slate-700 hover:text-[#1D4ED8] dark:text-slate-300 dark:hover:text-blue-400"
+                            className="font-medium text-slate-700 hover:text-accent dark:text-slate-300"
                           >
                             {holding.clientName}
                           </Link>
@@ -315,7 +315,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                       <span
                         className={`text-xs font-semibold ${
                           holding.category === 'EQUITY'
-                            ? 'text-[#1D4ED8] dark:text-blue-400'
+                            ? 'text-accent'
                             : 'text-slate-600 dark:text-slate-400'
                         }`}
                       >

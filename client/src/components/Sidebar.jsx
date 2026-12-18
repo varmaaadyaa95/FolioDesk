@@ -1,31 +1,34 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { X } from 'lucide-react';
+import {
+  LayoutDashboard, Users, BriefcaseBusiness, CalendarClock, ChartPie,
+  ChartNoAxesCombined, Files, Settings2, Activity, X,
+} from 'lucide-react';
 import BrandLogo from './BrandLogo';
 
 const NAV_GROUPS = [
   {
     label: 'Practice',
     items: [
-      { label: 'Dashboard', to: '/dashboard' },
-      { label: 'Clients', to: '/clients' },
+      { icon: LayoutDashboard, label: 'Dashboard', to: '/dashboard' },
+      { icon: Users, label: 'Clients', to: '/clients' },
     ],
   },
   {
     label: 'Portfolios',
     items: [
-      { label: 'Investments', to: '/investments' },
-      { label: 'SIP Management', to: '/sip-management' },
-      { label: 'Asset Allocation', to: '/asset-allocation' },
-      { label: 'Performance', to: '/performance' },
+      { icon: BriefcaseBusiness, label: 'Investments', to: '/investments' },
+      { icon: CalendarClock, label: 'SIP management', to: '/sip-management' },
+      { icon: ChartPie, label: 'Asset allocation', to: '/asset-allocation' },
+      { icon: ChartNoAxesCombined, label: 'Performance', to: '/performance' },
     ],
   },
   {
     label: 'Workspace',
     items: [
-      { label: 'Reports', to: '/reports' },
-      { label: 'Settings', to: '/settings' },
-      { label: 'System Status', to: '/system-status' },
+      { icon: Files, label: 'Reports', to: '/reports' },
+      { icon: Settings2, label: 'Settings', to: '/settings' },
+      { icon: Activity, label: 'System status', to: '/system-status' },
     ],
   },
 ];
@@ -75,18 +78,18 @@ export default function Sidebar({ mobileOpen, onClose }) {
   }, [mobileOpen, onClose]);
 
   const linkClass = ({ isActive }) =>
-    `flex min-h-11 items-center rounded px-3 py-1.5 text-sm transition lg:min-h-0 ${
+    `flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors ${
       isActive
-        ? 'bg-[#EFF4FF] font-semibold text-[#1D4ED8] dark:bg-blue-950/60 dark:text-blue-400'
+        ? 'bg-accent-soft font-semibold text-accent'
         : 'font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100/80 hover:text-slate-900 dark:hover:bg-slate-800/60 dark:hover:text-white'
     }`;
 
   const navContent = (
-    <div className="flex flex-1 flex-col justify-between gap-6 px-3 py-4">
-      <nav className="space-y-5" aria-label="Sidebar Navigation">
+    <div className="flex flex-1 flex-col justify-between gap-8 px-3 py-6">
+      <nav className="space-y-7" aria-label="Sidebar Navigation">
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
-            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+            <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
               {group.label}
             </p>
             <div className="space-y-0.5">
@@ -97,6 +100,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
                   onClick={onClose}
                   className={linkClass}
                 >
+                  <item.icon size={17} strokeWidth={1.8} aria-hidden="true" />
                   {item.label}
                 </NavLink>
               ))}
@@ -107,7 +111,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
       <div className="border-t border-slate-200 px-3 pt-4 dark:border-slate-800">
         <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          Read-only analytics and advisory tracking. No live order execution.
+          For advisory tracking only. Trades cannot be placed here.
         </p>
       </div>
     </div>
@@ -115,13 +119,13 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
   return (
     <>
-      <aside className="hidden w-56 shrink-0 border-r border-slate-200 bg-white lg:block dark:border-slate-800 dark:bg-slate-900">
+      <aside className="hidden w-[228px] shrink-0 border-r border-slate-200 bg-white lg:block dark:border-slate-800 dark:bg-slate-900">
         <div className="sticky top-0 flex h-screen flex-col overflow-y-auto">
           <Link
             to="/dashboard"
-            className="flex items-center border-b border-slate-100 px-4 py-5 dark:border-slate-800"
+            className="flex h-16 shrink-0 items-center border-b border-slate-200 px-6 dark:border-slate-800"
           >
-            <BrandLogo showSubtitle={true} />
+            <BrandLogo showSubtitle={false} width={124} />
           </Link>
           {navContent}
         </div>
@@ -149,7 +153,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
                 onClick={onClose}
                 className="flex items-center"
               >
-                <BrandLogo showSubtitle={true} />
+                <BrandLogo showSubtitle={false} width={124} />
               </Link>
               <button
                 ref={closeButtonRef}
