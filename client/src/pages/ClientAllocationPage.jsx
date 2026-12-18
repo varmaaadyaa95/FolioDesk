@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
@@ -6,19 +7,14 @@ import { ErrorState, LoadingState } from '../components/StateFeedback';
 import { fetchClientAllocation } from '../services/allocationService';
 
 export default function ClientAllocationPage() {
+  const { t } = useLanguage();
   const { id } = useParams();
 
   const [allocation, setAllocation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Client Asset Allocation — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('Client Asset Allocation'));
 
   useEffect(() => {
     let active = true;
@@ -50,26 +46,26 @@ export default function ClientAllocationPage() {
             to={`/clients/${id}`}
             className="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           >
-            ← Back to Client Details
+            {t('← Back to Client Details')}
           </Link>
 
           <Link
             to="/asset-allocation"
             className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            All Clients Allocation
+            {t('All Clients Allocation')}
           </Link>
         </div>
 
         {loading ? (
-          <LoadingState message="Loading client asset allocation..." />
+          <LoadingState message={t('Loading client asset allocation...')} />
         ) : error ? (
-          <ErrorState title="Unable to load client allocation" message={error} />
+          <ErrorState title={t('Unable to load client allocation')} message={error} />
         ) : (
           <>
             <div>
               <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-                {allocation?.client?.name} — Asset allocation
+                {allocation?.client?.name} {t('— Asset allocation')}
               </h1>
               {allocation?.client?.email && (
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

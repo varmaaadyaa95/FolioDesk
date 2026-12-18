@@ -1,9 +1,11 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import Topbar from './Topbar';
 
 export default function AppLayout({ children }) {
+  const { t } = useLanguage();
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const mainRef = useRef(null);
   const { pathname } = useLocation();
@@ -21,7 +23,7 @@ export default function AppLayout({ children }) {
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-action focus:px-4 focus:py-2 text-sm font-semibold text-on-action"
       >
-        Skip to main content
+        {t('Skip to main content')}
       </a>
       <div className="lg:flex">
         <Sidebar

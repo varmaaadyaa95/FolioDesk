@@ -67,10 +67,10 @@ export function formatCurrency(value, currency = 'INR', usdRate = DEFAULT_USD_RA
   return formatCurrencyValue(value, currency, usdRate);
 }
 
-export function formatDate(value) {
+export function formatDate(value, formatter = dateFormatter) {
   if (!value) return '—';
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? '—' : dateFormatter.format(date);
+  return Number.isNaN(date.getTime()) ? '—' : formatter.format(date);
 }
 
 export function toDateInputValue(value) {

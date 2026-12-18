@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
@@ -11,9 +12,10 @@ import {
   fetchInvestmentById,
   updateInvestment,
 } from '../services/investmentService';
-import { formatDate, formatEnumLabel } from '../utils/formatters';
 
 export default function InvestmentDetailsPage() {
+  const { t, formatEnumLabel, formatDate } = useLanguage();
+  usePageTitle(t('Investment details'));
   const { id } = useParams();
   const { formatCurrency } = usePreferences();
 
@@ -95,7 +97,7 @@ export default function InvestmentDetailsPage() {
             to="/investments"
             className="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           >
-            ← Back to Investments
+            {t('← Back to Investments')}
           </Link>
 
           {inv && (
@@ -105,7 +107,7 @@ export default function InvestmentDetailsPage() {
                 onClick={() => setEditModalOpen(true)}
                 className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                Edit Info
+                {t('Edit Info')}
               </button>
               <button
                 type="button"
@@ -113,16 +115,16 @@ export default function InvestmentDetailsPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                Record Transaction
+                {t('Record Transaction')}
               </button>
             </div>
           )}
         </div>
 
         {loading ? (
-          <LoadingState message="Loading investment details..." />
+          <LoadingState message={t('Loading investment details...')} />
         ) : error ? (
-          <ErrorState title="Unable to load investment" message={error} />
+          <ErrorState title={t('Unable to load investment')} message={error} />
         ) : (
           <>
             <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -139,7 +141,7 @@ export default function InvestmentDetailsPage() {
                           : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
                       }`}
                     >
-                      {inv.planType === 'REGULAR' ? 'REGULAR PLAN' : 'DIRECT PLAN'}
+                      {inv.planType === 'REGULAR' ? t('REGULAR PLAN') : t('DIRECT PLAN')}
                     </span>
                   </div>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
@@ -149,10 +151,10 @@ export default function InvestmentDetailsPage() {
                     >
                       {inv.clientName}
                     </Link>{' '}
-                    · {inv.assetType}
-                    {inv.folioNumber ? ` · Folio ${inv.folioNumber}` : ''}
+                    · {t(inv.assetType)}
+                    {inv.folioNumber ? ` · ${t('Folio')} ${inv.folioNumber}` : ''}
                     {inv.planType === 'REGULAR' &&
-                      ` · ${Number(inv.trailCommissionRate || 0).toFixed(2)}% p.a. trail (Est. ${formatCurrency(inv.estimatedAnnualTrailCommission)}/yr)`}
+                      ` · ${Number(inv.trailCommissionRate || 0).toFixed(2)}${t('% p.a. trail')} (${t('Est. {amount}/yr', { amount: formatCurrency(inv.estimatedAnnualTrailCommission) })})`}
                   </p>
                 </div>
 
@@ -172,43 +174,43 @@ export default function InvestmentDetailsPage() {
               <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
                 <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Total Invested
+                    {t('Total Invested')}
                   </p>
                   <p className="mt-1.5 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(inv.totalInvestedAmount)}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Remaining cost basis
+                    {t('Remaining cost basis')}
                   </p>
                 </div>
 
                 <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Total Units
+                    {t('Total Units')}
                   </p>
                   <p className="mt-1.5 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {inv.totalUnits.toFixed(4)}
                   </p>
                   <p className="mt-1 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                    Latest NAV: {formatCurrency(inv.currentPrice)}
+                    {t('Latest NAV:')} {formatCurrency(inv.currentPrice)}
                   </p>
                 </div>
 
                 <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Current Value
+                    {t('Current Value')}
                   </p>
                   <p className="mt-1.5 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(inv.currentValue)}
                   </p>
                   <p className="mt-1 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                    {inv.transactionCount} recorded transactions
+                    {inv.transactionCount} {t('recorded transactions')}
                   </p>
                 </div>
 
                 <div className="p-5">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Gain / Loss
+                    {t('Gain / Loss')}
                   </p>
                   <p
                     className={`mt-1.5 text-2xl font-bold tabular-nums ${
@@ -232,7 +234,7 @@ export default function InvestmentDetailsPage() {
                     }`}
                   >
                     {isPositive ? '+' : ''}
-                    {inv.gainLossPercent.toFixed(2)}% unrealized
+                    {inv.gainLossPercent.toFixed(2)}{t('% unrealized')}
                   </p>
                 </div>
               </div>
@@ -241,25 +243,24 @@ export default function InvestmentDetailsPage() {
             <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
               <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
                 <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Transaction History
+                  {t('Transaction History')}
                 </h2>
               </div>
 
               {transactions.length === 0 ? (
                 <div className="px-6 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                  No transactions recorded yet. Click &ldquo;Record Transaction&rdquo; to add the
-                  first purchase or SIP installment.
+                  {t('No transactions recorded yet. Click “Record Transaction” to add the first purchase or SIP installment.')}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-                        <th className="px-6 py-3">Date</th>
-                        <th className="px-4 py-3">Type</th>
-                        <th className="px-4 py-3 text-right">Amount</th>
-                        <th className="px-4 py-3 text-right">Units</th>
-                        <th className="px-6 py-3 text-right">Price / Unit</th>
+                        <th className="px-6 py-3">{t('Date')}</th>
+                        <th className="px-4 py-3">{t('Type')}</th>
+                        <th className="px-4 py-3 text-right">{t('Amount')}</th>
+                        <th className="px-4 py-3 text-right">{t('Units')}</th>
+                        <th className="px-6 py-3 text-right">{t('Price / Unit')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useEffect, useState } from 'react';
 import {
   Bar,
@@ -30,17 +31,18 @@ const TIME_RANGES = [
 ];
 
 function CategoryTooltip({ active, payload, label, formatCurrency }) {
+  const { t } = useLanguage();
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{label}</p>
+      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{t(label)}</p>
       {payload.map((entry) => (
         <p key={entry.name} className="text-xs tabular-nums text-slate-700 dark:text-slate-300">
           {entry.name}:{' '}
           <strong className="text-slate-900 dark:text-slate-100">
             {entry.value !== null && entry.value !== undefined
               ? formatCurrency(entry.value)
-              : 'N/A'}
+              : t('N/A')}
           </strong>
         </p>
       ))}
@@ -49,6 +51,7 @@ function CategoryTooltip({ active, payload, label, formatCurrency }) {
 }
 
 export default function PerformancePage() {
+  const { t, formatMonth } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
 
   const [clients, setClients] = useState([]);
@@ -58,13 +61,7 @@ export default function PerformancePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Performance Analytics — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('Performance Analytics'));
 
   useEffect(() => {
     let active = true;
@@ -130,17 +127,17 @@ export default function PerformancePage() {
         {/* Header & Filters */}
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Performance analytics
+            {t('Performance analytics')}
           </h1>
 
           <div className="flex flex-wrap items-center gap-3">
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              aria-label="Filter performance by client"
+              aria-label={t('Filter performance by client')}
               className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <option value="">All Clients</option>
+              <option value="">{t('All Clients')}</option>
               {clients.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.name}
@@ -150,7 +147,7 @@ export default function PerformancePage() {
 
             <div
               role="group"
-              aria-label="Timeframe filter"
+              aria-label={t('Timeframe filter')}
               className="inline-flex rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900"
             >
               {TIME_RANGES.map((item) => (
@@ -164,7 +161,7 @@ export default function PerformancePage() {
                       : 'text-slate-600 hover:bg-canvas hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
                   }`}
                 >
-                  {item.label}
+                  {t(item.label)}
                 </button>
               ))}
             </div>
@@ -172,9 +169,9 @@ export default function PerformancePage() {
         </div>
 
         {loading ? (
-          <LoadingState message="Computing portfolio analytics..." />
+          <LoadingState message={t('Computing portfolio analytics...')} />
         ) : error ? (
-          <ErrorState title="Unable to load performance analytics" message={error} />
+          <ErrorState title={t('Unable to load performance analytics')} message={error} />
         ) : (
           <>
             {/* Data Coverage Notes */}
@@ -184,7 +181,7 @@ export default function PerformancePage() {
                   {notes.map((note) => (
                     <p key={note}>
                       {note.startsWith('Portfolio value trend plots ') && note.includes('without interpolating missing dates') && analytics?.portfolioValueOverTime?.length > 1
-                        ? `Based on ${analytics.portfolioValueOverTime.length} recorded valuations. Missing dates are omitted.`
+                        ? t('Based on {count} recorded valuations. Missing dates are omitted.', { count: analytics.portfolioValueOverTime.length })
                         : note}
                     </p>
                   ))}
@@ -201,24 +198,24 @@ export default function PerformancePage() {
               >
                 <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Net Invested
+                    {t('Net Invested')}
                   </p>
                   <p className="mt-1.5 text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(summary?.netInvestedAmount)}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    Active cost basis
+                    {t('Active cost basis')}
                   </p>
                 </div>
 
                 <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Current Value
+                    {t('Current Value')}
                   </p>
                   <p className="mt-1.5 text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {summary?.currentPortfolioValue !== null
                       ? formatCurrency(summary?.currentPortfolioValue)
-                      : 'Unavailable'}
+                      : t('Unavailable')}
                   </p>
                   <p
                     className={`mt-1 text-xs font-medium tabular-nums ${
@@ -232,8 +229,8 @@ export default function PerformancePage() {
                     }`}
                   >
                     {gainLoss !== null
-                      ? `${isGainPositive ? '+' : ''}${formatCurrency(gainLoss)} gain/loss`
-                      : 'Missing asset price'}
+                      ? t('{amount} gain/loss', { amount: `${isGainPositive ? '+' : ''}${formatCurrency(gainLoss)}` })
+                      : t('Missing asset price')}
                   </p>
                 </div>
 
@@ -243,7 +240,7 @@ export default function PerformancePage() {
                   }`}
                 >
                   <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Absolute Return
+                    {t('Absolute Return')}
                   </p>
                   <p
                     className={`mt-1.5 text-xl font-bold tabular-nums ${
@@ -258,10 +255,10 @@ export default function PerformancePage() {
                   >
                     {summary?.absoluteReturn?.calculable
                       ? `${summary.absoluteReturn.percentage > 0 ? '+' : ''}${summary.absoluteReturn.percentage.toFixed(2)}%`
-                      : 'N/A'}
+                      : t('N/A')}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                    {summary?.absoluteReturn?.error || 'Unrealized return %'}
+                    {summary?.absoluteReturn?.error || t('Unrealized return %')}
                   </p>
                 </div>
 
@@ -286,12 +283,12 @@ export default function PerformancePage() {
                   >
                     {summary?.xirr?.calculable
                       ? `${summary.xirr.percentage > 0 ? '+' : ''}${summary.xirr.percentage.toFixed(2)}%`
-                      : 'N/A'}
+                      : t('N/A')}
                   </p>
                   <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     {summary?.xirr?.calculable
-                      ? 'Annualized cash-flow IRR'
-                      : summary?.xirr?.error || 'Not calculable'}
+                      ? t('Annualized cash-flow IRR')
+                      : summary?.xirr?.error || t('Not calculable')}
                   </p>
                 </div>
 
@@ -311,7 +308,7 @@ export default function PerformancePage() {
                       {summary.cagr.percentage.toFixed(2)}%
                     </p>
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                      Over {summary.cagr.years} yrs (lump-sum)
+                      {t('Over')} {summary.cagr.years} {t('yrs (lump-sum)')}
                     </p>
                   </div>
                 )}
@@ -328,7 +325,7 @@ export default function PerformancePage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <section className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
                 <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-                  Equity vs Debt Performance
+                  {t('Equity vs Debt Performance')}
                 </h2>
 
                 <div className="h-52 w-full">
@@ -340,6 +337,7 @@ export default function PerformancePage() {
                       <CartesianGrid stroke={gridStroke} vertical={false} />
                       <XAxis
                         dataKey="label"
+                        tickFormatter={t}
                         tick={{ fontSize: 12, fill: tickFill }}
                         axisLine={{ stroke: axisStroke }}
                         tickLine={false}
@@ -355,13 +353,13 @@ export default function PerformancePage() {
                       <Legend wrapperStyle={{ fontSize: '12px', color: tickFill }} />
                       <Bar
                         dataKey="netInvestedAmount"
-                        name="Net Invested"
+                        name={t('Net Invested')}
                         fill="var(--comparison)"
                         radius={[3, 3, 0, 0]}
                       />
                       <Bar
                         dataKey="currentValue"
-                        name="Current Value"
+                        name={t('Current Value')}
                         fill="var(--equity)"
                         radius={[3, 3, 0, 0]}
                       />
@@ -375,15 +373,15 @@ export default function PerformancePage() {
                     <div key={cat.category} className="p-3.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-slate-900 dark:text-slate-100">
-                          {cat.label}
+                          {t(cat.label)}
                         </span>
                         <span className="tabular-nums text-slate-500 dark:text-slate-400">
-                          {cat.holdingCount} holdings
+                          {cat.holdingCount} {t('holdings')}
                         </span>
                       </div>
                       <div className="mt-2 space-y-1 tabular-nums">
                         <div className="flex justify-between">
-                          <span className="text-slate-500 dark:text-slate-400">Gain / Loss</span>
+                          <span className="text-slate-500 dark:text-slate-400">{t('Gain / Loss')}</span>
                           <span
                             className={`font-semibold ${
                               (cat.gainLoss ?? 0) >= 0
@@ -391,21 +389,21 @@ export default function PerformancePage() {
                                 : 'text-red-700 dark:text-rose-400'
                             }`}
                           >
-                            {cat.gainLoss !== null ? formatCurrency(cat.gainLoss) : 'N/A'}
+                            {cat.gainLoss !== null ? formatCurrency(cat.gainLoss) : t('N/A')}
                           </span>
                         </div>
                         <div className="flex justify-between">
-                          <span className="text-slate-500 dark:text-slate-400">Abs Return</span>
+                          <span className="text-slate-500 dark:text-slate-400">{t('Abs Return')}</span>
                           <span className="font-semibold text-slate-900 dark:text-slate-100">
                             {cat.absoluteReturnPercent !== null
                               ? `${cat.absoluteReturnPercent.toFixed(2)}%`
-                              : 'N/A'}
+                              : t('N/A')}
                           </span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-slate-500 dark:text-slate-400">XIRR</span>
                           <span className="font-semibold text-accent">
-                            {cat.xirr?.calculable ? `${cat.xirr.percentage.toFixed(2)}%` : 'N/A'}
+                            {cat.xirr?.calculable ? `${cat.xirr.percentage.toFixed(2)}%` : t('N/A')}
                           </span>
                         </div>
                       </div>
@@ -426,18 +424,18 @@ export default function PerformancePage() {
               <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
                 <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
                   <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                    Monthly Investment Ledger Summary
+                    {t('Monthly Investment Ledger Summary')}
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
                       <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-                        <th className="px-6 py-3">Month</th>
-                        <th className="px-4 py-3 text-right">Purchases</th>
-                        <th className="px-4 py-3 text-right">SIPs</th>
-                        <th className="px-4 py-3 text-right">Redemptions</th>
-                        <th className="px-6 py-3 text-right">Net Inflow</th>
+                        <th className="px-6 py-3">{t('Month')}</th>
+                        <th className="px-4 py-3 text-right">{t('Purchases')}</th>
+                        <th className="px-4 py-3 text-right">{t('SIPs')}</th>
+                        <th className="px-4 py-3 text-right">{t('Redemptions')}</th>
+                        <th className="px-6 py-3 text-right">{t('Net Inflow')}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -447,7 +445,7 @@ export default function PerformancePage() {
                           className="hover:bg-canvas dark:hover:bg-slate-800/50"
                         >
                           <td className="px-6 py-3 font-medium tabular-nums text-slate-900 dark:text-slate-100">
-                            {m.label}
+                            {formatMonth(m)}
                           </td>
                           <td className="px-4 py-3 text-right tabular-nums text-slate-700 dark:text-slate-300">
                             {formatCurrency(m.purchases)}

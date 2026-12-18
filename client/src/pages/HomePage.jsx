@@ -1,20 +1,16 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useCallback, useEffect, useState } from 'react';
 import AppLayout from '../components/AppLayout';
 import SystemStatusCard from '../components/SystemStatusCard';
 import { fetchHealthStatus } from '../services/healthService';
 
 export default function HomePage() {
+  const { t } = useLanguage();
   const [health, setHealth] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'System Status — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('System Status'));
 
   const handleRefresh = useCallback(async () => {
     setLoading(true);
@@ -63,7 +59,7 @@ export default function HomePage() {
     <AppLayout>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-          System status
+          {t('System status')}
         </h1>
 
         <SystemStatusCard

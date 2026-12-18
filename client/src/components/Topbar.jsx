@@ -1,3 +1,5 @@
+import DisplayControls from './DisplayControls';
+import { useLanguage } from '../i18n/useLanguage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bell, ChevronDown, Menu, Search, X } from 'lucide-react';
@@ -5,9 +7,9 @@ import BrandLogo from './BrandLogo';
 import { useAuth } from '../context/useAuth';
 import { usePreferences } from '../context/usePreferences';
 import { fetchSipReminders, markSipReminderRead } from '../services/sipService';
-import { formatDate, formatEnumLabel } from '../utils/formatters';
 
 export default function Topbar({ onMenuClick }) {
+  const { t, formatEnumLabel, formatDate } = useLanguage();
   const { advisor, logout } = useAuth();
   const { formatCurrency } = usePreferences();
   const navigate = useNavigate();
@@ -154,17 +156,17 @@ export default function Topbar({ onMenuClick }) {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
       <div className="flex h-16 items-center justify-between gap-1 px-2 sm:gap-4 sm:px-6 lg:px-7 2xl:px-10">
-        <div className="flex items-center gap-2 lg:hidden">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2 lg:hidden">
           <button
             type="button"
             onClick={onMenuClick}
-            aria-label="Open navigation menu"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+            aria-label={t('Open navigation menu')}
+            className="inline-flex min-h-11 min-w-11 max-[380px]:min-w-9 items-center justify-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
             <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
 
-          <Link to="/dashboard" className="inline-flex items-center">
+          <Link to="/dashboard" className="mobile-logo inline-flex items-center">
             <BrandLogo showSubtitle={false} width={105} />
           </Link>
         </div>
@@ -180,8 +182,8 @@ export default function Topbar({ onMenuClick }) {
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search clients…"
-              aria-label="Global client search"
+              placeholder={t('Search clients…')}
+              aria-label={t('Global client search')}
               aria-keyshortcuts="Meta+K Control+K /"
               className="w-full rounded-lg border border-slate-200 bg-canvas py-2 pl-9 pr-9 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-accent focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
@@ -192,7 +194,7 @@ export default function Topbar({ onMenuClick }) {
                   setSearchQuery('');
                   desktopSearchRef.current?.focus();
                 }}
-                aria-label="Clear search"
+                aria-label={t('Clear search')}
                 className="absolute right-1.5 top-1/2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -201,7 +203,8 @@ export default function Topbar({ onMenuClick }) {
           </div>
         </form>
 
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="topbar-actions flex shrink-0 items-center gap-0.5 sm:gap-2">
+          <DisplayControls />
           <button
             type="button"
             onClick={() => {
@@ -213,7 +216,7 @@ export default function Topbar({ onMenuClick }) {
                 return next;
               });
             }}
-            aria-label={mobileSearchOpen ? 'Close client search' : 'Open client search'}
+            aria-label={mobileSearchOpen ? t('Close client search') : t('Open client search')}
             aria-expanded={mobileSearchOpen}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded text-slate-600 hover:bg-slate-100 hover:text-slate-900 md:hidden dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
           >
@@ -234,8 +237,8 @@ export default function Topbar({ onMenuClick }) {
               }}
               aria-label={
                 unreadAlerts.length > 0
-                  ? `View SIP reminders (${unreadAlerts.length} unread)`
-                  : 'View SIP reminders'
+                  ? t('View SIP reminders ({count} unread)', { count: unreadAlerts.length })
+                  : t('View SIP reminders')
               }
               aria-expanded={notificationsOpen}
               aria-haspopup="true"
@@ -252,24 +255,24 @@ export default function Topbar({ onMenuClick }) {
             {notificationsOpen && (
               <div
                 role="region"
-                aria-label="SIP Reminders"
+                aria-label={t('SIP Reminders')}
                 className="fixed inset-x-4 top-16 mt-1 rounded-xl border border-slate-200 bg-white p-3 shadow-lg sm:absolute sm:inset-x-auto sm:right-0 sm:top-auto sm:mt-2 sm:w-80 dark:border-slate-800 dark:bg-slate-900"
               >
                 <div className="flex items-center justify-between border-b border-slate-100 pb-2 dark:border-slate-800">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    SIP Reminders
+                    {t('SIP Reminders')}
                   </p>
                   <Link
                     to="/sip-management"
                     onClick={() => setNotificationsOpen(false)}
                     className="inline-flex min-h-9 items-center text-xs font-semibold text-accent hover:text-action"
                   >
-                    Manage SIPs
+                    {t('Manage SIPs')}
                   </Link>
                 </div>
 
                 <span className="sr-only" aria-live="polite">
-                  {ackAnnouncement}
+                  {t(ackAnnouncement)}
                 </span>
 
                 {alertsError && (
@@ -277,13 +280,13 @@ export default function Topbar({ onMenuClick }) {
                     role="alert"
                     className="mt-2 flex items-center justify-between gap-2 rounded bg-[#FEF2F2] px-2.5 py-2 text-xs text-red-700 dark:bg-rose-950/50 dark:text-rose-300"
                   >
-                    <span>{alertsError}</span>
+                    <span>{t(alertsError)}</span>
                     <button
                       type="button"
                       onClick={loadReminders}
                       className="shrink-0 font-semibold underline"
                     >
-                      Retry
+                      {t('Retry')}
                     </button>
                   </div>
                 )}
@@ -293,17 +296,17 @@ export default function Topbar({ onMenuClick }) {
                     role="alert"
                     className="mt-2 rounded bg-[#FEF2F2] px-2.5 py-1.5 text-xs text-red-700 dark:bg-rose-950/50 dark:text-rose-300"
                   >
-                    {ackError}
+                    {t(ackError)}
                   </p>
                 )}
 
                 {alertsLoading ? (
                   <p className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">
-                    Loading SIP reminders...
+                    {t('Loading SIP reminders...')}
                   </p>
                 ) : !alertsError && sipAlerts.length === 0 ? (
                   <p className="py-5 text-center text-xs text-slate-500 dark:text-slate-400">
-                    No SIP reminders due in the upcoming window.
+                    {t('No SIP reminders due in the upcoming window.')}
                   </p>
                 ) : (
                   <ul className="mt-2 max-h-64 divide-y divide-slate-100 overflow-y-auto dark:divide-slate-800">
@@ -334,11 +337,11 @@ export default function Topbar({ onMenuClick }) {
                         </Link>
                         <div className="mt-1 flex items-center justify-between gap-2 px-2 text-xs text-slate-500 dark:text-slate-400">
                           <span className="tabular-nums">
-                            Due {formatDate(item.dueDate)} · {formatEnumLabel(item.frequency)}
+                            {t('Due')} {formatDate(item.dueDate)} · {formatEnumLabel(item.frequency)}
                           </span>
                           {item.isRead ? (
                             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                              Read
+                              {t('Read')}
                             </span>
                           ) : (
                             <button
@@ -347,7 +350,7 @@ export default function Topbar({ onMenuClick }) {
                               onClick={() => handleAcknowledge(item.id)}
                               className="inline-flex min-h-8 items-center font-semibold text-accent hover:text-action disabled:opacity-50"
                             >
-                              {acknowledgingId === item.id ? 'Saving...' : 'Mark read'}
+                              {acknowledgingId === item.id ? t('Saving...') : t('Mark read')}
                             </button>
                           )}
                         </div>
@@ -367,16 +370,16 @@ export default function Topbar({ onMenuClick }) {
                 setProfileOpen((prev) => !prev);
                 setNotificationsOpen(false);
               }}
-              aria-label="Advisor account menu"
+              aria-label={t('Advisor account menu')}
               aria-expanded={profileOpen}
               aria-haspopup="true"
               className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 sm:px-2.5 text-sm font-medium text-slate-900 transition hover:bg-slate-100 md:min-h-9 dark:text-slate-100 dark:hover:bg-slate-800"
             >
               <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-action text-xs font-semibold text-on-action">
-                {(advisor?.name || 'Advisor').trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase()}
+                {(advisor?.name || t('Advisor')).trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('').toUpperCase()}
               </span>
-              <span className="hidden max-w-36 truncate sm:block">{advisor?.name || 'Advisor'}</span>
-              <ChevronDown size={15} className="hidden sm:block" aria-hidden="true" />
+              <span className="hidden max-w-36 truncate lg:block">{advisor?.name || t('Advisor')}</span>
+              <ChevronDown size={15} className="hidden lg:block" aria-hidden="true" />
             </button>
 
             {profileOpen && (
@@ -396,14 +399,14 @@ export default function Topbar({ onMenuClick }) {
                     onClick={() => setProfileOpen(false)}
                     className="flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm text-slate-800 hover:bg-slate-100 md:min-h-9 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
-                    Settings
+                    {t('Settings')}
                   </Link>
                   <Link
                     to="/system-status"
                     onClick={() => setProfileOpen(false)}
                     className="flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm text-slate-800 hover:bg-slate-100 md:min-h-9 dark:text-slate-200 dark:hover:bg-slate-800"
                   >
-                    System Status
+                    {t('System Status')}
                   </Link>
                 </div>
 
@@ -413,7 +416,7 @@ export default function Topbar({ onMenuClick }) {
                     onClick={handleLogout}
                     className="flex min-h-11 w-full items-center rounded-lg px-3 py-1.5 text-left text-sm font-medium text-red-700 hover:bg-[#FEF2F2] md:min-h-9 dark:text-rose-400 dark:hover:bg-rose-950/50"
                   >
-                    Log out
+                    {t('Log out')}
                   </button>
                 </div>
               </div>
@@ -433,8 +436,8 @@ export default function Topbar({ onMenuClick }) {
               type="text"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search clients…"
-              aria-label="Global client search"
+              placeholder={t('Search clients…')}
+              aria-label={t('Global client search')}
               className="w-full rounded-lg border border-slate-200 bg-canvas py-2 pl-3 pr-9 text-sm text-slate-900 outline-none placeholder:text-slate-500 focus:border-accent focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
             {searchQuery && (
@@ -444,7 +447,7 @@ export default function Topbar({ onMenuClick }) {
                   setSearchQuery('');
                   mobileSearchRef.current?.focus();
                 }}
-                aria-label="Clear search"
+                aria-label={t('Clear search')}
                 className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />

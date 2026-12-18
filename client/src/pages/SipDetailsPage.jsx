@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
@@ -8,9 +9,10 @@ import { ErrorState, LoadingState } from '../components/StateFeedback';
 import { usePreferences } from '../context/usePreferences';
 import { createTransaction } from '../services/investmentService';
 import { fetchSipById, updateSipPlan, updateSipStatus } from '../services/sipService';
-import { formatDate, formatEnumLabel } from '../utils/formatters';
 
 export default function SipDetailsPage() {
+  const { t, formatEnumLabel, formatDate } = useLanguage();
+  usePageTitle(t('SIP details'));
   const { id } = useParams();
   const { formatCurrency } = usePreferences();
 
@@ -102,7 +104,7 @@ export default function SipDetailsPage() {
             to="/sip-management"
             className="text-sm font-medium text-slate-600 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100"
           >
-            ← Back to SIP Management
+            {t('← Back to SIP Management')}
           </Link>
 
           {sip && (
@@ -117,7 +119,7 @@ export default function SipDetailsPage() {
                       : 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:bg-emerald-950/70'
                   }`}
                 >
-                  {sip.status === 'ACTIVE' ? 'Pause SIP' : 'Resume SIP'}
+                  {sip.status === 'ACTIVE' ? t('Pause SIP') : t('Resume SIP')}
                 </button>
               )}
               <button
@@ -125,7 +127,7 @@ export default function SipDetailsPage() {
                 onClick={() => setEditModalOpen(true)}
                 className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-canvas dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
-                Edit Plan
+                {t('Edit Plan')}
               </button>
               <button
                 type="button"
@@ -133,16 +135,16 @@ export default function SipDetailsPage() {
                 className="inline-flex items-center gap-1.5 rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
-                Record SIP Transaction
+                {t('Record SIP Transaction')}
               </button>
             </div>
           )}
         </div>
 
         {loading ? (
-          <LoadingState message="Loading SIP details..." />
+          <LoadingState message={t('Loading SIP details...')} />
         ) : error ? (
-          <ErrorState title="Unable to load SIP details" message={error} />
+          <ErrorState title={t('Unable to load SIP details')} message={error} />
         ) : (
           <>
             <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -158,7 +160,7 @@ export default function SipDetailsPage() {
                     >
                       {sip.clientName}
                     </Link>{' '}
-                    · {formatEnumLabel(sip.assetCategory)} ({sip.assetType})
+                    · {formatEnumLabel(sip.assetCategory)} ({t(sip.assetType)})
                   </p>
                 </div>
 
@@ -177,26 +179,26 @@ export default function SipDetailsPage() {
 
               <div className="mt-5 grid grid-cols-1 divide-y divide-slate-200 border-t border-slate-200 pt-4 sm:grid-cols-4 sm:divide-x sm:divide-y-0 dark:divide-slate-800 dark:border-slate-800">
                 <div className="py-2 sm:py-0 sm:pr-4">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Installment</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Installment')}</p>
                   <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(sip.installmentAmount)}
                   </p>
                 </div>
                 <div className="py-2 sm:px-4 sm:py-0">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Frequency</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Frequency')}</p>
                   <p className="mt-0.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
                     {formatEnumLabel(sip.frequency)}
                   </p>
                 </div>
                 <div className="py-2 sm:px-4 sm:py-0">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Schedule Window</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Schedule Window')}</p>
                   <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                    {formatDate(sip.startDate)} – {sip.endDate ? formatDate(sip.endDate) : 'Open-ended'}
+                    {formatDate(sip.startDate)} – {sip.endDate ? formatDate(sip.endDate) : t('Open-ended')}
                   </p>
                 </div>
                 <div className="py-2 sm:pl-4 sm:py-0">
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Total SIP Contributions
+                    {t('Total SIP Contributions')}
                   </p>
                   <p className="mt-0.5 text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
                     {formatCurrency(sip.totalContributions)}
@@ -208,14 +210,14 @@ export default function SipDetailsPage() {
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <section className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-4 dark:border-slate-800 dark:bg-slate-900">
                 <h2 className="border-b border-slate-200 pb-3 text-base font-semibold text-slate-900 dark:border-slate-800 dark:text-slate-100">
-                  Upcoming Instalment Dates
+                  {t('Upcoming Instalment Dates')}
                 </h2>
 
                 {upcomingDates.length === 0 ? (
                   <p className="py-5 text-sm text-slate-500 dark:text-slate-400">
                     {sip.status === 'ACTIVE'
-                      ? 'No further dates within plan window.'
-                      : `Plan is currently ${formatEnumLabel(sip.status)}. Resume to schedule upcoming dates.`}
+                      ? t('No further dates within plan window.')
+                      : t('Plan is currently {status}. Resume to schedule upcoming dates.', { status: formatEnumLabel(sip.status) })}
                   </p>
                 ) : (
                   <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
@@ -239,26 +241,26 @@ export default function SipDetailsPage() {
               <section className="rounded-xl border border-slate-200 bg-white lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-slate-200 px-6 py-4 dark:border-slate-800">
                   <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                    SIP Transaction History
+                    {t('SIP Transaction History')}
                   </h2>
                   <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                    {sip.sipTransactionCount} installments · {formatCurrency(sip.totalContributions)}
+                    {sip.sipTransactionCount} {t('installments ·')} {formatCurrency(sip.totalContributions)}
                   </p>
                 </div>
 
                 {transactions.length === 0 ? (
                   <div className="px-6 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
-                    No SIP installments recorded for this holding yet.
+                    {t('No SIP installments recorded for this holding yet.')}
                   </div>
                 ) : (
                   <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                       <thead>
                         <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-                          <th className="px-6 py-3">Date</th>
-                          <th className="px-4 py-3 text-right">Amount</th>
-                          <th className="px-4 py-3 text-right">Units</th>
-                          <th className="px-6 py-3 text-right">Price / Unit</th>
+                          <th className="px-6 py-3">{t('Date')}</th>
+                          <th className="px-4 py-3 text-right">{t('Amount')}</th>
+                          <th className="px-4 py-3 text-right">{t('Units')}</th>
+                          <th className="px-6 py-3 text-right">{t('Price / Unit')}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
