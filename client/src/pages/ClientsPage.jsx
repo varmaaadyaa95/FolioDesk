@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import RowActions from '../components/RowActions';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -13,9 +14,9 @@ import {
   fetchClients,
   updateClient,
 } from '../services/clientService';
-import { formatDate, pluralize } from '../utils/formatters';
 
 function CopyableContact({ value, fieldKey, label, copiedKey, onCopy, className = '' }) {
+  const { t } = useLanguage();
   if (!value) return null;
   const isCopied = copiedKey === fieldKey;
 
@@ -29,8 +30,8 @@ function CopyableContact({ value, fieldKey, label, copiedKey, onCopy, className 
             e.stopPropagation();
             onCopy(value, fieldKey);
           }}
-          aria-label={isCopied ? `Copied ${label}` : `Copy ${label} (${value})`}
-          title={isCopied ? 'Copied' : `Copy ${label}`}
+          aria-label={isCopied ? t('Copied {label}', { label }) : t('Copy {label} ({value})', { label, value })}
+          title={isCopied ? t('Copied') : t('Copy {label}', { label })}
           className={`rounded p-1 transition-opacity hover:bg-slate-100 focus:opacity-100 dark:hover:bg-slate-800 ${isCopied
             ? 'inline-flex items-center gap-1 text-emerald-600 opacity-100 dark:text-emerald-400'
             : 'text-slate-400 opacity-0 hover:text-slate-700 group-hover:opacity-100 dark:hover:text-slate-200'
@@ -39,7 +40,7 @@ function CopyableContact({ value, fieldKey, label, copiedKey, onCopy, className 
           {isCopied ? (
             <>
               <Check size={13} aria-hidden="true" />
-              <span className="text-[11px] font-medium">Copied</span>
+              <span className="text-[11px] font-medium">{t('Copied')}</span>
             </>
           ) : (
             <Copy size={13} aria-hidden="true" />
@@ -51,6 +52,7 @@ function CopyableContact({ value, fieldKey, label, copiedKey, onCopy, className 
 }
 
 export default function ClientsPage() {
+  const { t, pluralize, formatDate } = useLanguage();
   const [searchParams, setSearchParams] = useSearchParams();
   const searchTerm = searchParams.get('search') || '';
 
@@ -107,13 +109,7 @@ export default function ClientsPage() {
     }
   }
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Clients — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('Clients'));
 
   const loadClients = useCallback(async (search = '') => {
     setLoading(true);
@@ -168,7 +164,7 @@ export default function ClientsPage() {
     setError('');
     setClients((prev) => prev.filter((c) => c.id !== client.id));
     scheduleDelete({
-      message: `Deleted ${client.name}`,
+      message: t('Deleted {name}', { name: client.name }),
       item: client,
       index,
     });
@@ -179,7 +175,7 @@ export default function ClientsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Clients
+            {t('Clients')}
           </h1>
 
           <button
@@ -188,7 +184,7 @@ export default function ClientsPage() {
             className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg bg-action px-4 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
-            Add Client
+            {t('Add Client')}
           </button>
         </div>
 
@@ -201,22 +197,22 @@ export default function ClientsPage() {
                 const val = event.target.value;
                 setSearchParams(val.trim() ? { search: val } : {}, { replace: true });
               }}
-              placeholder="Search by name, email, or phone..."
-              aria-label="Search clients"
+              placeholder={t('Search by name, email, or phone...')}
+              aria-label={t('Search clients')}
               className="w-full rounded-lg border border-slate-200 bg-canvas px-3.5 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-500 focus:border-accent focus:bg-white sm:max-w-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:focus:bg-slate-900"
             />
 
             <span className="text-xs font-medium tabular-nums text-slate-500 dark:text-slate-400">
               {loading
-                ? 'Loading clients...'
-                : `${pluralize(clients.length, 'client')} found`}
+                ? t('Loading clients...')
+                : t('{clients} found', { clients: pluralize(clients.length, 'client') })}
             </span>
           </div>
 
           {error && (
             <div className="p-4 sm:px-6">
               <ErrorState
-                title="Unable to load clients"
+                title={t('Unable to load clients')}
                 message={error}
                 onRetry={() => loadClients(searchTerm)}
               />
@@ -225,17 +221,17 @@ export default function ClientsPage() {
 
           {loading ? (
             <div className="p-6">
-              <LoadingState message="Loading client directory..." />
+              <LoadingState message={t('Loading client directory...')} />
             </div>
           ) : clients.length === 0 ? (
             <div className="px-6 py-10 text-center">
               <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                {searchTerm ? 'No matching clients found' : 'No clients yet'}
+                {searchTerm ? t('No matching clients found') : t('No clients yet')}
               </p>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                 {searchTerm
-                  ? 'Try adjusting your search query for name, email, or phone.'
-                  : 'Click "Add Client" to onboard your first client.'}
+                  ? t('Try adjusting your search query for name, email, or phone.')
+                  : t('Click "Add Client" to onboard your first client.')}
               </p>
             </div>
           ) : (
@@ -245,13 +241,13 @@ export default function ClientsPage() {
                 <table className="w-full border-collapse text-left text-sm">
                   <thead>
                     <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-                      <th className="px-6 py-3">Client Name</th>
-                      <th className="px-4 py-3">Contact</th>
-                      <th className="px-4 py-3">Date of Birth</th>
-                      <th className="px-4 py-3 text-right">Holdings</th>
-                      <th className="px-4 py-3 text-right">Active SIPs</th>
-                      <th className="px-4 py-3">Created</th>
-                      <th className="px-6 py-3 text-right">Actions</th>
+                      <th className="px-6 py-3">{t('Client Name')}</th>
+                      <th className="px-4 py-3">{t('Contact')}</th>
+                      <th className="px-4 py-3">{t('Date of Birth')}</th>
+                      <th className="px-4 py-3 text-right">{t('Holdings')}</th>
+                      <th className="px-4 py-3 text-right">{t('Active SIPs')}</th>
+                      <th className="px-4 py-3">{t('Created')}</th>
+                      <th className="px-6 py-3 text-right">{t('Actions')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -272,14 +268,14 @@ export default function ClientsPage() {
                           <CopyableContact
                             value={client.email}
                             fieldKey={`desktop-email-${client.id}`}
-                            label="email"
+                            label={t('email')}
                             copiedKey={copiedKey}
                             onCopy={handleCopyContact}
                           />
                           <CopyableContact
                             value={client.phone}
                             fieldKey={`desktop-phone-${client.id}`}
-                            label="phone number"
+                            label={t('phone number')}
                             copiedKey={copiedKey}
                             onCopy={handleCopyContact}
                             className="mt-0.5 tabular-nums text-slate-500 dark:text-slate-400"
@@ -303,21 +299,21 @@ export default function ClientsPage() {
                               to={`/clients/${client.id}`}
                             >
                               <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              View
+                              {t('View')}
                             </Link>
                             <button
                               type="button"
                               onClick={() => openEditModal(client)}
                             >
                               <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              Edit
+                              {t('Edit')}
                             </button>
                             <button
                               type="button"
                               onClick={() => handleRequestDelete(client)}
                             >
                               <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                              Delete
+                              {t('Delete')}
                             </button>
                           </RowActions>
                         </td>
@@ -340,7 +336,7 @@ export default function ClientsPage() {
                           {client.name}
                         </Link>
                         <p className="mt-0.5 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                          Added {formatDate(client.createdAt)}
+                          {t('Added')} {formatDate(client.createdAt)}
                         </p>
                       </div>
                       <div className="text-right text-xs tabular-nums">
@@ -357,20 +353,20 @@ export default function ClientsPage() {
                       <CopyableContact
                         value={client.email}
                         fieldKey={`mobile-email-${client.id}`}
-                        label="email"
+                        label={t('email')}
                         copiedKey={copiedKey}
                         onCopy={handleCopyContact}
                       />
                       <CopyableContact
                         value={client.phone}
                         fieldKey={`mobile-phone-${client.id}`}
-                        label="phone number"
+                        label={t('phone number')}
                         copiedKey={copiedKey}
                         onCopy={handleCopyContact}
                         className="tabular-nums"
                       />
                       <p className="tabular-nums text-slate-500 dark:text-slate-400">
-                        DOB: {formatDate(client.dateOfBirth)}
+                        {t('DOB:')} {formatDate(client.dateOfBirth)}
                       </p>
                     </div>
 
@@ -380,7 +376,7 @@ export default function ClientsPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                       >
                         <Eye className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        View
+                        {t('View')}
                       </Link>
                       <button
                         type="button"
@@ -388,7 +384,7 @@ export default function ClientsPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
                       >
                         <Pencil className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Edit
+                        {t('Edit')}
                       </button>
                       <button
                         type="button"
@@ -396,7 +392,7 @@ export default function ClientsPage() {
                         className="inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-red-200 bg-red-50/60 px-2.5 py-1 text-xs font-medium text-red-600 transition-colors hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-400 dark:hover:bg-red-950/60"
                       >
                         <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        Delete
+                        {t('Delete')}
                       </button>
                     </div>
                   </div>

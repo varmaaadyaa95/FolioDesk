@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { toDateInputValue } from '../utils/formatters';
@@ -11,6 +12,7 @@ export default function ClientFormModal({
   onSubmit,
   submitting = false,
 }) {
+  const { t } = useLanguage();
   const isEditMode = Boolean(initialClient);
 
   const [form, setForm] = useState({
@@ -84,18 +86,18 @@ export default function ClientFormModal({
               id="client-modal-title"
               className="text-lg font-semibold text-slate-900 dark:text-slate-100"
             >
-              {isEditMode ? 'Edit Client' : 'Add New Client'}
+              {isEditMode ? t('Edit Client') : t('Add New Client')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {isEditMode
-                ? 'Update client profile details.'
-                : 'Register a new client under your advisory portfolio.'}
+                ? t('Update client profile details.')
+                : t('Register a new client under your advisory portfolio.')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('Close modal')}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -105,7 +107,7 @@ export default function ClientFormModal({
         <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5" noValidate>
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
-              {error}
+              {t(error)}
             </div>
           )}
 
@@ -114,7 +116,7 @@ export default function ClientFormModal({
               htmlFor="client-name"
               className="block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
-              Full Name
+              {t('Full Name')}
             </label>
             <input
               id="client-name"
@@ -126,7 +128,7 @@ export default function ClientFormModal({
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.name && (
-              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.name}</p>
+              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{t(fieldErrors.name)}</p>
             )}
           </div>
 
@@ -135,7 +137,7 @@ export default function ClientFormModal({
               htmlFor="client-email"
               className="block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
-              Email Address
+              {t('Email Address')}
             </label>
             <input
               id="client-email"
@@ -147,7 +149,7 @@ export default function ClientFormModal({
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.email && (
-              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{fieldErrors.email}</p>
+              <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{t(fieldErrors.email)}</p>
             )}
           </div>
 
@@ -157,7 +159,7 @@ export default function ClientFormModal({
                 htmlFor="client-phone"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Phone Number
+                {t('Phone Number')}
               </label>
               <input
                 id="client-phone"
@@ -170,7 +172,7 @@ export default function ClientFormModal({
               />
               {fieldErrors.phone && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.phone}
+                  {t(fieldErrors.phone)}
                 </p>
               )}
             </div>
@@ -180,7 +182,7 @@ export default function ClientFormModal({
                 htmlFor="client-dob"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Date of Birth
+                {t('Date of Birth')}
               </label>
               <input
                 id="client-dob"
@@ -193,7 +195,7 @@ export default function ClientFormModal({
               />
               {fieldErrors.dateOfBirth && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.dateOfBirth}
+                  {t(fieldErrors.dateOfBirth)}
                 </p>
               )}
             </div>
@@ -206,7 +208,7 @@ export default function ClientFormModal({
               disabled={submitting}
               className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              Cancel
+              {t('Cancel')}
             </button>
             <button
               type="submit"
@@ -215,11 +217,11 @@ export default function ClientFormModal({
             >
               {submitting
                 ? isEditMode
-                  ? 'Saving...'
-                  : 'Adding...'
+                  ? t('Saving...')
+                  : t('Adding...')
                 : isEditMode
-                  ? 'Save Changes'
-                  : 'Add Client'}
+                  ? t('Save Changes')
+                  : t('Add Client')}
             </button>
           </div>
         </form>

@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AppLayout from '../components/AppLayout';
@@ -7,19 +8,14 @@ import { fetchClients } from '../services/clientService';
 import { fetchAdvisorAllocation } from '../services/allocationService';
 
 export default function AssetAllocationPage() {
+  const { t } = useLanguage();
   const [clients, setClients] = useState([]);
   const [selectedClientId, setSelectedClientId] = useState('');
   const [allocation, setAllocation] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Asset Allocation — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('Asset Allocation'));
 
   useEffect(() => {
     let active = true;
@@ -64,17 +60,17 @@ export default function AssetAllocationPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-            Asset allocation
+            {t('Asset allocation')}
           </h1>
 
           <div className="flex flex-wrap items-center gap-2.5">
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              aria-label="Filter asset allocation by client"
+              aria-label={t('Filter asset allocation by client')}
               className="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-800 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <option value="">All Clients</option>
+              <option value="">{t('All Clients')}</option>
               {clients.map((client) => (
                 <option key={client.id} value={client.id}>
                   {client.name}
@@ -87,16 +83,16 @@ export default function AssetAllocationPage() {
                 to={`/clients/${selectedClientId}/allocation`}
                 className="inline-flex items-center rounded-lg bg-action px-3.5 py-2 text-sm font-semibold text-on-action hover:bg-action/85"
               >
-                Client Allocation View →
+                {t('Client Allocation View →')}
               </Link>
             )}
           </div>
         </div>
 
         {loading ? (
-          <LoadingState message="Calculating asset allocation..." />
+          <LoadingState message={t('Calculating asset allocation...')} />
         ) : error ? (
-          <ErrorState title="Unable to load asset allocation" message={error} />
+          <ErrorState title={t('Unable to load asset allocation')} message={error} />
         ) : (
           <AllocationView data={allocation} showClientColumn={!selectedClientId} />
         )}

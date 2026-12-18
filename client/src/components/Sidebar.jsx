@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
@@ -34,6 +35,7 @@ const NAV_GROUPS = [
 ];
 
 export default function Sidebar({ mobileOpen, onClose }) {
+  const { t } = useLanguage();
   const drawerRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
@@ -86,11 +88,11 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
   const navContent = (
     <div className="flex flex-1 flex-col justify-between gap-8 px-3 py-6">
-      <nav className="space-y-7" aria-label="Sidebar Navigation">
+      <nav className="space-y-7" aria-label={t('Sidebar Navigation')}>
         {NAV_GROUPS.map((group) => (
           <div key={group.label}>
             <p className="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
-              {group.label}
+              {t(group.label)}
             </p>
             <div className="space-y-0.5">
               {group.items.map((item) => (
@@ -101,7 +103,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
                   className={linkClass}
                 >
                   <item.icon size={17} strokeWidth={1.8} aria-hidden="true" />
-                  {item.label}
+                  {t(item.label)}
                 </NavLink>
               ))}
             </div>
@@ -111,7 +113,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
 
       <div className="border-t border-slate-200 px-3 pt-4 dark:border-slate-800">
         <p className="text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-          For advisory tracking only. Trades cannot be placed here.
+          {t('For advisory tracking only. Trades cannot be placed here.')}
         </p>
       </div>
     </div>
@@ -136,7 +138,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
           className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Navigation menu"
+          aria-label={t('Navigation menu')}
         >
           <div
             className="fixed inset-0 bg-slate-900/30 dark:bg-slate-950/75"
@@ -159,7 +161,7 @@ export default function Sidebar({ mobileOpen, onClose }) {
                 ref={closeButtonRef}
                 type="button"
                 onClick={onClose}
-                aria-label="Close navigation menu"
+                aria-label={t('Close navigation menu')}
                 className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
               >
                 <X className="h-5 w-5" aria-hidden="true" />

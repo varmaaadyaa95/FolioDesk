@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { wrapChartLabel } from '../utils/wrapChartLabel';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,7 +17,6 @@ import {
   YAxis,
 } from 'recharts';
 import { usePreferences } from '../context/usePreferences';
-import { formatDate, formatEnumLabel } from '../utils/formatters';
 
 const EQUITY_COLOR = 'var(--equity)';
 const DEBT_COLOR = 'var(--debt)';
@@ -29,27 +29,9 @@ const TREND_RANGES = [
   { id: 'ALL', label: 'All', months: null },
 ];
 
-const shortDateFormatter = new Intl.DateTimeFormat('en-IN', {
-  day: '2-digit',
-  month: 'short',
-  timeZone: 'UTC',
-});
-
-const monthYearFormatter = new Intl.DateTimeFormat('en-IN', {
-  month: 'short',
-  year: '2-digit',
-  timeZone: 'UTC',
-});
-
-function formatAxisDate(value, spanMultiYear) {
-  if (!value) return '—';
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return '—';
-  return spanMultiYear ? monthYearFormatter.format(date) : shortDateFormatter.format(date);
-}
-
 function WrappedYAxisTick({ x, y, payload, fill = '#0F172A' }) {
-  const label = String(payload?.value || '');
+  const { t } = useLanguage();
+  const label = t(String(payload?.value || ''));
   const lines = wrapChartLabel(label, 16);
   const startDy = lines.length > 1 ? -4 : 4;
 
@@ -75,6 +57,7 @@ function WrappedYAxisTick({ x, y, payload, fill = '#0F172A' }) {
 }
 
 function TrendTooltip({ active, payload, label, formatCurrency }) {
+  const { formatDate } = useLanguage();
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -89,19 +72,20 @@ function TrendTooltip({ active, payload, label, formatCurrency }) {
 }
 
 function DistributionTooltip({ active, payload, formatCurrency }) {
+  const { t, formatEnumLabel } = useLanguage();
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{item.assetType}</p>
+      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{t(item.assetType)}</p>
       <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
         {formatEnumLabel(item.category)}
       </p>
       <p className="mt-1 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-        Current: {formatCurrency(item.value)}
+        {t('Current:')} {formatCurrency(item.value)}
       </p>
       <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-        Invested: {formatCurrency(item.investedAmount)}
+        {t('Invested:')} {formatCurrency(item.investedAmount)}
       </p>
     </div>
   );
@@ -117,6 +101,7 @@ function sliceByMonths(data, months) {
 }
 
 export function PortfolioTrendChart({ data }) {
+  const { t, formatDate, formatAxisDate } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const [range, setRange] = useState('ALL');
   const [showTable, setShowTable] = useState(false);
@@ -154,8 +139,8 @@ export function PortfolioTrendChart({ data }) {
 
   const latestPoint = filteredData[filteredData.length - 1];
   const chartAriaLabel = latestPoint
-    ? `Portfolio value trend from ${formatDate(filteredData[0].date)} to ${formatDate(latestPoint.date)}, latest snapshot ${formatCurrency(latestPoint.portfolioValue)}`
-    : 'Portfolio value trend';
+    ? t('Portfolio value trend from {start} to {end}, latest snapshot {amount}', { start: formatDate(filteredData[0].date), end: formatDate(latestPoint.date), amount: formatCurrency(latestPoint.portfolioValue) })
+    : t('Portfolio value trend');
 
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -164,26 +149,26 @@ export function PortfolioTrendChart({ data }) {
 
   return (
     <section
-      aria-label="Portfolio Value"
+      aria-label={t('Portfolio Value')}
       className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-            Portfolio value
+            {t('Portfolio value')}
           </h2>
           <Link
             to="/performance"
             className="text-xs font-medium text-accent hover:underline"
           >
-            Performance
+            {t('Performance')}
           </Link>
         </div>
 
         {data.length > 0 && (
           <div className="flex flex-wrap items-center gap-3">
             {data.length > 1 && (
-              <div role="group" aria-label="Trend timeframe" className="flex items-center gap-1">
+              <div role="group" aria-label={t('Trend timeframe')} className="flex items-center gap-1">
                 {TREND_RANGES.map((item) => {
                   const enabled = rangeAvailability[item.id];
                   const selected = effectiveRange === item.id;
@@ -202,7 +187,7 @@ export function PortfolioTrendChart({ data }) {
                             : 'cursor-not-allowed text-slate-300 dark:text-slate-600'
                       }`}
                     >
-                      {item.label}
+                      {t(item.label)}
                     </button>
                   );
                 })}
@@ -215,7 +200,7 @@ export function PortfolioTrendChart({ data }) {
               aria-pressed={showTable}
               className="min-h-11 text-xs font-medium text-slate-600 hover:text-slate-900 md:min-h-7 dark:text-slate-400 dark:hover:text-slate-100"
             >
-              {showTable ? 'Chart' : 'Table'}
+              {showTable ? t('Chart') : t('Table')}
             </button>
           </div>
         )}
@@ -223,12 +208,12 @@ export function PortfolioTrendChart({ data }) {
 
       {filteredData.length === 0 ? (
         <div className="flex min-h-56 flex-1 flex-col items-center justify-center gap-2 border-t border-slate-100 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <p>No portfolio snapshots recorded yet.</p>
+          <p>{t('No portfolio snapshots recorded yet.')}</p>
           <Link
             to="/performance"
             className="text-xs font-medium text-accent hover:underline"
           >
-            View performance analytics
+            {t('View performance analytics')}
           </Link>
         </div>
       ) : showTable ? (
@@ -236,8 +221,8 @@ export function PortfolioTrendChart({ data }) {
           <table className="w-full border-collapse text-left text-xs">
             <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
-                <th className="px-3 py-2 font-semibold">Snapshot Date</th>
-                <th className="px-3 py-2 text-right font-semibold">Total AUM</th>
+                <th className="px-3 py-2 font-semibold">{t('Snapshot Date')}</th>
+                <th className="px-3 py-2 text-right font-semibold">{t('Total AUM')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -295,28 +280,29 @@ export function PortfolioTrendChart({ data }) {
 }
 
 export function AssetAllocationChart({ data }) {
+  const { t } = useLanguage();
   const { formatCurrency } = usePreferences();
   const [showTable, setShowTable] = useState(false);
   const hasValue = data.some((item) => item.value > 0);
   const chartSummary = data
-    .map((item) => `${item.name} ${item.percentage}% (${formatCurrency(item.value)})`)
+    .map((item) => `${t(item.name)} ${item.percentage}% (${formatCurrency(item.value)})`)
     .join(', ');
 
   return (
     <section
-      aria-label="Asset Allocation"
+      aria-label={t('Asset Allocation')}
       className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-4 flex items-baseline justify-between gap-3">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-            Asset allocation
+            {t('Asset allocation')}
           </h2>
           <Link
             to="/asset-allocation"
             className="text-xs font-medium text-accent hover:underline"
           >
-            Details
+            {t('Details')}
           </Link>
         </div>
 
@@ -327,19 +313,19 @@ export function AssetAllocationChart({ data }) {
             aria-pressed={showTable}
             className="min-h-11 text-xs font-medium text-slate-600 hover:text-slate-900 md:min-h-7 dark:text-slate-400 dark:hover:text-slate-100"
           >
-            {showTable ? 'Chart' : 'Table'}
+            {showTable ? t('Chart') : t('Table')}
           </button>
         )}
       </div>
 
       {!hasValue ? (
         <div className="flex min-h-40 flex-1 flex-col items-center justify-center gap-2 border-t border-slate-100 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <p>No active holdings.</p>
+          <p>{t('No active holdings.')}</p>
           <Link
             to="/investments"
             className="text-xs font-medium text-accent hover:underline"
           >
-            Add an investment
+            {t('Add an investment')}
           </Link>
         </div>
       ) : showTable ? (
@@ -347,16 +333,16 @@ export function AssetAllocationChart({ data }) {
           <table className="w-full border-collapse text-left text-xs">
             <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
-                <th className="px-3 py-2 font-semibold">Category</th>
-                <th className="px-3 py-2 text-right font-semibold">Weight</th>
-                <th className="px-3 py-2 text-right font-semibold">Valuation</th>
+                <th className="px-3 py-2 font-semibold">{t('Category')}</th>
+                <th className="px-3 py-2 text-right font-semibold">{t('Weight')}</th>
+                <th className="px-3 py-2 text-right font-semibold">{t('Valuation')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.map((item) => (
                 <tr key={item.category}>
                   <td className="px-3 py-2.5 font-medium text-slate-900 dark:text-slate-100">
-                    {item.name}
+                    {t(item.name)}
                   </td>
                   <td className="px-3 py-2.5 text-right tabular-nums text-slate-500 dark:text-slate-400">
                     {item.percentage}%
@@ -398,7 +384,7 @@ export function AssetAllocationChart({ data }) {
                     }}
                   />
                   <span className="text-sm font-medium text-slate-900 dark:text-slate-100">
-                    {item.name}
+                    {t(item.name)}
                   </span>
                   <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
                     {item.percentage}%
@@ -417,13 +403,14 @@ export function AssetAllocationChart({ data }) {
 }
 
 export function InvestmentDistributionChart({ data }) {
+  const { t, formatEnumLabel } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const [showTable, setShowTable] = useState(false);
   const chartHeight = Math.max(246, data.length * 48);
   const topAsset = data[0];
   const chartAriaLabel = topAsset
-    ? `Distribution by asset type across ${data.length} types; largest is ${topAsset.assetType} at ${formatCurrency(topAsset.value)}`
-    : 'Distribution by asset type';
+    ? t('Distribution across {count} asset types, largest is {type} at {amount}', { count: data.length, type: t(topAsset.assetType), amount: formatCurrency(topAsset.value) })
+    : t('Distribution by asset type');
 
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -432,26 +419,26 @@ export function InvestmentDistributionChart({ data }) {
 
   return (
     <section
-      aria-label="Distribution by Asset Type"
+      aria-label={t('Distribution by Asset Type')}
       className="flex min-w-0 flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
         <h2 className="text-[15px] font-semibold text-slate-900 dark:text-slate-100">
-          Distribution by asset type
+          {t('Distribution by asset type')}
         </h2>
 
         <div className="flex flex-wrap items-center gap-4">
           <div
             className="flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400"
-            aria-label="Asset category legend"
+            aria-label={t('Asset category legend')}
           >
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-xs bg-equity" aria-hidden="true" />
-              Equity
+              {t('Equity')}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-xs bg-debt" aria-hidden="true" />
-              Debt
+              {t('Debt')}
             </span>
           </div>
 
@@ -462,7 +449,7 @@ export function InvestmentDistributionChart({ data }) {
               aria-pressed={showTable}
               className="min-h-11 text-xs font-medium text-slate-600 hover:text-slate-900 md:min-h-7 dark:text-slate-400 dark:hover:text-slate-100"
             >
-              {showTable ? 'Chart' : 'Table'}
+              {showTable ? t('Chart') : t('Table')}
             </button>
           )}
         </div>
@@ -470,12 +457,12 @@ export function InvestmentDistributionChart({ data }) {
 
       {data.length === 0 ? (
         <div className="flex min-h-48 flex-1 flex-col items-center justify-center gap-2 border-t border-slate-100 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          <p>No investment distribution data available yet.</p>
+          <p>{t('No investment distribution data available yet.')}</p>
           <Link
             to="/investments"
             className="text-xs font-medium text-accent hover:underline"
           >
-            Record a holding
+            {t('Record a holding')}
           </Link>
         </div>
       ) : showTable ? (
@@ -483,17 +470,17 @@ export function InvestmentDistributionChart({ data }) {
           <table className="w-full border-collapse text-left text-xs">
             <thead className="bg-canvas text-slate-500 dark:bg-slate-950 dark:text-slate-400">
               <tr>
-                <th className="px-3 py-2 font-semibold">Asset Type</th>
-                <th className="px-3 py-2 font-semibold">Category</th>
-                <th className="px-3 py-2 text-right font-semibold">Invested</th>
-                <th className="px-3 py-2 text-right font-semibold">Current</th>
+                <th className="px-3 py-2 font-semibold">{t('Asset Type')}</th>
+                <th className="px-3 py-2 font-semibold">{t('Category')}</th>
+                <th className="px-3 py-2 text-right font-semibold">{t('Invested')}</th>
+                <th className="px-3 py-2 text-right font-semibold">{t('Current')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {data.map((item) => (
                 <tr key={item.assetType}>
                   <td className="px-3 py-2.5 font-medium text-slate-900 dark:text-slate-100">
-                    {item.assetType}
+                    {t(item.assetType)}
                   </td>
                   <td className="px-3 py-2.5 text-slate-500 dark:text-slate-400">
                     {formatEnumLabel(item.category)}

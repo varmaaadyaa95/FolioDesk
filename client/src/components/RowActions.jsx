@@ -1,7 +1,9 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useEffect, useId, useRef, useState } from 'react';
 import { Ellipsis } from 'lucide-react';
 
 export default function RowActions({ label, children }) {
+  const { t } = useLanguage();
   const id = useId();
   const trigger = useRef(null);
 
@@ -38,7 +40,7 @@ export default function RowActions({ label, children }) {
         ref={trigger}
         type="button"
         popoverTarget={id}
-        aria-label={`Actions for ${label}`}
+        aria-label={t('Actions for {name}', { name: label })}
         className="inline-grid size-9 place-items-center rounded-lg border border-slate-200 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
       >
         <Ellipsis size={18} aria-hidden="true" />

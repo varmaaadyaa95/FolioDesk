@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 import { toDateInputValue } from '../utils/formatters';
@@ -13,6 +14,7 @@ export default function SipFormModal({
   onSubmit,
   submitting = false,
 }) {
+  const { t } = useLanguage();
   const isEditMode = Boolean(initialSip);
 
   const [form, setForm] = useState({
@@ -117,16 +119,16 @@ export default function SipFormModal({
               id="sip-modal-title"
               className="text-lg font-semibold text-slate-900 dark:text-slate-100"
             >
-              {isEditMode ? 'Edit SIP Plan' : 'Create SIP Plan'}
+              {isEditMode ? t('Edit SIP Plan') : t('Create SIP Plan')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Track systematic investment schedules (tracking &amp; reminders only).
+              {t('Track systematic investment schedules (tracking & reminders only).')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('Close modal')}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -136,7 +138,7 @@ export default function SipFormModal({
         <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5" noValidate>
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
-              {error}
+              {t(error)}
             </div>
           )}
 
@@ -146,7 +148,7 @@ export default function SipFormModal({
                 htmlFor="sip-client"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Client
+                {t('Client')}
               </label>
               {isEditMode ? (
                 <input
@@ -164,7 +166,7 @@ export default function SipFormModal({
                   onChange={handleChange}
                   className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
-                  <option value="">Select client...</option>
+                  <option value="">{t('Select client...')}</option>
                   {clients.map((c) => (
                     <option key={c.id} value={c.id}>
                       {c.name}
@@ -174,7 +176,7 @@ export default function SipFormModal({
               )}
               {fieldErrors.clientId && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.clientId}
+                  {t(fieldErrors.clientId)}
                 </p>
               )}
             </div>
@@ -184,7 +186,7 @@ export default function SipFormModal({
                 htmlFor="sip-investment"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Investment
+                {t('Investment')}
               </label>
               {isEditMode ? (
                 <input
@@ -204,7 +206,7 @@ export default function SipFormModal({
                   className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
                 >
                   <option value="">
-                    {form.clientId ? 'Select investment...' : 'Select client first'}
+                    {form.clientId ? t('Select investment...') : t('Select client first')}
                   </option>
                   {clientInvestments.map((inv) => (
                     <option key={inv.id} value={inv.id}>
@@ -215,7 +217,7 @@ export default function SipFormModal({
               )}
               {fieldErrors.investmentId && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.investmentId}
+                  {t(fieldErrors.investmentId)}
                 </p>
               )}
             </div>
@@ -227,7 +229,7 @@ export default function SipFormModal({
                 htmlFor="sip-amount"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                SIP Amount (₹)
+                {t('SIP Amount (₹)')}
               </label>
               <input
                 id="sip-amount"
@@ -242,7 +244,7 @@ export default function SipFormModal({
               />
               {fieldErrors.installmentAmount && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.installmentAmount}
+                  {t(fieldErrors.installmentAmount)}
                 </p>
               )}
             </div>
@@ -252,7 +254,7 @@ export default function SipFormModal({
                 htmlFor="sip-frequency"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Frequency
+                {t('Frequency')}
               </label>
               <select
                 id="sip-frequency"
@@ -261,13 +263,13 @@ export default function SipFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="MONTHLY">Monthly</option>
-                <option value="WEEKLY">Weekly</option>
-                <option value="QUARTERLY">Quarterly</option>
+                <option value="MONTHLY">{t('Monthly')}</option>
+                <option value="WEEKLY">{t('Weekly')}</option>
+                <option value="QUARTERLY">{t('Quarterly')}</option>
               </select>
               {fieldErrors.frequency && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.frequency}
+                  {t(fieldErrors.frequency)}
                 </p>
               )}
             </div>
@@ -279,7 +281,7 @@ export default function SipFormModal({
                 htmlFor="sip-start"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Start Date
+                {t('Start Date')}
               </label>
               <input
                 id="sip-start"
@@ -291,7 +293,7 @@ export default function SipFormModal({
               />
               {fieldErrors.startDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.startDate}
+                  {t(fieldErrors.startDate)}
                 </p>
               )}
             </div>
@@ -301,7 +303,7 @@ export default function SipFormModal({
                 htmlFor="sip-end"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                End Date <span className="text-xs font-normal text-slate-400">(Optional)</span>
+                {t('End Date')} <span className="text-xs font-normal text-slate-400">{t('(Optional)')}</span>
               </label>
               <input
                 id="sip-end"
@@ -314,7 +316,7 @@ export default function SipFormModal({
               />
               {fieldErrors.endDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.endDate}
+                  {t(fieldErrors.endDate)}
                 </p>
               )}
             </div>
@@ -324,7 +326,7 @@ export default function SipFormModal({
                 htmlFor="sip-status"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Status
+                {t('Status')}
               </label>
               <select
                 id="sip-status"
@@ -333,13 +335,13 @@ export default function SipFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="ACTIVE">Active</option>
-                <option value="PAUSED">Paused</option>
-                <option value="COMPLETED">Completed</option>
+                <option value="ACTIVE">{t('Active')}</option>
+                <option value="PAUSED">{t('Paused')}</option>
+                <option value="COMPLETED">{t('Completed')}</option>
               </select>
               {fieldErrors.status && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.status}
+                  {t(fieldErrors.status)}
                 </p>
               )}
             </div>
@@ -352,14 +354,14 @@ export default function SipFormModal({
               disabled={submitting}
               className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              Cancel
+              {t('Cancel')}
             </button>
             <button
               type="submit"
               disabled={submitting}
               className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? 'Saving...' : isEditMode ? 'Save Changes' : 'Create SIP Plan'}
+              {submitting ? t('Saving...') : isEditMode ? t('Save Changes') : t('Create SIP Plan')}
             </button>
           </div>
         </form>

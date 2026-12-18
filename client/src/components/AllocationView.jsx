@@ -1,7 +1,7 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { Link } from 'react-router-dom';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { usePreferences } from '../context/usePreferences';
-import { formatEnumLabel, pluralize } from '../utils/formatters';
 
 const CATEGORY_COLORS = {
   EQUITY: 'var(--equity)',
@@ -9,22 +9,24 @@ const CATEGORY_COLORS = {
 };
 
 function DonutTooltip({ active, payload, formatCurrency }) {
+  const { t } = useLanguage();
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
-      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{item.label}</p>
+      <p className="text-xs font-semibold text-slate-900 dark:text-slate-100">{t(item.label)}</p>
       <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
         {formatCurrency(item.value)}
       </p>
       <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-        {item.percentage.toFixed(2)}% of portfolio
+        {item.percentage.toFixed(2)}{t('% of portfolio')}
       </p>
     </div>
   );
 }
 
 export default function AllocationView({ data, showClientColumn = true }) {
+  const { t, pluralize, formatEnumLabel } = useLanguage();
   const { formatCurrency } = usePreferences();
   if (!data) return null;
 
@@ -50,9 +52,9 @@ export default function AllocationView({ data, showClientColumn = true }) {
           role="alert"
           className="rounded-xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200"
         >
-          <p className="font-semibold">Asset valuation incomplete due to missing prices</p>
+          <p className="font-semibold">{t('Asset valuation incomplete due to missing prices')}</p>
           <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">
-            Latest asset prices are missing for:{' '}
+            {t('Latest asset prices are missing for:')}{' '}
             {missingPriceHoldings.map((h) => h.investmentName).join(', ')}.
           </p>
         </div>
@@ -63,19 +65,19 @@ export default function AllocationView({ data, showClientColumn = true }) {
         <div className="metric-grid grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800">
           <div className="p-5 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Total Portfolio Value
+              {t('Total Portfolio Value')}
             </p>
             <p className="mt-1.5 text-2xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
               {valuationComplete ? formatCurrency(totalPortfolioValue) : '—'}
             </p>
             <p className="mt-1 text-xs tabular-nums text-slate-500 dark:text-slate-400">
-              {pluralize(holdings.length, 'holding')} evaluated
+              {pluralize(holdings.length, 'holding')} {t('evaluated')}
             </p>
           </div>
 
           <div className="p-5 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-              <span>Total Equity</span>
+              <span>{t('Total Equity')}</span>
               <span className="font-semibold tabular-nums text-accent">
                 {valuationComplete ? `${equityPercentage.toFixed(2)}%` : '—'}
               </span>
@@ -87,7 +89,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
 
           <div className="p-5 sm:border-r sm:border-slate-200 dark:sm:border-slate-800">
             <div className="flex items-center justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
-              <span>Total Debt</span>
+              <span>{t('Total Debt')}</span>
               <span className="font-semibold tabular-nums text-slate-600 dark:text-slate-400">
                 {valuationComplete ? `${debtPercentage.toFixed(2)}%` : '—'}
               </span>
@@ -99,7 +101,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
 
           <div className="p-5">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Equity / Debt Split
+              {t('Equity / Debt Split')}
             </p>
             <p className="mt-1.5 text-xl font-bold tabular-nums text-slate-900 dark:text-slate-100">
               {valuationComplete
@@ -130,14 +132,14 @@ export default function AllocationView({ data, showClientColumn = true }) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-            Equity vs Debt Allocation
+            {t('Equity vs Debt Allocation')}
           </h2>
 
           {!hasNonZeroPortfolio ? (
             <div className="flex h-52 items-center justify-center text-sm text-slate-500 dark:text-slate-400">
               {valuationComplete
-                ? `Portfolio value is ${formatCurrency(0)}. Add investments and transactions to view allocation.`
-                : 'Chart unavailable while asset prices are missing.'}
+                ? t('Portfolio value is {amount}. Add investments and transactions to view allocation.', { amount: formatCurrency(0) })
+                : t('Chart unavailable while asset prices are missing.')}
             </div>
           ) : (
             <div className="flex flex-col items-center gap-6 sm:flex-row">
@@ -183,10 +185,10 @@ export default function AllocationView({ data, showClientColumn = true }) {
                       />
                       <div>
                         <p className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                          {item.label}
+                          {t(item.label)}
                         </p>
                         <p className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                          {item.percentage.toFixed(2)}% allocation
+                          {item.percentage.toFixed(2)}{t('% allocation')}
                         </p>
                       </div>
                     </div>
@@ -202,12 +204,12 @@ export default function AllocationView({ data, showClientColumn = true }) {
 
         <section className="rounded-xl border border-slate-200 bg-white p-6 lg:col-span-6 dark:border-slate-800 dark:bg-slate-900">
           <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-            Allocation by Investment Type
+            {t('Allocation by Investment Type')}
           </h2>
 
           {!valuationComplete || byAssetType.length === 0 ? (
             <div className="flex h-52 items-center justify-center text-sm text-slate-500 dark:text-slate-400">
-              No asset type breakdown available.
+              {t('No asset type breakdown available.')}
             </div>
           ) : (
             <div className="space-y-4">
@@ -222,7 +224,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                         }`}
                       />
                       <span className="font-medium text-slate-900 dark:text-slate-100">
-                        {item.assetType}
+                        {t(item.assetType)}
                       </span>
                       <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
                         ({item.holdingCount})
@@ -256,28 +258,28 @@ export default function AllocationView({ data, showClientColumn = true }) {
       <section className="rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="border-b border-slate-200 px-6 py-4 dark:border-slate-800">
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            Individual Holding Contributions
+            {t('Individual Holding Contributions')}
           </h2>
         </div>
 
         {!valuationComplete || holdings.length === 0 ? (
           <div className="px-6 py-10 text-center text-sm text-slate-500 dark:text-slate-400">
             {valuationComplete
-              ? 'No holdings found for this selection.'
-              : 'Asset contribution table unavailable while prices are missing.'}
+              ? t('No holdings found for this selection.')
+              : t('Asset contribution table unavailable while prices are missing.')}
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-canvas text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
-                  <th className="px-6 py-3">Investment</th>
-                  {showClientColumn && <th className="px-4 py-3">Client</th>}
-                  <th className="px-4 py-3">Category</th>
-                  <th className="px-4 py-3 text-right">Units</th>
-                  <th className="px-4 py-3 text-right">Latest Price</th>
-                  <th className="px-4 py-3 text-right">Current Value</th>
-                  <th className="px-6 py-3 text-right">Allocation %</th>
+                  <th className="px-6 py-3">{t('Investment')}</th>
+                  {showClientColumn && <th className="px-4 py-3">{t('Client')}</th>}
+                  <th className="px-4 py-3">{t('Category')}</th>
+                  <th className="px-4 py-3 text-right">{t('Units')}</th>
+                  <th className="px-4 py-3 text-right">{t('Latest Price')}</th>
+                  <th className="px-4 py-3 text-right">{t('Current Value')}</th>
+                  <th className="px-6 py-3 text-right">{t('Allocation %')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -294,7 +296,7 @@ export default function AllocationView({ data, showClientColumn = true }) {
                         {holding.investmentName}
                       </Link>
                       <p className="text-xs text-slate-500 dark:text-slate-400">
-                        {holding.assetType}
+                        {t(holding.assetType)}
                       </p>
                     </td>
                     {showClientColumn && (

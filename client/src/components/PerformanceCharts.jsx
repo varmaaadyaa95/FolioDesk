@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { wrapChartLabel } from '../utils/wrapChartLabel';
 import {
   Area,
@@ -14,7 +15,6 @@ import {
   YAxis,
 } from 'recharts';
 import { usePreferences } from '../context/usePreferences';
-import { formatDate } from '../utils/formatters';
 
 function formatShortFundAlias(name = '') {
   return String(name)
@@ -51,6 +51,7 @@ function WrappedXAxisTick({ x, y, payload, fill = 'var(--debt)' }) {
 }
 
 function SnapshotTooltip({ active, payload, label, formatCurrency }) {
+  const { t, formatDate, pluralize } = useLanguage();
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   return (
@@ -62,14 +63,14 @@ function SnapshotTooltip({ active, payload, label, formatCurrency }) {
         {formatCurrency(item.portfolioValue)}
       </p>
       <p className="text-[11px] tabular-nums text-accent">
-        Actual snapshot ({item.snapshotClientsCount}{' '}
-        {item.snapshotClientsCount === 1 ? 'client' : 'clients'})
+        {t('Actual snapshot ({clients})', { clients: pluralize(item.snapshotClientsCount, 'client') })}
       </p>
     </div>
   );
 }
 
 function ContributionsTooltip({ active, payload, label, formatCurrency }) {
+  const { t, formatDate } = useLanguage();
   if (!active || !payload?.length) return null;
   const item = payload[0].payload;
   return (
@@ -78,16 +79,16 @@ function ContributionsTooltip({ active, payload, label, formatCurrency }) {
         {formatDate(label)}
       </p>
       <p className="mt-0.5 text-sm font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-        Cumulative Net: {formatCurrency(item.cumulativeNetInvested)}
+        {t('Cumulative Net:')} {formatCurrency(item.cumulativeNetInvested)}
       </p>
       {item.contributions > 0 && (
         <p className="text-xs tabular-nums text-emerald-700 dark:text-emerald-400">
-          + Inflow: {formatCurrency(item.contributions)}
+          {t('+ Inflow:')} {formatCurrency(item.contributions)}
         </p>
       )}
       {item.redemptions > 0 && (
         <p className="text-xs tabular-nums text-red-700 dark:text-rose-400">
-          - Redemption: {formatCurrency(item.redemptions)}
+          {t('- Redemption:')} {formatCurrency(item.redemptions)}
         </p>
       )}
     </div>
@@ -95,6 +96,7 @@ function ContributionsTooltip({ active, payload, label, formatCurrency }) {
 }
 
 function CurrencyComparisonTooltip({ active, payload, label, formatCurrency }) {
+  const { t } = useLanguage();
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg border border-slate-200 bg-white px-3 py-2 shadow-sm dark:border-slate-700 dark:bg-slate-900">
@@ -106,7 +108,7 @@ function CurrencyComparisonTooltip({ active, payload, label, formatCurrency }) {
             <span className="font-semibold text-slate-900 dark:text-slate-100">
               {entry.value !== null && entry.value !== undefined
                 ? formatCurrency(entry.value)
-                : 'N/A'}
+                : t('N/A')}
             </span>
           </p>
         ))}
@@ -116,6 +118,7 @@ function CurrencyComparisonTooltip({ active, payload, label, formatCurrency }) {
 }
 
 export function PortfolioValueHistoryChart({ data }) {
+  const { t, formatDate } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -125,12 +128,12 @@ export function PortfolioValueHistoryChart({ data }) {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-        Portfolio Value Over Time
+        {t('Portfolio Value Over Time')}
       </h2>
 
       {data.length === 0 ? (
         <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-slate-500 dark:text-slate-400">
-          No historical portfolio snapshots recorded in this timeframe.
+          {t('No historical portfolio snapshots recorded in this timeframe.')}
         </div>
       ) : (
         <div className="h-64 w-full">
@@ -155,7 +158,7 @@ export function PortfolioValueHistoryChart({ data }) {
               <Line
                 type="monotone"
                 dataKey="portfolioValue"
-                name="Portfolio Value"
+                name={t('Portfolio Value')}
                 stroke="var(--equity)"
                 strokeWidth={2.25}
                 dot={{ r: 3.5, fill: 'var(--equity)', strokeWidth: 2, stroke: dotStroke }}
@@ -170,6 +173,7 @@ export function PortfolioValueHistoryChart({ data }) {
 }
 
 export function ContributionsOverTimeChart({ data }) {
+  const { t, formatDate } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -179,12 +183,12 @@ export function ContributionsOverTimeChart({ data }) {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-        Investment Contributions Over Time
+        {t('Investment Contributions Over Time')}
       </h2>
 
       {data.length === 0 ? (
         <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-slate-500 dark:text-slate-400">
-          No investment transactions recorded in this timeframe.
+          {t('No investment transactions recorded in this timeframe.')}
         </div>
       ) : (
         <div className="h-64 w-full">
@@ -209,7 +213,7 @@ export function ContributionsOverTimeChart({ data }) {
               <Area
                 type="monotone"
                 dataKey="cumulativeNetInvested"
-                name="Cumulative Net Invested"
+                name={t('Cumulative Net Invested')}
                 stroke="var(--equity)"
                 fill={areaFill}
                 strokeWidth={2}
@@ -223,6 +227,7 @@ export function ContributionsOverTimeChart({ data }) {
 }
 
 export function MonthlyInvestmentHistoryChart({ data }) {
+  const { t, formatMonth } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -231,12 +236,12 @@ export function MonthlyInvestmentHistoryChart({ data }) {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-        Monthly Investment History
+        {t('Monthly Investment History')}
       </h2>
 
       {data.length === 0 ? (
         <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-slate-500 dark:text-slate-400">
-          No monthly transaction activity in this timeframe.
+          {t('No monthly transaction activity in this timeframe.')}
         </div>
       ) : (
         <div className="h-64 w-full">
@@ -244,7 +249,7 @@ export function MonthlyInvestmentHistoryChart({ data }) {
             <BarChart data={data} margin={{ top: 8, right: 16, left: 4, bottom: 4 }}>
               <CartesianGrid stroke={gridStroke} vertical={false} />
               <XAxis
-                dataKey="label"
+                dataKey={formatMonth}
                 tick={{ fontSize: 12, fill: tickFill, style: { fontVariantNumeric: 'tabular-nums' } }}
                 axisLine={{ stroke: axisStroke }}
                 tickLine={false}
@@ -258,9 +263,9 @@ export function MonthlyInvestmentHistoryChart({ data }) {
               />
               <Tooltip content={<CurrencyComparisonTooltip formatCurrency={formatCurrency} />} />
               <Legend wrapperStyle={{ fontSize: '12px', color: tickFill }} />
-              <Bar dataKey="purchases" name="Purchases" fill="var(--debt)" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="sips" name="SIPs" fill="var(--equity)" radius={[3, 3, 0, 0]} />
-              <Bar dataKey="redemptions" name="Redemptions" fill="#a63860" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="purchases" name={t('Purchases')} fill="var(--debt)" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="sips" name={t('SIPs')} fill="var(--equity)" radius={[3, 3, 0, 0]} />
+              <Bar dataKey="redemptions" name={t('Redemptions')} fill="#a63860" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -270,6 +275,7 @@ export function MonthlyInvestmentHistoryChart({ data }) {
 }
 
 export function ValueVsInvestedChart({ data }) {
+  const { t } = useLanguage();
   const { formatCurrency, formatCompactCurrency } = usePreferences();
   const gridStroke = 'var(--grid)';
   const axisStroke = 'var(--grid)';
@@ -278,15 +284,15 @@ export function ValueVsInvestedChart({ data }) {
   return (
     <section className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
       <h2 className="mb-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-        Current Value vs Net Invested Amount
+        {t('Current Value vs Net Invested Amount')}
       </h2>
 
       {data.length === 0 ? (
         <div className="flex h-64 items-center justify-center px-4 text-center text-sm text-slate-500 dark:text-slate-400">
-          No active holdings to compare.
+          {t('No active holdings to compare.')}
         </div>
       ) : (
-        <div className="h-72 w-full overflow-x-auto" role="region" aria-label="Holding comparison" tabIndex={0}>
+        <div className="h-72 w-full overflow-x-auto" role="region" aria-label={t('Holding comparison')} tabIndex={0}>
           <ResponsiveContainer width="100%" minWidth={data.length * 86 + 88} height="100%">
             <BarChart data={data} margin={{ top: 8, right: 16, left: 4, bottom: 12 }}>
               <CartesianGrid stroke={gridStroke} vertical={false} />
@@ -309,13 +315,13 @@ export function ValueVsInvestedChart({ data }) {
               <Legend wrapperStyle={{ fontSize: '12px', color: tickFill }} />
               <Bar
                 dataKey="netInvestedAmount"
-                name="Net Invested"
+                name={t('Net Invested')}
                 fill="var(--comparison)"
                 radius={[3, 3, 0, 0]}
               />
               <Bar
                 dataKey="currentValue"
-                name="Current Value"
+                name={t('Current Value')}
                 fill="var(--equity)"
                 radius={[3, 3, 0, 0]}
               />

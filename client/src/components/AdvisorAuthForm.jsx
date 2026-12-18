@@ -1,3 +1,5 @@
+import DisplayControls from './DisplayControls';
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
@@ -5,6 +7,7 @@ import BrandLogo from './BrandLogo';
 import './AdvisorAuthForm.css';
 
 function Field({ label, name, error, hint, type, ...inputProps }) {
+  const { t } = useLanguage();
   const [visible, setVisible] = useState(false);
   const isPassword = type === 'password';
   return (
@@ -23,7 +26,7 @@ function Field({ label, name, error, hint, type, ...inputProps }) {
         {isPassword && (
           <button
             type="button"
-            aria-label={visible ? 'Hide password' : 'Show password'}
+            aria-label={visible ? t('Hide password') : t('Show password')}
             aria-controls={name}
             onClick={() => setVisible((prev) => !prev)}
           >
@@ -33,7 +36,7 @@ function Field({ label, name, error, hint, type, ...inputProps }) {
       </div>
       {error || hint ? (
         <p id={`${name}-message`} className="auth-message" role={error ? 'alert' : undefined}>
-          {error || hint}
+          {t(error || hint)}
         </p>
       ) : null}
     </div>
@@ -43,20 +46,26 @@ function Field({ label, name, error, hint, type, ...inputProps }) {
 export default function AdvisorAuthForm({
   registering = false, form, onChange, onSubmit, error, fieldErrors, submitting,
 }) {
-  const action = registering ? 'Create account' : 'Sign in';
-  const pending = registering ? 'Creating account…' : 'Signing in…';
+  const { t } = useLanguage();
+  const title = registering ? t('Create advisor account') : t('Advisor sign in');
+  usePageTitle(title);
+  const action = registering ? t('Create account') : t('Sign in');
+  const pending = registering ? t('Creating account…') : t('Signing in…');
 
   return (
     <main className="advisor-auth">
       <div className="auth-content">
-        <BrandLogo showSubtitle={false} width={144} />
-        <h1>{registering ? 'Create advisor account' : 'Advisor sign in'}</h1>
-        {error && <p role="alert" className="mb-5 text-sm">{error}</p>}
+        <div className="flex items-center justify-between gap-3">
+          <BrandLogo showSubtitle={false} width={144} />
+          <DisplayControls />
+        </div>
+        <h1>{title}</h1>
+        {error && <p role="alert" className="mb-5 text-sm">{t(error)}</p>}
         <form onSubmit={onSubmit} noValidate>
           {registering && (
             <Field
               name="name"
-              label="Full name"
+              label={t('Full name')}
               type="text"
               autoComplete="name"
               placeholder="Ananya Sharma"
@@ -67,7 +76,7 @@ export default function AdvisorAuthForm({
           )}
           <Field
             name="email"
-            label="Work email"
+            label={t('Work email')}
             type="email"
             autoComplete="username"
             placeholder="advisor@firm.com"
@@ -77,22 +86,22 @@ export default function AdvisorAuthForm({
           />
           <Field
             name="password"
-            label="Password"
+            label={t('Password')}
             type="password"
             autoComplete={registering ? 'new-password' : 'current-password'}
             value={form.password}
             onChange={onChange}
             error={fieldErrors.password}
-            hint={registering ? 'Use at least 8 characters, including a letter and a number.' : undefined}
+            hint={registering ? t('Use at least 8 characters, including a letter and a number.') : undefined}
           />
           <button type="submit" disabled={submitting}>
             {submitting ? pending : action}
           </button>
         </form>
         <p className="auth-switch">
-          {registering ? 'Already registered? ' : 'New advisor? '}
+          {registering ? t('Already registered?') + ' ' : t('New advisor?') + ' '}
           <Link to={registering ? '/login' : '/register'}>
-            {registering ? 'Sign in' : 'Create an account'}
+            {registering ? t('Sign in') : t('Create an account')}
           </Link>
         </p>
       </div>

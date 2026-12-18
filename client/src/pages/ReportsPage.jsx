@@ -1,3 +1,4 @@
+import { useLanguage, usePageTitle } from '../i18n/useLanguage';
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Download } from 'lucide-react';
@@ -9,7 +10,6 @@ import {
   downloadClientPdfReport,
   fetchClientPerformancePreview,
 } from '../services/reportService';
-import { formatDate } from '../utils/formatters';
 
 const PERIOD_OPTIONS = [
   { value: 'ALL', label: 'All Time' },
@@ -23,6 +23,7 @@ const PERIOD_OPTIONS = [
 const TODAY_DATE = new Date().toISOString().slice(0, 10);
 
 export default function ReportsPage() {
+  const { t, formatDate } = useLanguage();
   const { formatCurrency } = usePreferences();
   const [searchParams] = useSearchParams();
   const initialClientId = searchParams.get('clientId') || '';
@@ -38,15 +39,9 @@ export default function ReportsPage() {
   const [loadingPreview, setLoadingPreview] = useState(false);
   const [downloading, setDownloading] = useState(false);
   const [error, setError] = useState('');
-  const [downloadSuccess, setDownloadSuccess] = useState('');
+  const [downloadedFile, setDownloadedFile] = useState('');
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = 'Reports — Lotbind';
-    return () => {
-      document.title = previousTitle;
-    };
-  }, []);
+  usePageTitle(t('Reports'));
 
   useEffect(() => {
     let active = true;
@@ -105,7 +100,7 @@ export default function ReportsPage() {
 
   async function handleGenerateAndDownload(event) {
     event.preventDefault();
-    setDownloadSuccess('');
+    setDownloadedFile('');
     setError('');
 
     if (!selectedClientId) {
@@ -141,7 +136,7 @@ export default function ReportsPage() {
       anchor.remove();
       URL.revokeObjectURL(blobUrl);
 
-      setDownloadSuccess(`Downloaded ${filename}`);
+      setDownloadedFile(filename);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -153,14 +148,14 @@ export default function ReportsPage() {
     <AppLayout>
       <div className="space-y-6">
         <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
-          Client portfolio reports
+          {t('Client portfolio reports')}
         </h1>
 
         {/* Report Generator Controls */}
         <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="mb-5 border-b border-slate-200 pb-4 dark:border-slate-800">
             <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-              Configure PDF Report
+              {t('Configure PDF Report')}
             </h2>
           </div>
 
@@ -169,13 +164,13 @@ export default function ReportsPage() {
               role="alert"
               className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200"
             >
-              {error}
+              {t(error)}
             </div>
           )}
 
-          {downloadSuccess && (
+          {downloadedFile && (
             <div className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300">
-              {downloadSuccess}
+              {t('Downloaded {filename}', { filename: downloadedFile })}
             </div>
           )}
 
@@ -186,7 +181,7 @@ export default function ReportsPage() {
                   htmlFor="report-client"
                   className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
-                  Client
+                  {t('Client')}
                 </label>
                 <select
                   id="report-client"
@@ -195,13 +190,13 @@ export default function ReportsPage() {
                     const nextId = e.target.value;
                     setSelectedClientId(nextId);
                     setLoadingPreview(Boolean(nextId));
-                    setDownloadSuccess('');
+                    setDownloadedFile('');
                   }}
                   disabled={loadingClients}
                   className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   <option value="">
-                    {loadingClients ? 'Loading clients...' : 'Select a client...'}
+                    {loadingClients ? t('Loading clients...') : t('Select a client...')}
                   </option>
                   {clients.map((client) => (
                     <option key={client.id} value={client.id}>
@@ -216,20 +211,20 @@ export default function ReportsPage() {
                   htmlFor="report-period"
                   className="block text-sm font-medium text-slate-700 dark:text-slate-300"
                 >
-                  Reporting Period
+                  {t('Reporting Period')}
                 </label>
                 <select
                   id="report-period"
                   value={range}
                   onChange={(e) => {
                     setRange(e.target.value);
-                    setDownloadSuccess('');
+                    setDownloadedFile('');
                   }}
                   className="mt-1.5 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm text-slate-900 outline-none focus:border-accent dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 >
                   {PERIOD_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                      {t(opt.label)}
                     </option>
                   ))}
                 </select>
@@ -243,7 +238,7 @@ export default function ReportsPage() {
                     htmlFor="report-start"
                     className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    Period Start Date
+                    {t('Period Start Date')}
                   </label>
                   <input
                     id="report-start"
@@ -259,7 +254,7 @@ export default function ReportsPage() {
                     htmlFor="report-end"
                     className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                   >
-                    Period End Date
+                    {t('Period End Date')}
                   </label>
                   <input
                     id="report-end"
@@ -275,8 +270,7 @@ export default function ReportsPage() {
 
             <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                Includes valuation summary, XIRR/CAGR, Equity vs Debt split, holdings, transactions,
-                and disclosures.
+                {t('Includes valuation summary, XIRR/CAGR, Equity vs Debt split, holdings, transactions, and disclosures.')}
               </p>
 
               <button
@@ -285,7 +279,7 @@ export default function ReportsPage() {
                 className="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
-                {downloading ? 'Generating PDF...' : 'Generate & Download PDF'}
+                {downloading ? t('Generating PDF...') : t('Generate & Download PDF')}
               </button>
             </div>
           </form>
@@ -293,29 +287,29 @@ export default function ReportsPage() {
 
         {/* Live Report Preview */}
         {loadingPreview ? (
-          <LoadingState message="Loading client report preview..." />
+          <LoadingState message={t('Loading client report preview...')} />
         ) : (
           displayedPreview && (
             <section className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
               <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-200 pb-4 dark:border-slate-800">
                 <div>
                   <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                    Statement Preview: {displayedPreview.client.name}
+                    {t('Statement Preview:')} {displayedPreview.client.name}
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                     {displayedPreview.client.email}
                   </p>
                 </div>
                 <span className="text-xs tabular-nums text-slate-500 dark:text-slate-400">
-                  Valuation Date: {formatDate(displayedPreview.valuationDate)}
+                  {t('Valuation Date:')} {formatDate(displayedPreview.valuationDate)}
                 </span>
               </div>
 
               {!displayedPreview.valuationComplete && (
                 <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-200">
-                  Missing latest price data for:{' '}
-                  {displayedPreview.missingPriceHoldings.map((m) => m.investmentName).join(', ')}. The PDF
-                  will explicitly note this data limitation.
+                  {t('Missing latest price data for:')}{' '}
+                  {displayedPreview.missingPriceHoldings.map((m) => m.investmentName).join(', ')}.{' '}
+                  {t('The PDF will explicitly note this data limitation.')}
                 </div>
               )}
 
@@ -326,17 +320,17 @@ export default function ReportsPage() {
                 }`}
               >
                 <div className="p-4 sm:border-b sm:border-r sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Net Invested</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Net Invested')}</p>
                   <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {formatCurrency(displayedPreview.netInvestedAmount)}
                   </p>
                 </div>
                 <div className="p-4 sm:border-b sm:border-slate-200 xl:border-b-0 dark:sm:border-slate-800">
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Current Value</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Current Value')}</p>
                   <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
                     {displayedPreview.currentPortfolioValue !== null
                       ? formatCurrency(displayedPreview.currentPortfolioValue)
-                      : 'Unavailable'}
+                      : t('Unavailable')}
                   </p>
                 </div>
                 <div
@@ -344,7 +338,7 @@ export default function ReportsPage() {
                     showCagr ? 'sm:border-b xl:border-b-0' : ''
                   }`}
                 >
-                  <p className="text-xs text-slate-500 dark:text-slate-400">Absolute Return</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">{t('Absolute Return')}</p>
                   <p className={`mt-1 text-base font-bold tabular-nums ${
                     !displayedPreview.absoluteReturn.calculable || displayedPreview.absoluteReturn.percentage === 0
                       ? 'text-slate-900 dark:text-slate-100'
@@ -354,7 +348,7 @@ export default function ReportsPage() {
                   }`}>
                     {displayedPreview.absoluteReturn.calculable
                       ? `${displayedPreview.absoluteReturn.percentage.toFixed(2)}%`
-                      : 'N/A'}
+                      : t('N/A')}
                   </p>
                 </div>
                 <div
@@ -366,7 +360,7 @@ export default function ReportsPage() {
                 >
                   <p className="text-xs text-slate-500 dark:text-slate-400">XIRR</p>
                   <p className="mt-1 text-base font-bold tabular-nums text-slate-900 dark:text-slate-100">
-                    {displayedPreview.xirr.calculable ? `${displayedPreview.xirr.percentage.toFixed(2)}%` : 'N/A'}
+                    {displayedPreview.xirr.calculable ? `${displayedPreview.xirr.percentage.toFixed(2)}%` : t('N/A')}
                   </p>
                 </div>
                 {showCagr && (
@@ -382,13 +376,13 @@ export default function ReportsPage() {
               <div className="mt-5 grid grid-cols-1 gap-6 border-t border-slate-200 pt-5 sm:grid-cols-2 dark:border-slate-800">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
-                    Equity vs Debt Split
+                    {t('Equity vs Debt Split')}
                   </p>
                   {displayedPreview.allocation.valuationComplete ? (
                     <div className="mt-2.5 space-y-2 text-sm">
                       {displayedPreview.allocation.byCategory.map((c) => (
                         <div key={c.category} className="flex justify-between">
-                          <span className="text-slate-600 dark:text-slate-400">{c.label}</span>
+                          <span className="text-slate-600 dark:text-slate-400">{t(c.label)}</span>
                           <span className="font-semibold tabular-nums text-slate-900 dark:text-slate-100">
                             {formatCurrency(c.value)} ({c.percentage.toFixed(2)}%)
                           </span>
@@ -397,18 +391,18 @@ export default function ReportsPage() {
                     </div>
                   ) : (
                     <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                      Unavailable (missing price data)
+                      {t('Unavailable (missing price data)')}
                     </p>
                   )}
                 </div>
 
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-slate-500 dark:text-slate-400">
-                    Holdings Included ({displayedPreview.holdings.length})
+                    {t('Holdings Included (')}{displayedPreview.holdings.length})
                   </p>
                   <ul className="mt-2.5 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                     {displayedPreview.holdings.length === 0 ? (
-                      <li>No investments recorded yet.</li>
+                      <li>{t('No investments recorded yet.')}</li>
                     ) : (
                       displayedPreview.holdings.map((h) => (
                         <li key={h.id} className="flex justify-between gap-2">
@@ -416,7 +410,7 @@ export default function ReportsPage() {
                             {h.investmentName}
                           </span>
                           <span className="shrink-0 font-semibold tabular-nums text-slate-900 dark:text-slate-100">
-                            {h.currentValue !== null ? formatCurrency(h.currentValue) : 'N/A'}
+                            {h.currentValue !== null ? formatCurrency(h.currentValue) : t('N/A')}
                           </span>
                         </li>
                       ))

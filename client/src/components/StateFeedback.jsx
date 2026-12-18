@@ -1,4 +1,6 @@
+import { useLanguage } from '../i18n/useLanguage';
 export function LoadingState({ message = 'Loading...' }) {
+  const { t } = useLanguage();
   return (
     <div
       role="status"
@@ -9,7 +11,7 @@ export function LoadingState({ message = 'Loading...' }) {
         aria-hidden="true"
         className="mr-3 h-4 w-4 animate-spin rounded-full border-2 border-slate-200 border-t-accent dark:border-slate-700"
       />
-      {message}
+      {t(message)}
     </div>
   );
 }
@@ -20,14 +22,15 @@ export function ErrorState({
   onRetry,
   retryLabel = 'Try again',
 }) {
+  const { t } = useLanguage();
   return (
     <div
       role="alert"
       className="flex flex-col gap-3 rounded-xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-900 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200"
     >
       <div>
-        <p className="font-semibold text-rose-800 dark:text-rose-300">{title}</p>
-        {message && <p className="mt-0.5 text-rose-700 dark:text-rose-300/90">{message}</p>}
+        <p className="font-semibold text-rose-800 dark:text-rose-300">{t(title)}</p>
+        {message && <p className="mt-0.5 text-rose-700 dark:text-rose-300/90">{t(message)}</p>}
       </div>
       {onRetry && (
         <button
@@ -35,7 +38,7 @@ export function ErrorState({
           onClick={onRetry}
           className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-lg border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-rose-800 transition hover:bg-rose-100 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-300 dark:hover:bg-rose-950"
         >
-          {retryLabel}
+          {t(retryLabel)}
         </button>
       )}
     </div>
@@ -43,11 +46,12 @@ export function ErrorState({
 }
 
 export function DashboardSkeleton() {
+  const { t } = useLanguage();
   return (
     <div
       role="status"
       aria-busy="true"
-      aria-label="Loading dashboard overview"
+      aria-label={t('Loading dashboard overview')}
       className="space-y-6"
     >
       <div className="grid grid-cols-1 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white sm:grid-cols-2 sm:divide-y-0 xl:grid-cols-4 xl:divide-x dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">

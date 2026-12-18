@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { usePreferences } from '../context/usePreferences';
@@ -23,6 +24,7 @@ export default function InvestmentFormModal({
   onSubmit,
   submitting = false,
 }) {
+  const { t } = useLanguage();
   const { formatCurrency } = usePreferences();
   const isEditMode = Boolean(initialInvestment);
 
@@ -136,18 +138,18 @@ export default function InvestmentFormModal({
               id="investment-modal-title"
               className="text-lg font-semibold text-slate-900 dark:text-slate-100"
             >
-              {isEditMode ? 'Edit Investment Information' : 'Add Investment'}
+              {isEditMode ? t('Edit Investment Information') : t('Add Investment')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {isEditMode
-                ? 'Update holding metadata without altering historical transactions.'
-                : 'Create a new Equity or Debt investment holding for a client.'}
+                ? t('Update holding metadata without altering historical transactions.')
+                : t('Create a new Equity or Debt investment holding for a client.')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('Close modal')}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -157,7 +159,7 @@ export default function InvestmentFormModal({
         <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5" noValidate>
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
-              {error}
+              {t(error)}
             </div>
           )}
 
@@ -166,7 +168,7 @@ export default function InvestmentFormModal({
               htmlFor="inv-client"
               className="block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
-              Client
+              {t('Client')}
             </label>
             {isEditMode ? (
               <input
@@ -184,7 +186,7 @@ export default function InvestmentFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="">Select a client...</option>
+                <option value="">{t('Select a client...')}</option>
                 {clients.map((client) => (
                   <option key={client.id} value={client.id}>
                     {client.name} ({client.email})
@@ -194,7 +196,7 @@ export default function InvestmentFormModal({
             )}
             {fieldErrors.clientId && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                {fieldErrors.clientId}
+                {t(fieldErrors.clientId)}
               </p>
             )}
           </div>
@@ -204,7 +206,7 @@ export default function InvestmentFormModal({
               htmlFor="inv-name"
               className="block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
-              Investment Name
+              {t('Investment Name')}
             </label>
             <input
               id="inv-name"
@@ -212,12 +214,12 @@ export default function InvestmentFormModal({
               type="text"
               value={form.investmentName}
               onChange={handleChange}
-              placeholder="e.g. Axis Bluechip Fund - Direct Growth"
+              placeholder={t('e.g. Axis Bluechip Fund - Direct Growth')}
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.investmentName && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                {fieldErrors.investmentName}
+                {t(fieldErrors.investmentName)}
               </p>
             )}
           </div>
@@ -228,7 +230,7 @@ export default function InvestmentFormModal({
                 htmlFor="inv-category"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Asset Category
+                {t('Asset Category')}
               </label>
               <select
                 id="inv-category"
@@ -237,12 +239,12 @@ export default function InvestmentFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="EQUITY">Equity</option>
-                <option value="DEBT">Debt</option>
+                <option value="EQUITY">{t('Equity')}</option>
+                <option value="DEBT">{t('Debt')}</option>
               </select>
               {fieldErrors.category && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.category}
+                  {t(fieldErrors.category)}
                 </p>
               )}
             </div>
@@ -252,7 +254,7 @@ export default function InvestmentFormModal({
                 htmlFor="inv-type"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Investment Type
+                {t('Investment Type')}
               </label>
               <input
                 id="inv-type"
@@ -261,7 +263,7 @@ export default function InvestmentFormModal({
                 list="asset-type-suggestions"
                 value={form.assetType}
                 onChange={handleChange}
-                placeholder="e.g. Large Cap Mutual Fund"
+                placeholder={t('e.g. Large Cap Mutual Fund')}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               />
               <datalist id="asset-type-suggestions">
@@ -271,7 +273,7 @@ export default function InvestmentFormModal({
               </datalist>
               {fieldErrors.assetType && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.assetType}
+                  {t(fieldErrors.assetType)}
                 </p>
               )}
             </div>
@@ -282,7 +284,7 @@ export default function InvestmentFormModal({
               htmlFor="inv-folio"
               className="block text-sm font-medium text-slate-700 dark:text-slate-300"
             >
-              Folio Number <span className="text-xs font-normal text-slate-400">(Optional)</span>
+              {t('Folio Number')} <span className="text-xs font-normal text-slate-400">{t('(Optional)')}</span>
             </label>
             <input
               id="inv-folio"
@@ -290,12 +292,12 @@ export default function InvestmentFormModal({
               type="text"
               value={form.folioNumber}
               onChange={handleChange}
-              placeholder="e.g. AXIS-409281"
+              placeholder={t('e.g. AXIS-409281')}
               className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
             />
             {fieldErrors.folioNumber && (
               <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                {fieldErrors.folioNumber}
+                {t(fieldErrors.folioNumber)}
               </p>
             )}
           </div>
@@ -303,20 +305,20 @@ export default function InvestmentFormModal({
           <div className="space-y-3 rounded-xl border border-slate-200 bg-canvas p-4 dark:border-slate-800 dark:bg-slate-950">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">Plan Type</p>
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{t('Plan Type')}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Trail commission applies only to Regular Plan holdings.
+                  {t('Trail commission applies only to Regular Plan holdings.')}
                 </p>
               </div>
 
               <div
                 role="radiogroup"
-                aria-label="Plan Type"
+                aria-label={t('Plan Type')}
                 className="inline-flex w-fit rounded-lg border border-slate-200 bg-white p-1 dark:border-slate-700 dark:bg-slate-900"
               >
                 {[
-                  { value: 'DIRECT', label: 'Direct Plan' },
-                  { value: 'REGULAR', label: 'Regular Plan' },
+                  { value: 'DIRECT', label: t('Direct Plan') },
+                  { value: 'REGULAR', label: t('Regular Plan') },
                 ].map((opt) => {
                   const selected = form.planType === opt.value;
                   return (
@@ -332,7 +334,7 @@ export default function InvestmentFormModal({
                           : 'font-medium text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100'
                       }`}
                     >
-                      {opt.label}
+                      {t(opt.label)}
                     </button>
                   );
                 })}
@@ -345,7 +347,7 @@ export default function InvestmentFormModal({
                   htmlFor="inv-trail-rate"
                   className="block text-xs font-medium text-slate-700 dark:text-slate-300"
                 >
-                  Trail Commission (% p.a.)
+                  {t('Trail Commission (% p.a.)')}
                 </label>
                 <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
                   <input
@@ -364,29 +366,29 @@ export default function InvestmentFormModal({
                     {validRate > 0 ? (
                       baseValue > 0 ? (
                         <>
-                          Est. on current value ({formatCurrency(baseValue)}):{' '}
+                          {t('Est. on current value (')}{formatCurrency(baseValue)}):{' '}
                           <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
-                            {formatCurrency(previewAnnual)}/yr
+                            {formatCurrency(previewAnnual)}{t('/yr')}
                           </strong>{' '}
-                          ({formatCurrency(previewMonthly)}/mo)
+                          ({formatCurrency(previewMonthly)}{t('/mo')})
                         </>
                       ) : (
                         <>
-                          Est. at {formatCurrency(100000)} AUM:{' '}
+                          {t('Est. at')} {formatCurrency(100000)} {t('AUM:')}{' '}
                           <strong className="font-semibold text-emerald-700 dark:text-emerald-400">
-                            {formatCurrency(previewAnnual)}/yr
+                            {formatCurrency(previewAnnual)}{t('/yr')}
                           </strong>{' '}
-                          ({formatCurrency(previewMonthly)}/mo)
+                          ({formatCurrency(previewMonthly)}{t('/mo')})
                         </>
                       )
                     ) : (
-                      'Typical range 0.50–1.00% p.a.'
+                      t('Typical range 0.50–1.00% p.a.')
                     )}
                   </p>
                 </div>
                 {fieldErrors.trailCommissionRate && (
                   <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                    {fieldErrors.trailCommissionRate}
+                    {t(fieldErrors.trailCommissionRate)}
                   </p>
                 )}
               </div>
@@ -400,7 +402,7 @@ export default function InvestmentFormModal({
               disabled={submitting}
               className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              Cancel
+              {t('Cancel')}
             </button>
             <button
               type="submit"
@@ -408,10 +410,10 @@ export default function InvestmentFormModal({
               className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting
-                ? 'Saving...'
+                ? t('Saving...')
                 : isEditMode
-                  ? 'Save Changes'
-                  : 'Save Investment'}
+                  ? t('Save Changes')
+                  : t('Save Investment')}
             </button>
           </div>
         </form>

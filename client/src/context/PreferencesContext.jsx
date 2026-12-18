@@ -6,6 +6,7 @@ import {
 } from '../utils/formatters';
 import { PreferencesContext } from './usePreferences';
 
+const LANGUAGE_STORAGE_KEY = 'lotbind_language';
 const THEME_STORAGE_KEY = 'foliodesk_theme';
 const CURRENCY_STORAGE_KEY = 'foliodesk_currency';
 const USD_RATE_STORAGE_KEY = 'foliodesk_usd_rate';
@@ -58,6 +59,22 @@ function applyThemeToDocument(theme, systemDark) {
 }
 
 export function PreferencesProvider({ children }) {
+  const [language, setLanguage] = useState(() => {
+    try {
+      return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'hi' ? 'hi' : 'en';
+    } catch {
+      return 'en';
+    }
+  });
+  useEffect(() => {
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+    } catch {
+      // The selection still applies in this tab when storage is disabled.
+    }
+  }, [language]);
+
   const [theme, setThemeState] = useState(() => readStoredTheme());
   const [systemDark, setSystemDark] = useState(() => getSystemDarkPreference());
   const [currency, setCurrencyState] = useState(() => readStoredCurrency());
@@ -126,8 +143,10 @@ export function PreferencesProvider({ children }) {
 
   const value = useMemo(
     () => ({
+      language,
       theme,
       resolvedTheme,
+      setLanguage,
       setTheme,
       currency,
       setCurrency,
@@ -137,6 +156,7 @@ export function PreferencesProvider({ children }) {
       formatCompactCurrency,
     }),
     [
+      language,
       theme,
       resolvedTheme,
       setTheme,

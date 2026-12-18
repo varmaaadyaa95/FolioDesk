@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { AlertTriangle, X } from 'lucide-react';
 
 export default function ConfirmDeleteModal({
@@ -9,6 +10,7 @@ export default function ConfirmDeleteModal({
   onConfirm,
   deleting = false,
 }) {
+  const { t } = useLanguage();
   if (!isOpen) return null;
 
   return (
@@ -29,7 +31,7 @@ export default function ConfirmDeleteModal({
                 id="confirm-delete-title"
                 className="text-base font-semibold text-slate-900 dark:text-slate-100"
               >
-                {title}
+                {t(title)}
               </h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{description}</p>
             </div>
@@ -39,7 +41,7 @@ export default function ConfirmDeleteModal({
             type="button"
             onClick={onClose}
             disabled={deleting}
-            aria-label="Close confirmation"
+            aria-label={t('Close confirmation')}
             className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-4 w-4" />
@@ -53,7 +55,7 @@ export default function ConfirmDeleteModal({
             disabled={deleting}
             className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
-            Cancel
+            {t('Cancel')}
           </button>
           <button
             type="button"
@@ -61,7 +63,7 @@ export default function ConfirmDeleteModal({
             disabled={deleting}
             className="rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {deleting ? 'Deleting...' : confirmLabel}
+            {deleting ? t('Deleting...') : confirmLabel}
           </button>
         </div>
       </div>

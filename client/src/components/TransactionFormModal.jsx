@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/useLanguage';
 import { useMemo, useState } from 'react';
 import { X } from 'lucide-react';
 
@@ -13,6 +14,7 @@ export default function TransactionFormModal({
   onSubmit,
   submitting = false,
 }) {
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     clientId: defaultClientId ? String(defaultClientId) : '',
     investmentId: defaultInvestmentId ? String(defaultInvestmentId) : '',
@@ -108,7 +110,7 @@ export default function TransactionFormModal({
       selectedInvestment &&
       units > selectedInvestment.totalUnits + 1e-6
     ) {
-      nextErrors.units = `Cannot redeem more than ${selectedInvestment.totalUnits.toFixed(4)} available units.`;
+      nextErrors.units = t('Cannot redeem more than {units} available units.', { units: selectedInvestment.totalUnits.toFixed(4) });
     }
 
     return nextErrors;
@@ -153,16 +155,16 @@ export default function TransactionFormModal({
               id="transaction-modal-title"
               className="text-lg font-semibold text-slate-900 dark:text-slate-100"
             >
-              Record Transaction
+              {t('Record Transaction')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Append a Purchase, SIP installment, or Redemption to the ledger.
+              {t('Append a Purchase, SIP installment, or Redemption to the ledger.')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
+            aria-label={t('Close modal')}
             className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -172,7 +174,7 @@ export default function TransactionFormModal({
         <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5" noValidate>
           {error && (
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-300">
-              {error}
+              {t(error)}
             </div>
           )}
 
@@ -182,7 +184,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-client"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Client
+                {t('Client')}
               </label>
               <select
                 id="tx-client"
@@ -191,7 +193,7 @@ export default function TransactionFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="">Select client...</option>
+                <option value="">{t('Select client...')}</option>
                 {clients.map((client) => (
                   <option key={client.id} value={client.id}>
                     {client.name}
@@ -200,7 +202,7 @@ export default function TransactionFormModal({
               </select>
               {fieldErrors.clientId && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.clientId}
+                  {t(fieldErrors.clientId)}
                 </p>
               )}
             </div>
@@ -210,7 +212,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-investment"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Investment
+                {t('Investment')}
               </label>
               <select
                 id="tx-investment"
@@ -221,7 +223,7 @@ export default function TransactionFormModal({
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 disabled:bg-slate-100 disabled:text-slate-400 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:disabled:bg-slate-900 dark:disabled:text-slate-600"
               >
                 <option value="">
-                  {form.clientId ? 'Select investment...' : 'Select client first'}
+                  {form.clientId ? t('Select investment...') : t('Select client first')}
                 </option>
                 {clientInvestments.map((inv) => (
                   <option key={inv.id} value={inv.id}>
@@ -231,7 +233,7 @@ export default function TransactionFormModal({
               </select>
               {fieldErrors.investmentId && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.investmentId}
+                  {t(fieldErrors.investmentId)}
                 </p>
               )}
             </div>
@@ -240,13 +242,13 @@ export default function TransactionFormModal({
           {selectedInvestment && (
             <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-400">
               <span>
-                Holding:{' '}
+                {t('Holding:')}{' '}
                 <strong className="text-slate-900 dark:text-slate-100">
                   {selectedInvestment.investmentName}
                 </strong>
               </span>
               <span>
-                Available Units:{' '}
+                {t('Available Units:')}{' '}
                 <strong className="font-mono text-slate-900 dark:text-slate-100">
                   {selectedInvestment.totalUnits.toFixed(4)}
                 </strong>
@@ -260,7 +262,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-type"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Transaction Type
+                {t('Transaction Type')}
               </label>
               <select
                 id="tx-type"
@@ -269,13 +271,13 @@ export default function TransactionFormModal({
                 onChange={handleChange}
                 className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-accent focus:ring-2 focus:ring-accent/15 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
               >
-                <option value="PURCHASE">Purchase</option>
-                <option value="SIP">SIP Installment</option>
-                <option value="REDEMPTION">Redemption</option>
+                <option value="PURCHASE">{t('Purchase')}</option>
+                <option value="SIP">{t('SIP Installment')}</option>
+                <option value="REDEMPTION">{t('Redemption')}</option>
               </select>
               {fieldErrors.transactionType && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.transactionType}
+                  {t(fieldErrors.transactionType)}
                 </p>
               )}
             </div>
@@ -285,7 +287,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-date"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Transaction Date
+                {t('Transaction Date')}
               </label>
               <input
                 id="tx-date"
@@ -298,7 +300,7 @@ export default function TransactionFormModal({
               />
               {fieldErrors.transactionDate && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.transactionDate}
+                  {t(fieldErrors.transactionDate)}
                 </p>
               )}
             </div>
@@ -310,7 +312,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-amount"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Amount (₹)
+                {t('Amount (₹)')}
               </label>
               <input
                 id="tx-amount"
@@ -325,7 +327,7 @@ export default function TransactionFormModal({
               />
               {fieldErrors.amount && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.amount}
+                  {t(fieldErrors.amount)}
                 </p>
               )}
             </div>
@@ -335,7 +337,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-price"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Price / Unit (₹)
+                {t('Price / Unit (₹)')}
               </label>
               <input
                 id="tx-price"
@@ -350,7 +352,7 @@ export default function TransactionFormModal({
               />
               {fieldErrors.pricePerUnit && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.pricePerUnit}
+                  {t(fieldErrors.pricePerUnit)}
                 </p>
               )}
             </div>
@@ -360,7 +362,7 @@ export default function TransactionFormModal({
                 htmlFor="tx-units"
                 className="block text-sm font-medium text-slate-700 dark:text-slate-300"
               >
-                Units
+                {t('Units')}
               </label>
               <input
                 id="tx-units"
@@ -375,7 +377,7 @@ export default function TransactionFormModal({
               />
               {fieldErrors.units && (
                 <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">
-                  {fieldErrors.units}
+                  {t(fieldErrors.units)}
                 </p>
               )}
             </div>
@@ -388,14 +390,14 @@ export default function TransactionFormModal({
               disabled={submitting}
               className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
             >
-              Cancel
+              {t('Cancel')}
             </button>
             <button
               type="submit"
               disabled={submitting}
               className="rounded-xl bg-action px-5 py-2 text-sm font-semibold text-on-action transition hover:bg-action/85 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {submitting ? 'Recording...' : 'Record Transaction'}
+              {submitting ? t('Recording...') : t('Record Transaction')}
             </button>
           </div>
         </form>
