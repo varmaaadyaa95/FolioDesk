@@ -302,7 +302,7 @@ export default function DashboardPage() {
                         <p>{formatCurrency(summary.estimatedAnnualTrailRevenue ?? 0)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{t('/ year')}</span></p>
                         <p>{formatCurrency(summary.estimatedMonthlyTrailRevenue ?? 0)} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">{t('/ month')}</span></p>
                       </div>
-                      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('Regular plans only. Excluded from client returns and XIRR.')}</p>
+                      <p className="mt-2 text-sm text-balance text-slate-600 dark:text-slate-400">{t('Regular plans only. Excluded from client returns and XIRR.')}</p>
                     </section>
                   </div>
                 </div>

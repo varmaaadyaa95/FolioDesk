@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownUp, Eye, Pencil, Plus, Trash2 } from 'lucide-react';
 import AppLayout from '../components/AppLayout';
+import PlanTypeLabel from '../components/PlanTypeLabel';
 import InvestmentFormModal from '../components/InvestmentFormModal';
 import TransactionFormModal from '../components/TransactionFormModal';
 import UndoToast from '../components/UndoToast';
@@ -372,26 +373,18 @@ export default function InvestmentsPage() {
                           className="hover:bg-canvas dark:hover:bg-slate-800/50"
                         >
                           <td className="px-5 py-3.5">
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-col items-start gap-0.5">
                               <Link
                                 to={`/investments/${inv.id}`}
-                                className="font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
+                                className="text-sm font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                               >
                                 {inv.investmentName}
                               </Link>
-                              <span
-                                className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                                  inv.planType === 'REGULAR'
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
-                                    : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
-                                }`}
-                              >
-                                {inv.planType === 'REGULAR' ? t('REGULAR') : t('DIRECT')}
-                              </span>
+                              <PlanTypeLabel planType={inv.planType} />
                             </div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
-                              {t(inv.assetType)}
-                              {inv.folioNumber ? ` · ${inv.folioNumber}` : ''}
+                            <p className="flex flex-wrap gap-x-3 text-xs text-slate-500 dark:text-slate-400">
+                              <span>{t(inv.assetType)}</span>
+                              {inv.folioNumber && <span>{t('Folio')} {inv.folioNumber}</span>}
                             </p>
                           </td>
                           <td className="px-4 py-3.5">
@@ -509,22 +502,14 @@ export default function InvestmentsPage() {
                     <div key={inv.id} className="space-y-2.5 p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <div className="flex flex-wrap items-center gap-1.5">
+                          <div className="flex flex-col items-start gap-0.5">
                             <Link
                               to={`/investments/${inv.id}`}
                               className="text-sm font-semibold text-slate-900 hover:text-accent dark:text-slate-100"
                             >
                               {inv.investmentName}
                             </Link>
-                            <span
-                              className={`inline-flex shrink-0 items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
-                                inv.planType === 'REGULAR'
-                                  ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
-                                  : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
-                              }`}
-                            >
-                              {inv.planType === 'REGULAR' ? t('REGULAR') : t('DIRECT')}
-                            </span>
+                            <PlanTypeLabel planType={inv.planType} />
                           </div>
                           <p className="text-xs text-slate-500 dark:text-slate-400">
                             {inv.clientName} · {t(inv.assetType)}
