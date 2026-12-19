@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import AppLayout from '../components/AppLayout';
+import PlanTypeLabel from '../components/PlanTypeLabel';
 import InvestmentFormModal from '../components/InvestmentFormModal';
 import TransactionFormModal from '../components/TransactionFormModal';
 import { ErrorState, LoadingState } from '../components/StateFeedback';
@@ -134,15 +135,7 @@ export default function InvestmentDetailsPage() {
                     <h1 className="text-2xl font-bold tracking-[-0.02em] text-slate-900 dark:text-slate-100">
                       {inv.investmentName}
                     </h1>
-                    <span
-                      className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${
-                        inv.planType === 'REGULAR'
-                          ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-400'
-                          : 'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400'
-                      }`}
-                    >
-                      {inv.planType === 'REGULAR' ? t('REGULAR PLAN') : t('DIRECT PLAN')}
-                    </span>
+                    <PlanTypeLabel planType={inv.planType} />
                   </div>
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                     <Link
